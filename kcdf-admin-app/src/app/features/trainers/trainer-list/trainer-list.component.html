@@ -5,15 +5,15 @@
     </app-page-header>
     <section class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
       <div class="flex flex-wrap gap-4 border-b border-gray-200 p-4 dark:border-gray-800 sm:p-6">
-        <div class="filters">
-          <div class="filter-field">
+        <div class="flex flex-wrap gap-4">
+          <div class="min-w-[200px]">
             <label for="trainer-search" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Search</label>
             <div class="relative">
               <input id="trainer-search" type="text" [formControl]="searchCtrl" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-10 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white" />
               <app-icon name="search" class="pointer-events-none absolute right-3 top-1/2 h-6 w-6 -translate-y-1/2 text-gray-500 dark:text-gray-400"></app-icon>
             </div>
           </div>
-          <div class="filter-field">
+          <div class="min-w-[200px]">
             <label for="trainer-status-filter" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Status</label>
             <select id="trainer-status-filter" [formControl]="statusCtrl" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white">
               <option value="">All</option>

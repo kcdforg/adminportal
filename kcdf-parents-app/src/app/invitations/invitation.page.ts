@@ -10,7 +10,9 @@ import {
   IonLabel,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { InvitationDetails, MemberApiService, MemberAuthService } from '../core/member-auth.service';
+import { InvitationDetails } from '../core/member-models';
+import { MemberApiService } from '../core/member-api.service';
+import { MemberAuthService } from '../core/member-auth.service';
 
 @Component({
   selector: 'app-invitation',

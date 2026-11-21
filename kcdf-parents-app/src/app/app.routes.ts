@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { memberAuthGuard } from './core/member-auth.service';
+import { memberAuthGuard } from './core/member-auth.guard';
 
 export const routes: Routes = [
   {

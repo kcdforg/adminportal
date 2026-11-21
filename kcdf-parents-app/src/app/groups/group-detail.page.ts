@@ -10,14 +10,8 @@ import {
   IonSegment,
   IonSegmentButton,
 } from '@ionic/angular/standalone';
-import {
-  GroupContent,
-  GroupMember,
-  GroupMemberCandidate,
-  MemberApiService,
-  ParentGroup,
-  PollResults,
-} from '../core/member-auth.service';
+import { GroupContent, GroupMember, GroupMemberCandidate, ParentGroup, PollResults } from '../core/member-models';
+import { MemberApiService } from '../core/member-api.service';
 
 @Component({
   selector: 'app-group-detail',

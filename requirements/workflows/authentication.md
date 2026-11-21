@@ -40,3 +40,38 @@ Describe how an administrator or member signs in, uses protected areas, and ends
 
 - Confirm session timeout expectations and whether users should be returned to their original destination after signing in.
 - Confirm what user-facing message is appropriate when a session expires or cannot be renewed.
+
+## Requirement coverage
+
+All requirements that belong to this workflow. This list is the traceability source for the workflow; application documents remain authoritative for requirement text.
+
+| Requirement | Title | Source |
+|---|---|---|
+| `API-AUTH-010` | Restrict admin login to admin portal | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-INV-005` | Accept invitation and register account | [invitations.md](../applications/api-backend/functional/invitations.md) |
+| `ADM-AUTH-001` | Admin portal sign-in | [authentication.md](../applications/admin-portal/functional/authentication.md) |
+| `API-AUTH-007` | Require username for member login | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-008` | Require password for member login | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-009` | Restrict member login to member portal | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `MEM-AUTH-002` | Member portal sign-in | [authentication.md](../applications/member-portal/functional/authentication.md) |
+| `API-AUTH-003` | JWT access token verification | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-004` | Refresh access credentials | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-005` | Logout and refresh-token revocation | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-006` | Current authenticated account | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-011` | Require refresh token for credential renewal | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-012` | Reject revoked refresh tokens | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-013` | Rotate refresh token on renewal | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-014` | Check account activity on refresh | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-015` | Require matching login on logout | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `API-AUTH-016` | Return authenticated login profile | [authentication.md](../applications/api-backend/functional/authentication.md) |
+| `MEM-AUTH-009` | Maintain member session | [authentication.md](../applications/member-portal/functional/authentication.md) |
+| `MEM-AUTH-010` | Sign out | [authentication.md](../applications/member-portal/functional/authentication.md) |
+| `ADM-AUTH-007` | Require sign-in for protected screens | [authentication.md](../applications/admin-portal/functional/authentication.md) |
+| `ADM-AUTH-008` | Restrict screens by administrator role | [authentication.md](../applications/admin-portal/functional/authentication.md) |
+| `API-ADM-001` | List administrator accounts | [administrators.md](../applications/api-backend/functional/administrators.md) |
+| `API-ADM-002` | View administrator account | [administrators.md](../applications/api-backend/functional/administrators.md) |
+| `API-ADM-003` | Create administrator account | [administrators.md](../applications/api-backend/functional/administrators.md) |
+| `API-ADM-004` | Update administrator account | [administrators.md](../applications/api-backend/functional/administrators.md) |
+| `API-MEM-005` | Create member login | [members.md](../applications/api-backend/functional/members.md) |
+| `API-MEM-006` | Maintain member login | [members.md](../applications/api-backend/functional/members.md) |
+| `ADM-FAM-009` | Manage member login access for family members | [families.md](../applications/admin-portal/functional/families.md) |

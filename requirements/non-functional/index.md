@@ -57,5 +57,4 @@ NFR identifiers and wording are preserved from the uploaded baseline. The origin
 ## Review and traceability
 
 - [NFR audit](./audit.md) — original analysis and proposals.
-- [Capability ID migration](../capabilities/id-migration.md) — explains old CAP references in the preserved NFR text.
 - Existing baseline findings that are partial remain partial; source-code inspection does not prove full compliance.

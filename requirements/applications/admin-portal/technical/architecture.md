@@ -23,3 +23,8 @@ The admin portal app references the following source assets and route wiring tha
 - The backend distinguishes member and admin portal authentication; the admin portal requirements must reflect backend semantics, not just UI labels.
 
 Technical behavior must still be extracted to formal acceptance criteria and validated with runtime and integration tests before approval as a complete baseline.
+
+## Styling
+
+- The admin portal is styled with Tailwind CSS utilities only. Legacy Material-era global and component styles (`styles.scss`, `.filters`, `.full-width`, `.form-row`, `.clickable` and similar) were removed on 2026-11-21; new screens must not reintroduce them.
+- Global base rules (page background, font, box sizing) live in `src/tailwind.css`.

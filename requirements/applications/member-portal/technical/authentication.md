@@ -10,7 +10,7 @@ This is a current-state implementation summary intended to support planning and 
 
 ## Verified authentication references
 
-- `kcdf-parents-app/src/app/core/member-auth.service.ts`
+- `kcdf-parents-app/src/app/core/` (`member-session.store.ts`, `member-auth.service.ts`, `member-auth.interceptor.ts`, `member-auth.guard.ts`, `member-api.service.ts`, `member-models.ts`)
 - `kcdf-parents-app/src/app/app.routes.ts`
 - backend member login route in `api-backend-php/api/auth/login.php`
 

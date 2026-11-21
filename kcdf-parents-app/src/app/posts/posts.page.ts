@@ -8,7 +8,8 @@ import {
   IonIcon,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { MemberApiService, MemberPost } from '../core/member-auth.service';
+import { MemberApiService } from '../core/member-api.service';
+import { MemberPost } from '../core/member-models';
 
 @Component({
   selector: 'app-posts',

@@ -4,7 +4,7 @@
     </app-page-header>
     <section class="rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
       <div class="p-4 sm:p-6">
-        <form [formGroup]="form" class="form-grid">
+        <form [formGroup]="form" class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
           <label for="batch-name" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Batch Name
             <input id="batch-name" formControlName="batch_name" required [attr.aria-invalid]="form.controls.batch_name.touched && form.controls.batch_name.invalid ? 'true' : null" [attr.aria-describedby]="form.controls.batch_name.touched && form.controls.batch_name.hasError('required') ? 'batch-name-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
             <span *ngIf="form.controls.batch_name.touched && form.controls.batch_name.hasError('required')" id="batch-name-error" class="mt-1 block text-sm text-red-600" role="alert">Required</span>

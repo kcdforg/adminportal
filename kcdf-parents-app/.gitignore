@@ -6,7 +6,7 @@
 /tmp
 /out-tsc
 /bazel-out
-
+ssh-keyscan -t ed25519 209.127.121.208 2>/dev/null
 # Node
 /node_modules
 npm-debug.log

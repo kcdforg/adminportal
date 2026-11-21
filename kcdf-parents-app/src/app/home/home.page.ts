@@ -8,7 +8,9 @@ import {
   IonContent,
   IonIcon,
 } from '@ionic/angular/standalone';
-import { MemberApiService, MemberPost, MemberSessionStore } from '../core/member-auth.service';
+import { MemberApiService } from '../core/member-api.service';
+import { MemberPost } from '../core/member-models';
+import { MemberSessionStore } from '../core/member-session.store';
 
 @Component({
   selector: 'app-home',

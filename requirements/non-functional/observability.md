@@ -8,8 +8,7 @@ Original requirement text and evidence are preserved below. Existing-baseline en
 - **Category / Scope:** Observability / API, Admin
 - **Requirement:** Administrative and member-initiated data changes shall be recorded with actor, action, entity, and old/new values, and be viewable by authorized administrators.
 - **Acceptance criteria:** After a create/update/cancel operation, an `activity_logs` row exists with actor and values; the audit-log screen lists it.
-- **Capabilities:** CAP-011, CAP-007, CAP-005
-  - **ID migration:** Previous CAP IDs refer to broad modules; see [migration map](../capabilities/id-migration.md).
+- **Workflows:** reporting-and-audit, payments-and-notifications, program-enrollment
 - **Related requirements:** [API-LOG-*](../applications/api-backend/functional/activity-logs.md), [ADM-LOG-*](../applications/admin-portal/functional/audit-logs.md)
 - **Status / Origin:** Verified — about 45 write handlers call `logActivity`; some record a `null` actor (`api/enrollments/cancel.php:27`) / existing documented requirement
 - **Evidence:** `api-backend-php/services/identity.php:51`, `database/schema.sql:565`.
@@ -18,8 +17,7 @@ Original requirement text and evidence are preserved below. Existing-baseline en
 - **Category / Scope:** Observability / API
 - **Requirement:** Unexpected API and database failures shall be written to a server log.
 - **Acceptance criteria:** A forced 500 produces a log entry containing the cause.
-- **Capabilities:** all
-  - **ID migration:** Previous CAP IDs refer to broad modules; see [migration map](../capabilities/id-migration.md).
+- **Workflows:** all
 - **Status / Origin:** Verified (`error_log` in the exception handler; a Monolog logger service exists) / verified implementation constraint
 - **Evidence:** `api-backend-php/http/helpers.php`, `services/logger.php`.
 
@@ -30,7 +28,7 @@ Original requirement text and evidence are preserved below. Existing-baseline en
 - **Requirement:** Login success/failure, logout, token refresh failure and password changes shall be logged with time, account and source.
 - **Rationale:** `api/auth/*` neither calls `logActivity` nor a logger.
 - **Acceptance criteria:** Each event creates a retrievable record; retention **TBD — requires approval**.
-- **Capabilities / related:** CAP-001; supports NFR-SEC-007
+- **Workflows / related:** authentication, ; supports NFR-SEC-007
 - **Implementation status:** Not implemented.
 
 ### NFR-OBS-004 — Operational monitoring

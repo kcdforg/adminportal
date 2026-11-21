@@ -35,3 +35,30 @@ Describe how staff schedule a batch session, record attendance, and review or co
 - Define attendance statuses and whether partial attendance is supported.
 - Define who may edit attendance and whether locked records can be reopened.
 - Confirm whether members can view their attendance and whether any notifications are required.
+
+## Requirement coverage
+
+All requirements that belong to this workflow. This list is the traceability source for the workflow; application documents remain authoritative for requirement text.
+
+| Requirement | Title | Source |
+|---|---|---|
+| `API-ATT-001` | Read session attendance | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-002` | Record session attendance | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-003` | Update an attendance record | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-004` | Require attendance record for update | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-005` | Authorize attendance updates | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-007` | Require attendance status on update | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-008` | Restrict attendance status values | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-009` | Restrict updated attendance fields | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-SES-001` | Browse batch sessions | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `API-SES-002` | View session details | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `API-SES-003` | Schedule batch session | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `API-SES-004` | Update batch session | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `ADM-SES-001` | Schedule and update a session | [sessions.md](../applications/admin-portal/functional/sessions.md) |
+| `API-ATT-010` | Record attendance update actor | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `ADM-RPT-001` | View attendance report | [reports.md](../applications/admin-portal/functional/reports.md) |
+| `ADM-SES-002` | Record attendance | [sessions.md](../applications/admin-portal/functional/sessions.md) |
+| `API-ATT-006` | Reject updates to locked attendance | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-ATT-011` | Recheck lock inside attendance transaction | [attendance.md](../applications/api-backend/functional/attendance.md) |
+| `API-SES-005` | Lock session attendance | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `ADM-SES-003` | Review, correct, and lock attendance | [sessions.md](../applications/admin-portal/functional/sessions.md) |

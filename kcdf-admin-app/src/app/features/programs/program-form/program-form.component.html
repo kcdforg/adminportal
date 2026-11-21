@@ -1,8 +1,8 @@
 
     <h2 class="!mb-1 !text-xl !font-semibold !tracking-tight !text-gray-900 dark:!text-white">{{ program ? 'Edit Program' : 'Add Program' }}</h2>
     <div class="!max-h-[75vh] overflow-y-auto !text-gray-700 dark:!text-gray-200">
-      <form [formGroup]="form" class="form-col">
-        <div class="full-width">
+      <form [formGroup]="form" class="flex flex-col gap-2 w-[min(480px,calc(100vw-64px))]">
+        <div class="w-full">
           <label for="program-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Program Name</label>
           <input id="program-name" type="text" formControlName="name" required
             [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
@@ -11,11 +11,11 @@
             [class.border-rose-500]="form.controls.name.touched && form.controls.name.invalid" />
           <p *ngIf="form.controls.name.touched && form.controls.name.hasError('required')" id="program-name-error" class="mt-1 text-sm text-rose-600 dark:text-rose-400">Required</p>
         </div>
-        <div class="full-width">
+        <div class="w-full">
           <label for="program-description" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Description</label>
           <textarea id="program-description" formControlName="description" rows="2" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"></textarea>
         </div>
-        <div class="form-row">
+        <div class="grid grid-cols-1 gap-x-4 min-[520px]:grid-cols-2">
           <div>
             <label for="program-type" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Type</label>
             <select id="program-type" formControlName="program_type" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white">
@@ -30,7 +30,7 @@
             <input id="program-fee-amount" type="number" formControlName="fee_amount" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white" />
           </div>
         </div>
-        <div class="full-width" *ngIf="program">
+        <div class="w-full" *ngIf="program">
           <label for="program-status" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Status</label>
           <select id="program-status" formControlName="status" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white">
             <option value="active">Active</option>

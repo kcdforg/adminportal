@@ -7,7 +7,9 @@ import {
   IonContent,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { FamilyMember, MemberApiService, MemberAuthService } from '../core/member-auth.service';
+import { FamilyMember } from '../core/member-models';
+import { MemberApiService } from '../core/member-api.service';
+import { MemberAuthService } from '../core/member-auth.service';
 
 @Component({
   selector: 'app-family',

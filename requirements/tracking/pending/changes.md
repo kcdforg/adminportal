@@ -2,11 +2,10 @@
 
 ## Proposed: shared non-functional requirements (awaiting approval)
 
-Source: capability and NFR review, 2026-11-09 (see [review-summary](../../capabilities/review-summary.md)). Nothing below is approved or implemented; existing requirement IDs and text are unchanged.
+Source: NFR review, 2026-11-09 (see [non-functional/audit.md](../../non-functional/audit.md)). Nothing below is approved or implemented; existing requirement IDs and text are unchanged.
 
 ### New documents (documentation only, already drafted)
 
-- `requirements/capabilities/` — capability catalog, traceability, review summary.
 - `requirements/non-functional/` — NFR baseline and audit.
 
 ### New requirements — proposed (Part B of [non-functional/index.md](../../non-functional/index.md))
@@ -34,4 +33,4 @@ Source: capability and NFR review, 2026-11-09 (see [review-summary](../../capabi
 
 ### Documentation gaps and inconsistencies for decision
 
-See [traceability.md](../../capabilities/traceability.md) sections 3–5: missing member notification and invitation-acceptance requirements, group-content admin/member coverage, duplicated `API-GRP` requirements, and ID gaps. No requirement has been created or changed for these.
+See [gaps-and-open-items.md](../../workflows/gaps-and-open-items.md): missing member notification and invitation-acceptance requirements, group-content admin/member coverage, duplicated `API-GRP` requirements, and ID gaps. No requirement has been created or changed for these.

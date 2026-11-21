@@ -36,3 +36,15 @@ Describe how an eligible person is invited to join, accepts the invitation, and 
 - Define invitation expiry, resend, and cancellation behavior.
 - Confirm whether accepting an invitation creates a profile, a login, a family relationship, or some combination.
 - Define duplicate-email/phone handling and recovery when the invitee already has an account.
+
+## Requirement coverage
+
+All requirements that belong to this workflow. This list is the traceability source for the workflow; application documents remain authoritative for requirement text.
+
+| Requirement | Title | Source |
+|---|---|---|
+| `API-INV-001` | Create invitation | [invitations.md](../applications/api-backend/functional/invitations.md) |
+| `API-INV-002` | List invitations | [invitations.md](../applications/api-backend/functional/invitations.md) |
+| `API-INV-004` | Cancel invitation | [invitations.md](../applications/api-backend/functional/invitations.md) |
+| `API-INV-005` | Accept invitation and register account | [invitations.md](../applications/api-backend/functional/invitations.md) |
+| `API-INV-003` | View invitation status | [invitations.md](../applications/api-backend/functional/invitations.md) |

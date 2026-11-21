@@ -42,3 +42,38 @@ Describe the separate workflows for recording and reviewing payments and for sen
 - Confirm whether recording a payment should trigger a receipt or notification.
 - Define notification channels, delivery expectations, and handling of failed delivery.
 - Confirm who can view payment details and send notifications.
+
+## Requirement coverage
+
+All requirements that belong to this workflow. This list is the traceability source for the workflow; application documents remain authoritative for requirement text.
+
+| Requirement | Title | Source |
+|---|---|---|
+| `API-ENR-010` | Initialize enrollment payment state | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-PAY-001` | Browse payments | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-002` | View payment details | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-003` | Record payment | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-004` | Update payment | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-005` | Validate payment creation input | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-006` | Restrict payment creation to accounts administrators | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-007` | Require active family for payment | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-008` | Validate payment enrollment family | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-009` | Set payment completion timestamp | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-010` | Recalculate enrollment after payment creation | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-011` | Restrict payment updates to accounts administrators | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-012` | Reject updates to noneditable payments | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-013` | Recalculate enrollment after payment update | [payments.md](../applications/api-backend/functional/payments.md) |
+| `ADM-DSH-001` | View administration dashboard | [dashboard.md](../applications/admin-portal/functional/dashboard.md) |
+| `ADM-PAY-001` | Browse and review payments | [payments.md](../applications/admin-portal/functional/payments.md) |
+| `ADM-PAY-002` | Record a payment | [payments.md](../applications/admin-portal/functional/payments.md) |
+| `ADM-PAY-003` | Correct a payment record | [payments.md](../applications/admin-portal/functional/payments.md) |
+| `ADM-RPT-002` | View payment report | [reports.md](../applications/admin-portal/functional/reports.md) |
+| `API-NOT-001` | Read own notifications | [notifications.md](../applications/api-backend/functional/notifications.md) |
+| `API-NOT-003` | Archive notification | [notifications.md](../applications/api-backend/functional/notifications.md) |
+| `API-NOT-004` | Send direct notification | [notifications.md](../applications/api-backend/functional/notifications.md) |
+| `API-NOT-005` | Broadcast notifications | [notifications.md](../applications/api-backend/functional/notifications.md) |
+| `API-NOT-006` | Support notification sending from the admin portal | [notifications.md](../applications/api-backend/functional/notifications.md) |
+| `ADM-NOT-001` | Review notifications | [notifications.md](../applications/admin-portal/functional/notifications.md) |
+| `ADM-NOT-002` | Send a direct notification | [notifications.md](../applications/admin-portal/functional/notifications.md) |
+| `ADM-NOT-003` | Broadcast a notification | [notifications.md](../applications/admin-portal/functional/notifications.md) |
+| `API-NOT-002` | Mark notification as read | [notifications.md](../applications/api-backend/functional/notifications.md) |

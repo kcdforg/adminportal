@@ -8,8 +8,7 @@ Original requirement text and evidence are preserved below. Existing-baseline en
 - **Category / Scope:** Maintainability / database
 - **Requirement:** Schema changes after the baseline schema shall be delivered as dated SQL migration files.
 - **Acceptance criteria:** Each post-baseline schema change has a file under `database/migrations/`.
-- **Capabilities:** all
-  - **ID migration:** Previous CAP IDs refer to broad modules; see [migration map](../capabilities/id-migration.md).
+- **Workflows:** all
 - **Status / Origin:** Verified (6 migrations present; no automated runner or ordering table found) / verified implementation constraint
 - **Evidence:** `api-backend-php/database/migrations/`, `api-backend-php/MIGRATION_INVENTORY.md`.
 
@@ -17,8 +16,7 @@ Original requirement text and evidence are preserved below. Existing-baseline en
 - **Category / Scope:** Maintainability / API, deployment
 - **Requirement:** The backend shall have repeatable verification scripts and a documented deployment/rollback procedure.
 - **Acceptance criteria:** The scripts in `tests/` run against a disposable database as documented in `DEPLOYMENT.md`; deployment is serialized by a lock.
-- **Capabilities:** all
-  - **ID migration:** Previous CAP IDs refer to broad modules; see [migration map](../capabilities/id-migration.md).
+- **Workflows:** all
 - **Status / Origin:** Partial — 7 PHP phase scripts exist; admin app has 0 spec files and member app 2; no automated pipeline found / verified implementation constraint
 - **Evidence:** `api-backend-php/tests/`, `api-backend-php/DEPLOYMENT.md` (sections "Cutover and rollback", test steps), `deployment/scripts/deploy.sh:8-9`; `kcdf-parents-app/src/app/home/home.page.spec.ts`, `app.component.spec.ts`.
 

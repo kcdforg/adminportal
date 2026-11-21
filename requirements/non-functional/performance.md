@@ -8,8 +8,7 @@ Original requirement text and evidence are preserved below. Existing-baseline en
 - **Category / Scope:** Performance / API
 - **Requirement:** List endpoints shall paginate and clamp page size (default 20, maximum 100).
 - **Acceptance criteria:** `per_page=1000` returns at most 100 rows.
-- **Capabilities:** CAP-005, CAP-008, CAP-009, CAP-011
-  - **ID migration:** Previous CAP IDs refer to broad modules; see [migration map](../capabilities/id-migration.md).
+- **Workflows:** program-enrollment, group-membership, group-content, reporting-and-audit
 - **Related requirements:** `API-ENR-001` (page size bounded)
 - **Status / Origin:** Partial — verified in enrollments, groups and group content; other list endpoints not individually checked / existing documented requirement
 - **Evidence:** `api-backend-php/api/enrollments/index.php:26`, `api/groups/index.php:18`, `api/groups/resources.php:116`.

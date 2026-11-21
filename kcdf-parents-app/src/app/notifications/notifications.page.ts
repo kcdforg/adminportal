@@ -8,7 +8,8 @@ import {
   IonContent,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { MemberApiService, MemberNotification } from '../core/member-auth.service';
+import { MemberApiService } from '../core/member-api.service';
+import { MemberNotification } from '../core/member-models';
 
 @Component({
   selector: 'app-notifications',

@@ -7,7 +7,8 @@ import {
   IonIcon,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { Course, MemberApiService } from '../core/member-auth.service';
+import { Course } from '../core/member-models';
+import { MemberApiService } from '../core/member-api.service';
 
 @Component({
   selector: 'app-courses',

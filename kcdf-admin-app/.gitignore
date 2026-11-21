@@ -5,7 +5,9 @@
 /tmp
 /out-tsc
 /bazel-out
-
+ssh -i ~/.ssh/kcdf_actions_deploy \
+  -o IdentitiesOnly=yes \
+  kcdf@209.127.121.208
 # Node
 /node_modules
 npm-debug.log

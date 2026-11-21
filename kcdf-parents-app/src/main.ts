@@ -5,7 +5,7 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalo
 
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
-import { memberAuthInterceptor } from './app/core/member-auth.service';
+import { memberAuthInterceptor } from './app/core/member-auth.interceptor';
 
 bootstrapApplication(AppComponent, {
   providers: [

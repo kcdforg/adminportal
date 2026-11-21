@@ -40,3 +40,60 @@ Describe how program and batch information leads to a family member being enroll
 - Define eligibility, capacity, duplicate-enrollment, cancellation, and wait-list rules.
 - Confirm whether any fees or payment checks are prerequisites to enrollment.
 - Confirm the expected member-facing course/program experience; sample content is not a substitute for an approved enrollment journey.
+
+## Requirement coverage
+
+All requirements that belong to this workflow. This list is the traceability source for the workflow; application documents remain authoritative for requirement text.
+
+| Requirement | Title | Source |
+|---|---|---|
+| `API-PRG-003` | Create program | [programs.md](../applications/api-backend/functional/programs.md) |
+| `API-PRG-004` | Update program | [programs.md](../applications/api-backend/functional/programs.md) |
+| `API-PRG-005` | Change program status | [programs.md](../applications/api-backend/functional/programs.md) |
+| `ADM-DSH-001` | View administration dashboard | [dashboard.md](../applications/admin-portal/functional/dashboard.md) |
+| `ADM-PRG-002` | Create and edit programs | [programs.md](../applications/admin-portal/functional/programs.md) |
+| `ADM-PRG-003` | Manage program status | [programs.md](../applications/admin-portal/functional/programs.md) |
+| `ADM-SES-001` | Schedule and update a session | [sessions.md](../applications/admin-portal/functional/sessions.md) |
+| `MEM-PRG-003` | View program or course details | [programs.md](../applications/member-portal/functional/programs.md) |
+| `API-BAT-001` | Browse batches | [batches.md](../applications/api-backend/functional/batches.md) |
+| `API-BAT-002` | View batch details | [batches.md](../applications/api-backend/functional/batches.md) |
+| `API-BAT-003` | Create batch | [batches.md](../applications/api-backend/functional/batches.md) |
+| `API-BAT-004` | Update batch | [batches.md](../applications/api-backend/functional/batches.md) |
+| `API-BAT-005` | View batch membership | [batches.md](../applications/api-backend/functional/batches.md) |
+| `API-SES-001` | Browse batch sessions | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `API-SES-003` | Schedule batch session | [sessions.md](../applications/api-backend/functional/sessions.md) |
+| `ADM-BAT-001` | Browse and view batches | [batches.md](../applications/admin-portal/functional/batches.md) |
+| `ADM-BAT-002` | Create and update batches | [batches.md](../applications/admin-portal/functional/batches.md) |
+| `ADM-BAT-003` | Review batch membership | [batches.md](../applications/admin-portal/functional/batches.md) |
+| `API-TRN-001` | Browse trainer records | [trainers.md](../applications/api-backend/functional/trainers.md) |
+| `API-TRN-002` | View trainer details | [trainers.md](../applications/api-backend/functional/trainers.md) |
+| `API-TRN-003` | Create trainer record | [trainers.md](../applications/api-backend/functional/trainers.md) |
+| `API-TRN-004` | Update trainer record | [trainers.md](../applications/api-backend/functional/trainers.md) |
+| `ADM-TRN-001` | Browse and view trainers | [trainers.md](../applications/admin-portal/functional/trainers.md) |
+| `ADM-TRN-002` | Create a trainer | [trainers.md](../applications/admin-portal/functional/trainers.md) |
+| `ADM-TRN-003` | Edit trainer information and status | [trainers.md](../applications/admin-portal/functional/trainers.md) |
+| `API-PRG-001` | Browse programs | [programs.md](../applications/api-backend/functional/programs.md) |
+| `ADM-PRG-001` | Browse programs | [programs.md](../applications/admin-portal/functional/programs.md) |
+| `MEM-PRG-002` | Browse programs and courses | [programs.md](../applications/member-portal/functional/programs.md) |
+| `API-ENR-001` | List enrollments | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-002` | Create enrollment | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-004` | Require enrollment details | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-005` | Authorize enrollment creation | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-006` | Verify family membership | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-010` | Initialize enrollment payment state | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-011` | Limit enrollment visibility | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-012` | Authorize enrollment detail | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-015` | Bound enrollment pagination | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-PAY-008` | Validate payment enrollment family | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-010` | Recalculate enrollment after payment creation | [payments.md](../applications/api-backend/functional/payments.md) |
+| `API-PAY-013` | Recalculate enrollment after payment update | [payments.md](../applications/api-backend/functional/payments.md) |
+| `ADM-ENR-001` | Browse and review enrollments | [enrollments.md](../applications/admin-portal/functional/enrollments.md) |
+| `ADM-ENR-002` | Enroll a family member | [enrollments.md](../applications/admin-portal/functional/enrollments.md) |
+| `ADM-RPT-003` | View enrollment report | [reports.md](../applications/admin-portal/functional/reports.md) |
+| `API-ENR-007` | Restrict batch eligibility | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-008` | Prevent duplicate enrollment | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-009` | Enforce batch capacity | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-003` | Cancel enrollment | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-013` | Authorize enrollment cancellation | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `API-ENR-014` | Reject repeat cancellation | [enrollments.md](../applications/api-backend/functional/enrollments.md) |
+| `ADM-ENR-003` | Cancel an enrollment | [enrollments.md](../applications/admin-portal/functional/enrollments.md) |

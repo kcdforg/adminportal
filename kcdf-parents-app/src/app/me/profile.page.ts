@@ -11,7 +11,9 @@ import {
   IonLabel,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { MemberApiService, MemberAuthService, MemberProfile } from '../core/member-auth.service';
+import { MemberApiService } from '../core/member-api.service';
+import { MemberAuthService } from '../core/member-auth.service';
+import { MemberProfile } from '../core/member-models';
 
 @Component({
   selector: 'app-profile',

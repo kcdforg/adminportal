@@ -7,7 +7,8 @@ import {
   IonContent,
   IonIcon,
 } from '@ionic/angular/standalone';
-import { MemberApiService, ParentGroup } from '../core/member-auth.service';
+import { MemberApiService } from '../core/member-api.service';
+import { ParentGroup } from '../core/member-models';
 
 @Component({
   selector: 'app-groups',
