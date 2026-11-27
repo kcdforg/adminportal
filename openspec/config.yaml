@@ -1,0 +1,33 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: false
+
+context: |
+  Monorepo with three apps: api-backend-php (simple procedural PHP, no Composer, no classes; libraries vendored in libraries/),
+  kcdf-admin-app (Angular + Tailwind only, no Material), kcdf-parents-app (Ionic + Angular member app).
+  Specs live in openspec/specs, named <app>-<domain>: api-*, admin-*, member-*, admin-ui-*, member-ui-*, nfr-*.
+  Requirement names keep their stable IDs (API-PAY-003, ADM-FAM-001, UI-ADM-024-01, NFR-SEC-007). Never reuse or renumber an ID.
+  Cross-app business flows are described in requirements/workflows/; every feature change should name the workflow it affects.
+  Specs migrated from requirements/ are drafts; the user must explicitly approve a change before implementation.
+
+rules:
+  proposal:
+    - List which apps are affected (api, admin, member) and the workflow in requirements/workflows/ it belongs to.
+    - Ask the user about missing business rules instead of assuming them.
+  specs:
+    - Use one SHALL statement per requirement and real WHEN/THEN scenarios, including a permission-denied or invalid-input case.
+    - Add numeric targets only when approved; otherwise write "TBD - requires approval".
+    - Put API, admin and member behavior in their own specs; do not create specs for unaffected apps.
+  design:
+    - Keep backend changes procedural and simple; follow the existing endpoint flow (auth, validate, act, log, respond).
+  tasks:
+    - Order tasks as DB migration, API, admin portal, member app; include tests and the build/lint commands to run.
+
+operations:
+  apply:
+    guidance:
+      - Do not start implementation until the user has approved the change.
+      - Run the relevant builds, lints and tests before marking tasks complete.
+  archive:
+    guidance:
+      - Confirm delta specs were synced into openspec/specs before archiving.

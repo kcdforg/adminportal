@@ -1,3 +1,5 @@
+> **Legacy notice (2026-11-27):** Requirement specifications moved to [`openspec/specs/`](../openspec/specs) and are now managed with OpenSpec. This folder is frozen: functional, UI and non-functional files are kept for reference only. Still maintained here: `workflows/` (cross-app flows and gaps) and `applications/*/technical/`. Workflow: see `.github/copilot-instructions.md`.
+
 # KCDF Parents — working requirements
 
 This folder contains human-readable working requirements for planning, stakeholder review, and backlog refinement. These documents describe intended product behavior; they are not proof that the behavior is implemented or approved for production.
