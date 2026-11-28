@@ -1,0 +1,2367 @@
+[
+  {
+    "id": "API-ATT-001",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-002",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-003",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-004",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-005",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-006",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-007",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-008",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-009",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-010",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-ATT-011",
+    "old_path": "openspec/specs/api-attendance/spec.md",
+    "new_path": "api-backend-php/attendance"
+  },
+  {
+    "id": "API-GRP-001",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-002",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-003",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-004",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-005",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-006",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-007",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-008",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-009",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-010",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-011",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-012",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-013",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-014",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-015",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-016",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-017",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-018",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-019",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-020",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-021",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-022",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-023",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-033",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-034",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-026",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-027",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-028",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-029",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-030",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-031",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-032",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-024",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-GRP-025",
+    "old_path": "openspec/specs/api-groups/spec.md",
+    "new_path": "api-backend-php/groups"
+  },
+  {
+    "id": "API-MEM-001",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-002",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-003",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-004",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-005",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-006",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-007",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-012",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-011",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-008",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-009",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-MEM-010",
+    "old_path": "openspec/specs/api-members/spec.md",
+    "new_path": "api-backend-php/members"
+  },
+  {
+    "id": "API-BAT-001",
+    "old_path": "openspec/specs/api-batches/spec.md",
+    "new_path": "api-backend-php/batches"
+  },
+  {
+    "id": "API-BAT-002",
+    "old_path": "openspec/specs/api-batches/spec.md",
+    "new_path": "api-backend-php/batches"
+  },
+  {
+    "id": "API-BAT-003",
+    "old_path": "openspec/specs/api-batches/spec.md",
+    "new_path": "api-backend-php/batches"
+  },
+  {
+    "id": "API-BAT-004",
+    "old_path": "openspec/specs/api-batches/spec.md",
+    "new_path": "api-backend-php/batches"
+  },
+  {
+    "id": "API-BAT-005",
+    "old_path": "openspec/specs/api-batches/spec.md",
+    "new_path": "api-backend-php/batches"
+  },
+  {
+    "id": "API-FAM-001",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-002",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-003",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-004",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-005",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-006",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-019",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-007",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-008",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-009",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-010",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-011",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-012",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-013",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-014",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-015",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-016",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-017",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-FAM-018",
+    "old_path": "openspec/specs/api-families/spec.md",
+    "new_path": "api-backend-php/families"
+  },
+  {
+    "id": "API-ENT-001",
+    "old_path": "openspec/specs/api-entities/spec.md",
+    "new_path": "api-backend-php/entities"
+  },
+  {
+    "id": "API-ENT-002",
+    "old_path": "openspec/specs/api-entities/spec.md",
+    "new_path": "api-backend-php/entities"
+  },
+  {
+    "id": "API-ENT-003",
+    "old_path": "openspec/specs/api-entities/spec.md",
+    "new_path": "api-backend-php/entities"
+  },
+  {
+    "id": "API-ENT-004",
+    "old_path": "openspec/specs/api-entities/spec.md",
+    "new_path": "api-backend-php/entities"
+  },
+  {
+    "id": "API-ENR-001",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-002",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-003",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-004",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-005",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-006",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-007",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-008",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-009",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-010",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-011",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-012",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-013",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-014",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ENR-015",
+    "old_path": "openspec/specs/api-enrollments/spec.md",
+    "new_path": "api-backend-php/enrollments"
+  },
+  {
+    "id": "API-ADM-001",
+    "old_path": "openspec/specs/api-administrators/spec.md",
+    "new_path": "api-backend-php/administrators"
+  },
+  {
+    "id": "API-ADM-002",
+    "old_path": "openspec/specs/api-administrators/spec.md",
+    "new_path": "api-backend-php/administrators"
+  },
+  {
+    "id": "API-ADM-003",
+    "old_path": "openspec/specs/api-administrators/spec.md",
+    "new_path": "api-backend-php/administrators"
+  },
+  {
+    "id": "API-ADM-004",
+    "old_path": "openspec/specs/api-administrators/spec.md",
+    "new_path": "api-backend-php/administrators"
+  },
+  {
+    "id": "API-AUTH-003",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-004",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-005",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-006",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-007",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-008",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-009",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-010",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-011",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-012",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-013",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-014",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-015",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-AUTH-016",
+    "old_path": "openspec/specs/api-authentication/spec.md",
+    "new_path": "api-backend-php/authentication"
+  },
+  {
+    "id": "API-PRG-001",
+    "old_path": "openspec/specs/api-programs/spec.md",
+    "new_path": "api-backend-php/programs"
+  },
+  {
+    "id": "API-PRG-003",
+    "old_path": "openspec/specs/api-programs/spec.md",
+    "new_path": "api-backend-php/programs"
+  },
+  {
+    "id": "API-PRG-004",
+    "old_path": "openspec/specs/api-programs/spec.md",
+    "new_path": "api-backend-php/programs"
+  },
+  {
+    "id": "API-PRG-005",
+    "old_path": "openspec/specs/api-programs/spec.md",
+    "new_path": "api-backend-php/programs"
+  },
+  {
+    "id": "API-TRN-001",
+    "old_path": "openspec/specs/api-trainers/spec.md",
+    "new_path": "api-backend-php/trainers"
+  },
+  {
+    "id": "API-TRN-002",
+    "old_path": "openspec/specs/api-trainers/spec.md",
+    "new_path": "api-backend-php/trainers"
+  },
+  {
+    "id": "API-TRN-003",
+    "old_path": "openspec/specs/api-trainers/spec.md",
+    "new_path": "api-backend-php/trainers"
+  },
+  {
+    "id": "API-TRN-004",
+    "old_path": "openspec/specs/api-trainers/spec.md",
+    "new_path": "api-backend-php/trainers"
+  },
+  {
+    "id": "API-SES-001",
+    "old_path": "openspec/specs/api-sessions/spec.md",
+    "new_path": "api-backend-php/sessions"
+  },
+  {
+    "id": "API-SES-002",
+    "old_path": "openspec/specs/api-sessions/spec.md",
+    "new_path": "api-backend-php/sessions"
+  },
+  {
+    "id": "API-SES-003",
+    "old_path": "openspec/specs/api-sessions/spec.md",
+    "new_path": "api-backend-php/sessions"
+  },
+  {
+    "id": "API-SES-004",
+    "old_path": "openspec/specs/api-sessions/spec.md",
+    "new_path": "api-backend-php/sessions"
+  },
+  {
+    "id": "API-SES-005",
+    "old_path": "openspec/specs/api-sessions/spec.md",
+    "new_path": "api-backend-php/sessions"
+  },
+  {
+    "id": "API-NOT-001",
+    "old_path": "openspec/specs/api-notifications/spec.md",
+    "new_path": "api-backend-php/notifications"
+  },
+  {
+    "id": "API-NOT-002",
+    "old_path": "openspec/specs/api-notifications/spec.md",
+    "new_path": "api-backend-php/notifications"
+  },
+  {
+    "id": "API-NOT-003",
+    "old_path": "openspec/specs/api-notifications/spec.md",
+    "new_path": "api-backend-php/notifications"
+  },
+  {
+    "id": "API-NOT-004",
+    "old_path": "openspec/specs/api-notifications/spec.md",
+    "new_path": "api-backend-php/notifications"
+  },
+  {
+    "id": "API-NOT-005",
+    "old_path": "openspec/specs/api-notifications/spec.md",
+    "new_path": "api-backend-php/notifications"
+  },
+  {
+    "id": "API-NOT-006",
+    "old_path": "openspec/specs/api-notifications/spec.md",
+    "new_path": "api-backend-php/notifications"
+  },
+  {
+    "id": "API-POL-001",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-002",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-003",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-004",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-005",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-006",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-007",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-008",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-009",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-010",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-011",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-012",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-POL-013",
+    "old_path": "openspec/specs/api-group-polls/spec.md",
+    "new_path": "api-backend-php/group-polls"
+  },
+  {
+    "id": "API-EVT-001",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-002",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-003",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-004",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-005",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-006",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-007",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-008",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-009",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-010",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-011",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-012",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-EVT-013",
+    "old_path": "openspec/specs/api-group-events/spec.md",
+    "new_path": "api-backend-php/group-events"
+  },
+  {
+    "id": "API-LOG-001",
+    "old_path": "openspec/specs/api-activity-logs/spec.md",
+    "new_path": "api-backend-php/activity-logs"
+  },
+  {
+    "id": "API-LOG-002",
+    "old_path": "openspec/specs/api-activity-logs/spec.md",
+    "new_path": "api-backend-php/activity-logs"
+  },
+  {
+    "id": "API-LOG-003",
+    "old_path": "openspec/specs/api-activity-logs/spec.md",
+    "new_path": "api-backend-php/activity-logs"
+  },
+  {
+    "id": "API-LOG-004",
+    "old_path": "openspec/specs/api-activity-logs/spec.md",
+    "new_path": "api-backend-php/activity-logs"
+  },
+  {
+    "id": "API-POST-001",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-POST-002",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-POST-003",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-POST-004",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-POST-005",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-005",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-006",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-007",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-008",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-009",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-010",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-011",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-012",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-PST-013",
+    "old_path": "openspec/specs/api-group-posts/spec.md",
+    "new_path": "api-backend-php/group-posts"
+  },
+  {
+    "id": "API-INV-001",
+    "old_path": "openspec/specs/api-invitations/spec.md",
+    "new_path": "api-backend-php/invitations"
+  },
+  {
+    "id": "API-INV-002",
+    "old_path": "openspec/specs/api-invitations/spec.md",
+    "new_path": "api-backend-php/invitations"
+  },
+  {
+    "id": "API-INV-003",
+    "old_path": "openspec/specs/api-invitations/spec.md",
+    "new_path": "api-backend-php/invitations"
+  },
+  {
+    "id": "API-INV-004",
+    "old_path": "openspec/specs/api-invitations/spec.md",
+    "new_path": "api-backend-php/invitations"
+  },
+  {
+    "id": "API-INV-005",
+    "old_path": "openspec/specs/api-invitations/spec.md",
+    "new_path": "api-backend-php/invitations"
+  },
+  {
+    "id": "API-PAY-001",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-002",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-003",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-004",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-005",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-006",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-007",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-008",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-009",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-010",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-011",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-012",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "API-PAY-013",
+    "old_path": "openspec/specs/api-payments/spec.md",
+    "new_path": "api-backend-php/payments"
+  },
+  {
+    "id": "UI-ADM-003-01",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-02",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-03",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-04",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-05",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-06",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-07",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "UI-ADM-003-08",
+    "old_path": "openspec/specs/admin-ui-auth/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "ADM-FAM-001",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-002",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-003",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-004",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-005",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-006",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-007",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-008",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-009",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "ADM-FAM-010",
+    "old_path": "openspec/specs/admin-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "UI-ADM-023-01",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-form"
+  },
+  {
+    "id": "UI-ADM-023-02",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-form"
+  },
+  {
+    "id": "UI-ADM-023-03",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-form"
+  },
+  {
+    "id": "UI-ADM-023-04",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-form"
+  },
+  {
+    "id": "UI-ADM-024-01",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "UI-ADM-024-02",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "UI-ADM-024-03",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "UI-ADM-024-04",
+    "old_path": "openspec/specs/admin-ui-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "ADM-GRP-001",
+    "old_path": "openspec/specs/admin-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/groups"
+  },
+  {
+    "id": "ADM-GRP-002",
+    "old_path": "openspec/specs/admin-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/groups"
+  },
+  {
+    "id": "ADM-GRP-003",
+    "old_path": "openspec/specs/admin-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/groups"
+  },
+  {
+    "id": "ADM-ENR-001",
+    "old_path": "openspec/specs/admin-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "ADM-ENR-002",
+    "old_path": "openspec/specs/admin-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "ADM-ENR-003",
+    "old_path": "openspec/specs/admin-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "UI-ADM-007-01",
+    "old_path": "openspec/specs/admin-ui-features/spec.md",
+    "new_path": "kcdf-admin-app/features/dashboard/dashboard"
+  },
+  {
+    "id": "UI-ADM-007-02",
+    "old_path": "openspec/specs/admin-ui-features/spec.md",
+    "new_path": "kcdf-admin-app/features/dashboard/dashboard"
+  },
+  {
+    "id": "ADM-PRG-001",
+    "old_path": "openspec/specs/admin-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/courses"
+  },
+  {
+    "id": "ADM-PRG-002",
+    "old_path": "openspec/specs/admin-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/courses"
+  },
+  {
+    "id": "ADM-PRG-003",
+    "old_path": "openspec/specs/admin-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/courses"
+  },
+  {
+    "id": "ADM-DSH-001",
+    "old_path": "openspec/specs/admin-dashboard/spec.md",
+    "new_path": "kcdf-admin-app/features/dashboard/dashboard"
+  },
+  {
+    "id": "ADM-TRN-001",
+    "old_path": "openspec/specs/admin-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "ADM-TRN-002",
+    "old_path": "openspec/specs/admin-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "ADM-TRN-003",
+    "old_path": "openspec/specs/admin-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "ADM-SES-001",
+    "old_path": "openspec/specs/admin-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "ADM-SES-002",
+    "old_path": "openspec/specs/admin-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "ADM-SES-003",
+    "old_path": "openspec/specs/admin-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "UI-ADM-032-01",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-032-02",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-032-03",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-032-04",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-033-01",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-033-02",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-033-03",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-033-04",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-detail"
+  },
+  {
+    "id": "UI-ADM-034-01",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "UI-ADM-034-02",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "UI-ADM-034-03",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "UI-ADM-034-04",
+    "old_path": "openspec/specs/admin-ui-trainers/spec.md",
+    "new_path": "kcdf-admin-app/features/trainers/trainer-list"
+  },
+  {
+    "id": "ADM-LOG-001",
+    "old_path": "openspec/specs/admin-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/audit-log-list"
+  },
+  {
+    "id": "ADM-LOG-002",
+    "old_path": "openspec/specs/admin-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/audit-log-list"
+  },
+  {
+    "id": "UI-ADM-001-01",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/audit-log-list"
+  },
+  {
+    "id": "UI-ADM-001-02",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/audit-log-list"
+  },
+  {
+    "id": "UI-ADM-001-03",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/audit-log-list"
+  },
+  {
+    "id": "UI-ADM-001-04",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/audit-log-list"
+  },
+  {
+    "id": "UI-ADM-002-01",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/log-diff-dialog"
+  },
+  {
+    "id": "UI-ADM-002-02",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/log-diff-dialog"
+  },
+  {
+    "id": "UI-ADM-002-03",
+    "old_path": "openspec/specs/admin-ui-audit-logs/spec.md",
+    "new_path": "kcdf-admin-app/features/audit-logs/log-diff-dialog"
+  },
+  {
+    "id": "ADM-MBR-001",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "ADM-MBR-002",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "ADM-MBR-003",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "ADM-MBR-004",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "ADM-MBR-005",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "ADM-MBR-006",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "ADM-MBR-007",
+    "old_path": "openspec/specs/admin-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "UI-ADM-025-01",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-form"
+  },
+  {
+    "id": "UI-ADM-025-02",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-form"
+  },
+  {
+    "id": "UI-ADM-025-03",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-form"
+  },
+  {
+    "id": "UI-ADM-025-04",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-form"
+  },
+  {
+    "id": "UI-ADM-026-01",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-list"
+  },
+  {
+    "id": "UI-ADM-026-02",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-list"
+  },
+  {
+    "id": "UI-ADM-026-03",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-list"
+  },
+  {
+    "id": "UI-ADM-026-04",
+    "old_path": "openspec/specs/admin-ui-programs/spec.md",
+    "new_path": "kcdf-admin-app/features/programs/program-list"
+  },
+  {
+    "id": "UI-ADM-027-01",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/attendance-report"
+  },
+  {
+    "id": "UI-ADM-027-02",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/attendance-report"
+  },
+  {
+    "id": "UI-ADM-027-03",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/attendance-report"
+  },
+  {
+    "id": "UI-ADM-027-04",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/attendance-report"
+  },
+  {
+    "id": "UI-ADM-028-01",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/enrollment-report"
+  },
+  {
+    "id": "UI-ADM-028-02",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/enrollment-report"
+  },
+  {
+    "id": "UI-ADM-028-03",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/enrollment-report"
+  },
+  {
+    "id": "UI-ADM-028-04",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/enrollment-report"
+  },
+  {
+    "id": "UI-ADM-029-01",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "UI-ADM-029-02",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "UI-ADM-029-03",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "UI-ADM-029-04",
+    "old_path": "openspec/specs/admin-ui-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "UI-ADM-030-01",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "UI-ADM-030-02",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "UI-ADM-030-03",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "UI-ADM-030-04",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-attendance"
+  },
+  {
+    "id": "UI-ADM-031-01",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-form"
+  },
+  {
+    "id": "UI-ADM-031-02",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-form"
+  },
+  {
+    "id": "UI-ADM-031-03",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-form"
+  },
+  {
+    "id": "UI-ADM-031-04",
+    "old_path": "openspec/specs/admin-ui-sessions/spec.md",
+    "new_path": "kcdf-admin-app/features/sessions/session-form"
+  },
+  {
+    "id": "UI-ADM-015-01",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-ADM-015-02",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-ADM-015-03",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-ADM-015-04",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-ADM-015-05",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-ADM-016-01",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-form-dialog"
+  },
+  {
+    "id": "UI-ADM-016-02",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-form-dialog"
+  },
+  {
+    "id": "UI-ADM-016-03",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-form-dialog"
+  },
+  {
+    "id": "UI-ADM-016-04",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-form-dialog"
+  },
+  {
+    "id": "UI-ADM-017-01",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-list"
+  },
+  {
+    "id": "UI-ADM-017-02",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-list"
+  },
+  {
+    "id": "UI-ADM-017-03",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-list"
+  },
+  {
+    "id": "UI-ADM-017-04",
+    "old_path": "openspec/specs/admin-ui-groups/spec.md",
+    "new_path": "kcdf-admin-app/features/groups/group-list"
+  },
+  {
+    "id": "ADM-BAT-001",
+    "old_path": "openspec/specs/admin-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "ADM-BAT-002",
+    "old_path": "openspec/specs/admin-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "ADM-BAT-003",
+    "old_path": "openspec/specs/admin-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "ADM-NOT-001",
+    "old_path": "openspec/specs/admin-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "ADM-NOT-002",
+    "old_path": "openspec/specs/admin-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "ADM-NOT-003",
+    "old_path": "openspec/specs/admin-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "UI-ADM-018-01",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-detail"
+  },
+  {
+    "id": "UI-ADM-018-02",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-detail"
+  },
+  {
+    "id": "UI-ADM-018-03",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-detail"
+  },
+  {
+    "id": "UI-ADM-018-04",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-detail"
+  },
+  {
+    "id": "UI-ADM-019-01",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-form"
+  },
+  {
+    "id": "UI-ADM-019-02",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-form"
+  },
+  {
+    "id": "UI-ADM-019-03",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-form"
+  },
+  {
+    "id": "UI-ADM-019-04",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-form"
+  },
+  {
+    "id": "UI-ADM-020-01",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "UI-ADM-020-02",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "UI-ADM-020-03",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "UI-ADM-020-04",
+    "old_path": "openspec/specs/admin-ui-members/spec.md",
+    "new_path": "kcdf-admin-app/features/members/member-list"
+  },
+  {
+    "id": "UI-ADM-004-01",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-detail"
+  },
+  {
+    "id": "UI-ADM-004-02",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-detail"
+  },
+  {
+    "id": "UI-ADM-004-03",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-detail"
+  },
+  {
+    "id": "UI-ADM-004-04",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-detail"
+  },
+  {
+    "id": "UI-ADM-005-01",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-form"
+  },
+  {
+    "id": "UI-ADM-005-02",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-form"
+  },
+  {
+    "id": "UI-ADM-005-03",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-form"
+  },
+  {
+    "id": "UI-ADM-005-04",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-form"
+  },
+  {
+    "id": "UI-ADM-005-05",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-form"
+  },
+  {
+    "id": "UI-ADM-006-01",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "UI-ADM-006-02",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "UI-ADM-006-03",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "UI-ADM-006-04",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "UI-ADM-006-05",
+    "old_path": "openspec/specs/admin-ui-batches/spec.md",
+    "new_path": "kcdf-admin-app/features/batches/batch-list"
+  },
+  {
+    "id": "UI-ADM-021-01",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "UI-ADM-021-02",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "UI-ADM-021-03",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "UI-ADM-021-04",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/notification-list"
+  },
+  {
+    "id": "UI-ADM-022-01",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/send-notification"
+  },
+  {
+    "id": "UI-ADM-022-02",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/send-notification"
+  },
+  {
+    "id": "UI-ADM-022-03",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/send-notification"
+  },
+  {
+    "id": "UI-ADM-022-04",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/send-notification"
+  },
+  {
+    "id": "UI-ADM-022-05",
+    "old_path": "openspec/specs/admin-ui-notifications/spec.md",
+    "new_path": "kcdf-admin-app/features/notifications/send-notification"
+  },
+  {
+    "id": "UI-ADM-008-01",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-form"
+  },
+  {
+    "id": "UI-ADM-008-02",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-form"
+  },
+  {
+    "id": "UI-ADM-008-03",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-form"
+  },
+  {
+    "id": "UI-ADM-008-04",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-form"
+  },
+  {
+    "id": "UI-ADM-009-01",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "UI-ADM-009-02",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "UI-ADM-009-03",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "UI-ADM-009-04",
+    "old_path": "openspec/specs/admin-ui-enrollments/spec.md",
+    "new_path": "kcdf-admin-app/features/enrollments/enrollment-list"
+  },
+  {
+    "id": "ADM-RPT-001",
+    "old_path": "openspec/specs/admin-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "ADM-RPT-002",
+    "old_path": "openspec/specs/admin-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "ADM-RPT-003",
+    "old_path": "openspec/specs/admin-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "ADM-RPT-004",
+    "old_path": "openspec/specs/admin-reports/spec.md",
+    "new_path": "kcdf-admin-app/features/reports/payment-report"
+  },
+  {
+    "id": "ADM-AUTH-001",
+    "old_path": "openspec/specs/admin-authentication/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "ADM-AUTH-007",
+    "old_path": "openspec/specs/admin-authentication/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "ADM-AUTH-008",
+    "old_path": "openspec/specs/admin-authentication/spec.md",
+    "new_path": "kcdf-admin-app/features/auth/login"
+  },
+  {
+    "id": "ADM-PAY-001",
+    "old_path": "openspec/specs/admin-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "ADM-PAY-002",
+    "old_path": "openspec/specs/admin-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "ADM-PAY-003",
+    "old_path": "openspec/specs/admin-payments/spec.md",
+    "new_path": "kcdf-admin-app/features/payments/payment-list"
+  },
+  {
+    "id": "UI-ADM-010-01",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-detail"
+  },
+  {
+    "id": "UI-ADM-010-02",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-detail"
+  },
+  {
+    "id": "UI-ADM-010-03",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-detail"
+  },
+  {
+    "id": "UI-ADM-010-04",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-detail"
+  },
+  {
+    "id": "UI-ADM-013-01",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-form"
+  },
+  {
+    "id": "UI-ADM-013-02",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-form"
+  },
+  {
+    "id": "UI-ADM-013-03",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-form"
+  },
+  {
+    "id": "UI-ADM-013-04",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-form"
+  },
+  {
+    "id": "UI-ADM-014-01",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "UI-ADM-014-02",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "UI-ADM-014-03",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "UI-ADM-014-04",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-list"
+  },
+  {
+    "id": "UI-ADM-011-01",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-member-form"
+  },
+  {
+    "id": "UI-ADM-011-02",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-member-form"
+  },
+  {
+    "id": "UI-ADM-011-03",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-member-form"
+  },
+  {
+    "id": "UI-ADM-011-04",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/family-member-form"
+  },
+  {
+    "id": "UI-ADM-012-01",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/member-login-form"
+  },
+  {
+    "id": "UI-ADM-012-02",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/member-login-form"
+  },
+  {
+    "id": "UI-ADM-012-03",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/member-login-form"
+  },
+  {
+    "id": "UI-ADM-012-04",
+    "old_path": "openspec/specs/admin-ui-families/spec.md",
+    "new_path": "kcdf-admin-app/features/families/member-login-form"
+  },
+  {
+    "id": "MEM-FAM-001",
+    "old_path": "openspec/specs/member-family/spec.md",
+    "new_path": "kcdf-parents-app/features/family/family"
+  },
+  {
+    "id": "MEM-FAM-002",
+    "old_path": "openspec/specs/member-family/spec.md",
+    "new_path": "kcdf-parents-app/features/family/family"
+  },
+  {
+    "id": "MEM-POST-001",
+    "old_path": "openspec/specs/member-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/posts"
+  },
+  {
+    "id": "MEM-POST-002",
+    "old_path": "openspec/specs/member-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/posts"
+  },
+  {
+    "id": "UI-MEM-007-01",
+    "old_path": "openspec/specs/member-ui-login/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "UI-MEM-007-02",
+    "old_path": "openspec/specs/member-ui-login/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "UI-MEM-007-03",
+    "old_path": "openspec/specs/member-ui-login/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "UI-MEM-007-04",
+    "old_path": "openspec/specs/member-ui-login/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "UI-MEM-006-01",
+    "old_path": "openspec/specs/member-ui-home/spec.md",
+    "new_path": "kcdf-parents-app/features/home/home"
+  },
+  {
+    "id": "UI-MEM-006-02",
+    "old_path": "openspec/specs/member-ui-home/spec.md",
+    "new_path": "kcdf-parents-app/features/home/home"
+  },
+  {
+    "id": "UI-MEM-006-03",
+    "old_path": "openspec/specs/member-ui-home/spec.md",
+    "new_path": "kcdf-parents-app/features/home/home"
+  },
+  {
+    "id": "UI-MEM-006-04",
+    "old_path": "openspec/specs/member-ui-home/spec.md",
+    "new_path": "kcdf-parents-app/features/home/home"
+  },
+  {
+    "id": "MEM-GRP-001",
+    "old_path": "openspec/specs/member-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "MEM-GRP-002",
+    "old_path": "openspec/specs/member-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "MEM-GRP-003",
+    "old_path": "openspec/specs/member-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "MEM-AUTH-002",
+    "old_path": "openspec/specs/member-authentication/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "MEM-AUTH-009",
+    "old_path": "openspec/specs/member-authentication/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "MEM-AUTH-010",
+    "old_path": "openspec/specs/member-authentication/spec.md",
+    "new_path": "kcdf-parents-app/features/login/login"
+  },
+  {
+    "id": "UI-MEM-004-01",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-004-02",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-004-03",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-004-04",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-004-05",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-005-01",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-005-02",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-005-03",
+    "old_path": "openspec/specs/member-ui-groups/spec.md",
+    "new_path": "kcdf-parents-app/features/groups/group-detail"
+  },
+  {
+    "id": "UI-MEM-003-01",
+    "old_path": "openspec/specs/member-ui-family/spec.md",
+    "new_path": "kcdf-parents-app/features/family/family"
+  },
+  {
+    "id": "UI-MEM-003-02",
+    "old_path": "openspec/specs/member-ui-family/spec.md",
+    "new_path": "kcdf-parents-app/features/family/family"
+  },
+  {
+    "id": "UI-MEM-003-03",
+    "old_path": "openspec/specs/member-ui-family/spec.md",
+    "new_path": "kcdf-parents-app/features/family/family"
+  },
+  {
+    "id": "UI-MEM-003-04",
+    "old_path": "openspec/specs/member-ui-family/spec.md",
+    "new_path": "kcdf-parents-app/features/family/family"
+  },
+  {
+    "id": "MEM-PRO-001",
+    "old_path": "openspec/specs/member-profile/spec.md",
+    "new_path": "kcdf-parents-app/features/me/profile"
+  },
+  {
+    "id": "MEM-PRO-002",
+    "old_path": "openspec/specs/member-profile/spec.md",
+    "new_path": "kcdf-parents-app/features/me/profile"
+  },
+  {
+    "id": "UI-MEM-008-01",
+    "old_path": "openspec/specs/member-ui-me/spec.md",
+    "new_path": "kcdf-parents-app/features/me/profile"
+  },
+  {
+    "id": "UI-MEM-008-02",
+    "old_path": "openspec/specs/member-ui-me/spec.md",
+    "new_path": "kcdf-parents-app/features/me/profile"
+  },
+  {
+    "id": "UI-MEM-008-03",
+    "old_path": "openspec/specs/member-ui-me/spec.md",
+    "new_path": "kcdf-parents-app/features/me/profile"
+  },
+  {
+    "id": "UI-MEM-008-04",
+    "old_path": "openspec/specs/member-ui-me/spec.md",
+    "new_path": "kcdf-parents-app/features/me/profile"
+  },
+  {
+    "id": "UI-MEM-001-01",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/course-detail"
+  },
+  {
+    "id": "UI-MEM-001-02",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/course-detail"
+  },
+  {
+    "id": "UI-MEM-001-03",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/course-detail"
+  },
+  {
+    "id": "UI-MEM-001-04",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/course-detail"
+  },
+  {
+    "id": "UI-MEM-002-01",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/courses"
+  },
+  {
+    "id": "UI-MEM-002-02",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/courses"
+  },
+  {
+    "id": "UI-MEM-002-03",
+    "old_path": "openspec/specs/member-ui-courses/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/courses"
+  },
+  {
+    "id": "UI-MEM-011-01",
+    "old_path": "openspec/specs/member-ui-layouts/spec.md",
+    "new_path": "kcdf-parents-app/shared/layout/tabs"
+  },
+  {
+    "id": "UI-MEM-011-02",
+    "old_path": "openspec/specs/member-ui-layouts/spec.md",
+    "new_path": "kcdf-parents-app/shared/layout/tabs"
+  },
+  {
+    "id": "UI-MEM-011-03",
+    "old_path": "openspec/specs/member-ui-layouts/spec.md",
+    "new_path": "kcdf-parents-app/shared/layout/tabs"
+  },
+  {
+    "id": "UI-MEM-011-04",
+    "old_path": "openspec/specs/member-ui-layouts/spec.md",
+    "new_path": "kcdf-parents-app/shared/layout/tabs"
+  },
+  {
+    "id": "UI-MEM-009-01",
+    "old_path": "openspec/specs/member-ui-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/post-detail"
+  },
+  {
+    "id": "UI-MEM-009-02",
+    "old_path": "openspec/specs/member-ui-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/post-detail"
+  },
+  {
+    "id": "UI-MEM-009-03",
+    "old_path": "openspec/specs/member-ui-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/post-detail"
+  },
+  {
+    "id": "UI-MEM-009-04",
+    "old_path": "openspec/specs/member-ui-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/post-detail"
+  },
+  {
+    "id": "UI-MEM-010-01",
+    "old_path": "openspec/specs/member-ui-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/posts"
+  },
+  {
+    "id": "UI-MEM-010-02",
+    "old_path": "openspec/specs/member-ui-posts/spec.md",
+    "new_path": "kcdf-parents-app/features/posts/posts"
+  },
+  {
+    "id": "MEM-PRG-002",
+    "old_path": "openspec/specs/member-programs/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/courses"
+  },
+  {
+    "id": "MEM-PRG-003",
+    "old_path": "openspec/specs/member-programs/spec.md",
+    "new_path": "kcdf-parents-app/features/courses/courses"
+  },
+  {
+    "id": "UI-ADM-SHR-PAG-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/tailwind-paginator.md",
+    "new_path": "kcdf-admin-app/shared/components/tailwind-paginator"
+  },
+  {
+    "id": "UI-ADM-SHR-STA-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/status-badge.md",
+    "new_path": "kcdf-admin-app/shared/components/status-badge"
+  },
+  {
+    "id": "UI-ADM-SHR-TOA-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/toast-region.md",
+    "new_path": "kcdf-admin-app/shared/components/toast-region"
+  },
+  {
+    "id": "UI-ADM-SHR-ICO-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/icon.md",
+    "new_path": "kcdf-admin-app/shared/components/icon"
+  },
+  {
+    "id": "UI-ADM-SHR-PGH-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/page-header.md",
+    "new_path": "kcdf-admin-app/shared/components/page-header"
+  },
+  {
+    "id": "UI-ADM-SHR-DHO-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/tailwind-dialog-host.md",
+    "new_path": "kcdf-admin-app/shared/components/tailwind-dialog-host"
+  },
+  {
+    "id": "UI-ADM-SHR-MOD-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/tailwind-modal.md",
+    "new_path": "kcdf-admin-app/shared/components/tailwind-modal"
+  },
+  {
+    "id": "UI-ADM-SHR-DAT-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/data-table.md",
+    "new_path": "kcdf-admin-app/shared/components/data-table"
+  },
+  {
+    "id": "UI-ADM-SHR-DAT-002",
+    "old_path": "requirements/applications/admin-portal/ui/shared/data-table.md",
+    "new_path": "kcdf-admin-app/shared/components/data-table"
+  },
+  {
+    "id": "UI-ADM-SHR-CON-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/confirm-dialog.md",
+    "new_path": "kcdf-admin-app/shared/components/confirm-dialog"
+  },
+  {
+    "id": "UI-ADM-SHR-LOD-001",
+    "old_path": "requirements/applications/admin-portal/ui/shared/loading-overlay.md",
+    "new_path": "kcdf-admin-app/shared/components/loading-overlay"
+  },
+  {
+    "id": "UI-ADM-LAY-SID-001",
+    "old_path": "requirements/applications/admin-portal/ui/layouts/sidebar.md",
+    "new_path": "kcdf-admin-app/shared/layout/sidebar"
+  },
+  {
+    "id": "UI-ADM-LAY-MAI-001",
+    "old_path": "requirements/applications/admin-portal/ui/layouts/main-layout.md",
+    "new_path": "kcdf-admin-app/shared/layout/main-layout"
+  },
+  {
+    "id": "NFR-REL-001",
+    "old_path": "openspec/specs/nfr-reliability/spec.md",
+    "new_path": "common/nfr/reliability"
+  },
+  {
+    "id": "NFR-REL-002",
+    "old_path": "openspec/specs/nfr-reliability/spec.md",
+    "new_path": "common/nfr/reliability"
+  },
+  {
+    "id": "NFR-REL-003",
+    "old_path": "openspec/specs/nfr-reliability/spec.md",
+    "new_path": "common/nfr/reliability"
+  },
+  {
+    "id": "NFR-PRF-001",
+    "old_path": "openspec/specs/nfr-performance/spec.md",
+    "new_path": "common/nfr/performance"
+  },
+  {
+    "id": "NFR-SEC-001",
+    "old_path": "openspec/specs/nfr-security/spec.md",
+    "new_path": "common/nfr/security"
+  },
+  {
+    "id": "NFR-SEC-002",
+    "old_path": "openspec/specs/nfr-security/spec.md",
+    "new_path": "common/nfr/security"
+  },
+  {
+    "id": "NFR-SEC-003",
+    "old_path": "openspec/specs/nfr-security/spec.md",
+    "new_path": "common/nfr/security"
+  },
+  {
+    "id": "NFR-SEC-004",
+    "old_path": "openspec/specs/nfr-security/spec.md",
+    "new_path": "common/nfr/security"
+  },
+  {
+    "id": "NFR-SEC-005",
+    "old_path": "openspec/specs/nfr-security/spec.md",
+    "new_path": "common/nfr/security"
+  },
+  {
+    "id": "NFR-SEC-006",
+    "old_path": "openspec/specs/nfr-security/spec.md",
+    "new_path": "common/nfr/security"
+  },
+  {
+    "id": "NFR-MNT-001",
+    "old_path": "openspec/specs/nfr-maintainability/spec.md",
+    "new_path": "common/nfr/maintainability"
+  },
+  {
+    "id": "NFR-MNT-002",
+    "old_path": "openspec/specs/nfr-maintainability/spec.md",
+    "new_path": "common/nfr/maintainability"
+  },
+  {
+    "id": "NFR-OBS-002",
+    "old_path": "openspec/specs/nfr-observability/spec.md",
+    "new_path": "common/nfr/observability"
+  },
+  {
+    "id": "NFR-OBS-003",
+    "old_path": "openspec/specs/nfr-observability/spec.md",
+    "new_path": "common/nfr/observability"
+  }
+]
