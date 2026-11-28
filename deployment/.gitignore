@@ -1,5 +1,0 @@
-/config/config.php
-/config/deploy.env
-/runtime/*
-!/runtime/.gitkeep
-/runtime/installed.lock
