@@ -1,48 +1,59 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import {
   IonContent,
+  IonFab,
   IonIcon,
   IonLabel,
   IonModal,
   IonSegment,
   IonSegmentButton,
+  ToastController,
 } from '@ionic/angular/standalone';
-import { GroupContent, GroupMember, GroupMemberCandidate, ParentGroup, PollResults } from '../core/member-models';
+import { GroupContent, GroupMember, ParentGroup, PollResults } from '../core/member-models';
+import { PostExcerptComponent } from '../posts/post-excerpt.component';
 import { MemberApiService } from '../core/member-api.service';
+import { MemberSessionStore } from '../core/member-session.store';
 
 @Component({
   selector: 'app-group-detail',
   templateUrl: './group-detail.page.html',
   styleUrl: './group-detail.page.scss',
-  imports: [FormsModule, RouterLink, IonContent, IonIcon, IonLabel, IonModal, IonSegment, IonSegmentButton],
+  imports: [DatePipe, PostExcerptComponent, FormsModule, RouterLink, IonContent, IonFab, IonIcon, IonLabel, IonModal, IonSegment, IonSegmentButton],
 })
 export class GroupDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly api = inject(MemberApiService);
+  private readonly session = inject(MemberSessionStore);
+  private readonly toastController = inject(ToastController);
   readonly groupId = Number(this.route.snapshot.paramMap.get('id'));
   group: ParentGroup | null = null;
   members: GroupMember[] = [];
   announcements: GroupContent[] = [];
   polls: GroupContent[] = [];
   events: GroupContent[] = [];
-  memberCandidates: GroupMemberCandidate[] = [];
   pollResults: Record<number, PollResults> = {};
   selectedPollOptions: Record<number, number[]> = {};
   activeSection = 'posts';
-  activeModal: 'member' | 'posts' | 'events' | 'polls' | null = null;
-  memberCandidateSearch = '';
-  selectedCandidateId = 0;
+  menuOpen = false;
+  roleMenuMember: GroupMember | null = null;
+  readonly roles: { value: GroupMember['member_role']; label: string }[] = [
+    { value: 'member', label: 'Member' },
+    { value: 'moderator', label: 'Moderator' },
+    { value: 'admin', label: 'Admin' },
+    { value: 'owner', label: 'Owner' },
+  ];
+  private pressTimer: ReturnType<typeof setTimeout> | null = null;
+  activeModal: 'posts' | 'events' | 'polls' | null = null;
   contentError = '';
-  memberError = '';
   saving = false;
   contentForm = {
     title: '',
     content: '',
-    options: '',
     allow_multiple: false,
     allow_vote_change: false,
     show_results_before_voting: false,
@@ -52,6 +63,7 @@ export class GroupDetailPage implements OnInit {
     location: '',
     capacity: null as number | null,
   };
+  pollOptions: string[] = ['', ''];
   loading = true;
   error = '';
 
@@ -112,71 +124,42 @@ export class GroupDetailPage implements OnInit {
     return ['owner', 'admin', 'moderator'].includes(this.group?.my_role ?? '');
   }
 
-  canManageMembers(): boolean {
-    return ['owner', 'admin'].includes(this.group?.my_role ?? '');
+  isOwner(): boolean {
+    return this.group?.my_role === 'owner';
   }
 
-  openMemberModal(): void {
-    this.activeModal = 'member';
-    this.memberError = '';
-    this.memberCandidateSearch = '';
-    this.selectedCandidateId = 0;
-    this.loadMemberCandidates();
+  canChangeRole(member: GroupMember): boolean {
+    return this.isOwner() && member.member_id !== this.session.profile()?.id;
   }
 
-  loadMemberCandidates(): void {
-    this.memberError = '';
-    this.api.getGroupMemberCandidates(this.groupId, this.memberCandidateSearch).subscribe({
-      next: (candidates) => {
-        const existingIds = new Set(this.members.map((member) => member.member_id));
-        this.memberCandidates = candidates.filter((candidate) => !existingIds.has(candidate.id));
-      },
-      error: () => this.memberError = 'Eligible members could not be loaded.',
-    });
+  startPress(member: GroupMember): void {
+    if (!this.canChangeRole(member)) return;
+    this.cancelPress();
+    this.pressTimer = setTimeout(() => this.openRoleMenu(member), 500);
   }
 
-  addMember(): void {
-    if (!this.selectedCandidateId) {
-      this.memberError = 'Choose a member to add.';
-      return;
-    }
-    this.saving = true;
-    this.api.addGroupMember(this.groupId, this.selectedCandidateId).subscribe({
+  cancelPress(): void {
+    if (this.pressTimer) clearTimeout(this.pressTimer);
+    this.pressTimer = null;
+  }
+
+  openRoleMenu(member: GroupMember): void {
+    if (this.canChangeRole(member)) this.roleMenuMember = member;
+  }
+
+  setRole(role: GroupMember['member_role']): void {
+    const member = this.roleMenuMember;
+    this.roleMenuMember = null;
+    if (!member || role === member.member_role) return;
+    this.api.updateGroupMemberRole(this.groupId, member.member_id, role).subscribe({
       next: () => {
-        this.saving = false;
-        this.closeModal();
+        void this.showToast('Role updated');
         this.api.getGroupMembers(this.groupId).subscribe({
           next: (members) => this.members = members,
-          error: () => this.error = 'The member was added, but the member list could not be refreshed.',
+          error: () => this.error = 'The role was updated, but the member list could not be refreshed.',
         });
       },
-      error: () => {
-        this.saving = false;
-        this.memberError = 'The member could not be added.';
-      },
-    });
-  }
-
-  changeMemberRole(member: GroupMember, event: Event): void {
-    const memberRole = (event.target as HTMLSelectElement).value as GroupMember['member_role'];
-    if (memberRole === member.member_role) return;
-    this.api.updateGroupMemberRole(this.groupId, member.member_id, memberRole).subscribe({
-      next: () => this.api.getGroupMembers(this.groupId).subscribe({
-        next: (members) => this.members = members,
-        error: () => this.error = 'The role was updated, but the member list could not be refreshed.',
-      }),
       error: () => this.error = 'The member role could not be updated.',
-    });
-  }
-
-  removeMember(member: GroupMember): void {
-    if (!window.confirm(`Remove ${member.member_name} from this group?`)) return;
-    this.api.removeGroupMember(this.groupId, member.member_id).subscribe({
-      next: () => this.api.getGroupMembers(this.groupId).subscribe({
-        next: (members) => this.members = members,
-        error: () => this.error = 'The member was removed, but the member list could not be refreshed.',
-      }),
-      error: () => this.error = 'The member could not be removed.',
     });
   }
 
@@ -186,7 +169,6 @@ export class GroupDetailPage implements OnInit {
     this.contentForm = {
       title: '',
       content: '',
-      options: '',
       allow_multiple: false,
       allow_vote_change: false,
       show_results_before_voting: false,
@@ -196,10 +178,11 @@ export class GroupDetailPage implements OnInit {
       location: '',
       capacity: null,
     };
+    this.pollOptions = ['', ''];
   }
 
   saveContent(): void {
-    if (!this.activeModal || this.activeModal === 'member') return;
+    if (!this.activeModal) return;
     const resource = this.activeModal;
     const payload: Record<string, unknown> = {
       title: this.contentForm.title.trim(),
@@ -207,7 +190,7 @@ export class GroupDetailPage implements OnInit {
       status: 'published',
     };
     if (resource === 'polls') {
-      const options = this.contentForm.options.split('\n').map((option) => option.trim()).filter(Boolean);
+      const options = this.pollOptions.map((option) => option.trim()).filter(Boolean);
       if (options.length < 2 || options.length > 10) {
         this.contentError = 'Enter between 2 and 10 poll options.';
         return;
@@ -220,6 +203,10 @@ export class GroupDetailPage implements OnInit {
         closes_at: this.contentForm.closes_at || null,
       });
     } else if (resource === 'events') {
+      if (!this.contentForm.start_at || !this.contentForm.end_at || this.contentForm.end_at <= this.contentForm.start_at) {
+        this.contentError = 'The end time must be after the start time.';
+        return;
+      }
       Object.assign(payload, {
         start_at: this.contentForm.start_at,
         end_at: this.contentForm.end_at,
@@ -233,7 +220,9 @@ export class GroupDetailPage implements OnInit {
       next: () => {
         this.saving = false;
         this.closeModal();
+        this.activeSection = resource;
         this.refreshContent(resource);
+        void this.showToast(resource === 'posts' ? 'Post published' : resource === 'events' ? 'Event created' : 'Poll created');
       },
       error: () => {
         this.saving = false;
@@ -242,12 +231,43 @@ export class GroupDetailPage implements OnInit {
     });
   }
 
+  fabLabel(): string {
+    if (this.activeSection === 'members') return '';
+    if (!this.isGroupManager()) return '';
+    return { posts: 'New post', events: 'New event', polls: 'New poll' }[this.activeSection] ?? '';
+  }
+
+  openFabAction(): void {
+    if (this.activeSection === 'posts' || this.activeSection === 'events' || this.activeSection === 'polls') this.openContentModal(this.activeSection);
+  }
+
+  onStartChange(): void {
+    const { start_at, end_at } = this.contentForm;
+    if (!start_at || (end_at && end_at > start_at)) return;
+    const end = new Date(start_at);
+    end.setHours(end.getHours() + 1);
+    const pad = (value: number) => String(value).padStart(2, '0');
+    this.contentForm.end_at = `${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}T${pad(end.getHours())}:${pad(end.getMinutes())}`;
+  }
+
+  addPollOption(): void {
+    if (this.pollOptions.length < 10) this.pollOptions.push('');
+  }
+
+  removePollOption(index: number): void {
+    if (this.pollOptions.length > 2) this.pollOptions.splice(index, 1);
+  }
+
+  private async showToast(message: string): Promise<void> {
+    const toast = await this.toastController.create({ message, duration: 2500, position: 'top' });
+    await toast.present();
+  }
+
   closeModal(): void {
     this.activeModal = null;
   }
 
   modalTitle(): string {
-    if (this.activeModal === 'member') return 'Add group member';
     if (this.activeModal === 'posts') return 'Create post';
     if (this.activeModal === 'events') return 'Create event';
     if (this.activeModal === 'polls') return 'Create poll';
@@ -275,6 +295,7 @@ export class GroupDetailPage implements OnInit {
   }
 
   leaveGroup(): void {
+    this.menuOpen = false;
     if (!window.confirm('Leave this group? You may lose access to its members-only content.')) return;
     this.api.leaveGroup(this.groupId).subscribe({
       next: () => void this.router.navigateByUrl('/groups'),

@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { PostExcerptComponent } from '../posts/post-excerpt.component';
 import { RouterLink } from '@angular/router';
 import {
   IonButton,
@@ -16,7 +17,7 @@ import { MemberSessionStore } from '../core/member-session.store';
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [DatePipe, RouterLink, IonButton, IonCard, IonCardContent, IonContent, IonIcon],
+  imports: [DatePipe, PostExcerptComponent, RouterLink, IonButton, IonCard, IonCardContent, IonContent, IonIcon],
 })
 export class HomePage implements OnInit {
   private readonly api = inject(MemberApiService);

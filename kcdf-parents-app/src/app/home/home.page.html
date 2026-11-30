@@ -43,7 +43,7 @@
                   <span>{{ post.groupName }} · {{ post.createdAt | date:'dd MMM yyyy' }}</span>
                 </div>
                 <h3>{{ post.title }}</h3>
-                <p class="excerpt">{{ post.content || 'Open this post to read the full announcement.' }}</p>
+                <app-post-excerpt [text]="post.content || 'Open this post to read the full announcement.'" />
               </ion-card-content>
             </ion-card>
           </a>

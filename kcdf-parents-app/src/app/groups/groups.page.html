@@ -17,23 +17,15 @@
                 <ion-icon [name]="group.icon"></ion-icon>
               </span>
               <div class="group-copy">
-                <div class="group-heading">
-                  <h1>{{ group.name }}</h1>
-                  <span class="category">{{ group.categoryName }}</span>
-                </div>
-                @if (group.my_role) {
-                  <p class="membership-state">You are a member</p>
-                } @else if (group.visibility === 'public') {
-                  <p class="membership-state">Open to join</p>
+                <h1>{{ group.name }}</h1>
+                <p class="group-meta">{{ group.categoryName }} · {{ group.member_count ?? 0 }} members</p>
+                @if (group.description) {
+                  <p class="description">{{ group.description }}</p>
                 }
-                @if (group.display_name && group.display_name !== group.group_name) {
-                  <p class="internal-name">{{ group.group_name }}</p>
-                }
-                <p class="description">{{ group.description }}</p>
-                <div class="group-details">
-                  <span><ion-icon name="people-outline"></ion-icon>{{ group.member_count ?? 0 }} members</span>
-                </div>
               </div>
+              @if (!group.my_role && group.visibility === 'public') {
+                <span class="category">Join</span>
+              }
               <ion-icon class="card-arrow" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
             </ion-card-content>
           </ion-card>

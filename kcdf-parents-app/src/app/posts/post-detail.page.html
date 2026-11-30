@@ -15,14 +15,9 @@
       </section>
     } @else if (post(); as selectedPost) {
       <article class="post-detail">
-        <div class="post-visual" aria-hidden="true">
-          <span class="visual-orbit"></span>
-          <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
-          <span class="category">{{ selectedPost.groupName }}</span>
-        </div>
         <div class="post-body">
           <div class="post-meta">
-            <span>{{ selectedPost.createdAt | date:'dd MMM yyyy' }}</span>
+            <span>{{ selectedPost.groupName }} · {{ selectedPost.createdAt | date:'dd MMM yyyy' }}</span>
           </div>
           <h1>{{ selectedPost.title }}</h1>
           <div class="post-content">

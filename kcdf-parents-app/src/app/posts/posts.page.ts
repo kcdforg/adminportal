@@ -9,13 +9,14 @@ import {
   IonSpinner,
 } from '@ionic/angular/standalone';
 import { MemberApiService } from '../core/member-api.service';
+import { PostExcerptComponent } from './post-excerpt.component';
 import { MemberPost } from '../core/member-models';
 
 @Component({
   selector: 'app-posts',
   templateUrl: './posts.page.html',
   styleUrl: './posts.page.scss',
-  imports: [DatePipe, RouterLink, IonCard, IonCardContent, IonContent, IonIcon, IonSpinner],
+  imports: [DatePipe, RouterLink, IonCard, IonCardContent, IonContent, IonSpinner, PostExcerptComponent],
 })
 export class PostsPage implements OnInit {
   private readonly api = inject(MemberApiService);

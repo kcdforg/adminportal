@@ -52,7 +52,7 @@ ion-content {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  padding: 0.85rem;
+  padding: 0.6rem 0.75rem;
 }
 
 .group-icon {
@@ -95,11 +95,10 @@ ion-content {
   font-weight: 650;
 }
 
-.group-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
+.group-meta {
+  margin: 0.1rem 0 0;
+  color: #65756a;
+  font-size: 0.75rem;
 }
 
 h1 {
