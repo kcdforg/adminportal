@@ -1,5 +1,5 @@
 ion-content {
-  --background: #f7f8f4;
+  --background: var(--app-page);
 }
 
 .page-wrap {
@@ -11,18 +11,18 @@ ion-content {
 .group-grid {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 1.35rem;
 }
 
 .load-error,
 .empty-groups {
   padding: 1rem;
-  color: #65756a;
+  color: var(--app-text-muted);
   font-size: 0.85rem;
 }
 
 .load-error {
-  color: #a13737;
+  color: var(--app-danger);
 }
 
 .group-card {
@@ -44,7 +44,7 @@ ion-content {
 
 .card-link:focus-visible {
   border-radius: 0.9rem;
-  outline: 2px solid #315f45;
+  outline: 2px solid var(--app-primary);
   outline-offset: 3px;
 }
 
@@ -97,14 +97,14 @@ ion-content {
 
 .group-meta {
   margin: 0.1rem 0 0;
-  color: #65756a;
+  color: var(--app-text-muted);
   font-size: 0.75rem;
 }
 
-h1 {
+h2 {
   overflow: hidden;
   margin: 0;
-  color: #263c2e;
+  color: var(--app-text);
   font-size: 1rem;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -115,7 +115,7 @@ h1 {
   display: -webkit-box;
   overflow: hidden;
   margin: 0.25rem 0 0;
-  color: #6e7a71;
+  color: var(--app-text-muted);
   font-size: 0.78rem;
   line-height: 1.4;
   -webkit-box-orient: vertical;
@@ -133,7 +133,7 @@ h1 {
   flex-wrap: wrap;
   gap: 0.35rem 0.85rem;
   margin-top: 0.45rem;
-  color: #65756a;
+  color: var(--app-text-muted);
   font-size: 0.7rem;
 }
 

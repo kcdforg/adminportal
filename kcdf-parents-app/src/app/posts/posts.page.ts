@@ -1,6 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import {
   IonCard,
   IonCardContent,
@@ -16,7 +15,7 @@ import { MemberPost } from '../core/member-models';
   selector: 'app-posts',
   templateUrl: './posts.page.html',
   styleUrl: './posts.page.scss',
-  imports: [DatePipe, RouterLink, IonCard, IonCardContent, IonContent, IonSpinner, PostExcerptComponent],
+  imports: [DatePipe, IonCard, IonCardContent, IonContent, IonSpinner, PostExcerptComponent],
 })
 export class PostsPage implements OnInit {
   private readonly api = inject(MemberApiService);

@@ -10,6 +10,9 @@ import {
 import { MemberApiService } from '../core/member-api.service';
 import { ParentGroup } from '../core/member-models';
 
+type DisplayGroup = ParentGroup & { name: string; categoryName: string; icon: string; color: string };
+type GroupCategory = { name: string; groups: DisplayGroup[] };
+
 @Component({
   selector: 'app-groups',
   templateUrl: './groups.page.html',
@@ -18,7 +21,8 @@ import { ParentGroup } from '../core/member-models';
 })
 export class GroupsPage implements OnInit {
   private readonly api = inject(MemberApiService);
-  groups: Array<ParentGroup & { name: string; categoryName: string; icon: string; color: string }> = [];
+  groups: DisplayGroup[] = [];
+  groupCategories: GroupCategory[] = [];
   loading = true;
   error = '';
 
@@ -28,10 +32,11 @@ export class GroupsPage implements OnInit {
         this.groups = groups.map((group) => ({
           ...group,
           name: group.display_name || group.group_name,
-          categoryName: group.category?.category_name ?? 'Community',
+          categoryName: group.category?.category_name?.trim() || 'Community',
           icon: 'people-outline',
           color: 'sage',
         }));
+        this.groupCategories = this.organizeByCategory(this.groups);
         this.loading = false;
       },
       error: () => {
@@ -39,5 +44,20 @@ export class GroupsPage implements OnInit {
         this.loading = false;
       },
     });
+  }
+
+  organizeByCategory(groups: DisplayGroup[]): GroupCategory[] {
+    const categories = new Map<string, GroupCategory>();
+    for (const group of groups) {
+      const name = group.categoryName || 'Community';
+      const key = name.toLocaleLowerCase();
+      const category = categories.get(key);
+      if (category) {
+        category.groups.push(group);
+      } else {
+        categories.set(key, { name, groups: [group] });
+      }
+    }
+    return [...categories.values()];
   }
 }

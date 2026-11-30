@@ -16,17 +16,18 @@
 
     <section class="post-list" aria-label="Community posts">
       @for (post of posts(); track post.id) {
-        <a class="card-link" [routerLink]="['/posts', post.id]" [attr.aria-label]="'Read ' + post.title">
+        <article class="card-link post-card-link" role="button" tabindex="0"
+          [attr.aria-label]="'Expand ' + post.title" (click)="excerpt.toggle()" (keydown.enter)="excerpt.toggle()">
           <ion-card class="post-card">
             <ion-card-content>
               <div class="post-meta">
                 <span>{{ post.groupName }} · {{ post.createdAt | date:'dd MMM yyyy' }}</span>
               </div>
               <h2>{{ post.title }}</h2>
-              <app-post-excerpt [text]="post.content || 'Open this post to read the full announcement.'" />
+              <app-post-excerpt #excerpt [expandable]="true" [text]="post.content || 'This announcement has no additional content.'" />
             </ion-card-content>
           </ion-card>
-        </a>
+        </article>
       }
     </section>
   </main>

@@ -1,13 +1,25 @@
 .bottom-tabs {
-  --background: white;
-  border-top: 1px solid #e9eee9;
-  box-shadow: 0 -3px 14px rgb(32 56 43 / 5%);
+  --background: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  box-shadow: 0 -3px 14px rgb(32 56 43 / 8%);
 }
 
 .bottom-tabs ion-tab-button {
-  --color: #78857b;
-  --color-selected: #315f45;
+  --color: var(--app-text-muted);
+  --color-focused: var(--app-focus);
+  --color-selected: var(--app-primary-strong);
   font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.bottom-tabs ion-tab-button.tab-selected ion-icon,
+.bottom-tabs ion-tab-button.tab-selected ion-label {
+  font-weight: 800;
+}
+
+.bottom-tabs ion-tab-button:focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: -3px;
 }
 
 .bottom-tabs ion-tab-button ion-icon {
@@ -15,20 +27,32 @@
 }
 
 .app-header {
-  box-shadow: 0 2px 12px rgb(24 49 37 / 7%);
+  background: var(--app-primary);
+  box-shadow: 0 2px 12px rgb(24 49 37 / 20%);
+}
+
+.app-header ion-toolbar {
+  --background: var(--app-primary);
+  --color: #fff;
+}
+
+.app-header ion-menu-button,
+.app-header ion-button,
+.app-header ion-icon {
+  color: #fff;
 }
 
 .brand {
   margin-left: 0.25rem;
-  color: #1d392b;
+  color: #fff;
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
 .brand span {
-  color: var(--ion-color-primary);
-  font-weight: 500;
+  color: #dceadf;
+  font-weight: 600;
 }
 
 .menu-brand {
@@ -40,10 +64,11 @@
 
 ion-menu ion-item {
   --border-radius: 0.75rem;
+  --color: var(--app-text);
   --padding-start: 1rem;
   margin: 0.25rem 0.6rem;
 }
 
 ion-menu ion-icon {
-  color: var(--ion-color-primary);
+  color: var(--app-primary);
 }

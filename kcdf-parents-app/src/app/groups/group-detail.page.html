@@ -131,12 +131,11 @@
       } @else {
         <section class="detail-list" aria-label="Group announcements">
           @for (announcement of announcements; track announcement.id) {
-            <article class="list-row announcement">
-              <a class="post-link" [routerLink]="['/posts', announcement.id]">
-                <span class="row-meta">{{ announcement.created_at | date: 'EEE, d MMM · h:mm a' }}</span>
-                <h2>{{ announcement.title }}</h2>
-                @if (announcement.content) { <app-post-excerpt [text]="announcement.content" /> }
-              </a>
+            <article class="list-row announcement post-link" role="button" tabindex="0"
+              [attr.aria-label]="'Expand ' + announcement.title" (click)="excerpt.toggle()" (keydown.enter)="excerpt.toggle()">
+              <span class="row-meta">{{ announcement.created_at | date: 'EEE, d MMM · h:mm a' }}</span>
+              <h2>{{ announcement.title }}</h2>
+              <app-post-excerpt #excerpt [expandable]="true" [text]="announcement.content || 'This announcement has no additional content.'" />
             </article>
           } @empty {
             <p class="empty-state">There are no announcements yet.</p>
@@ -145,15 +144,15 @@
       }
 
       @if (activeModal) {
-        <ion-modal [isOpen]="activeModal !== null" (didDismiss)="closeModal()" [attr.aria-label]="modalTitle()">
+        <ion-modal class="group-content-modal" [isOpen]="activeModal !== null" [class.post-modal]="activeModal === 'posts'" (didDismiss)="closeModal()" [attr.aria-label]="modalTitle()">
           <ng-template>
-            <section class="group-modal">
+            <section class="group-modal" [class.post-modal-content]="activeModal === 'posts'">
               <header class="modal-header">
                 <h2>{{ modalTitle() }}</h2>
                 <button class="close-button" type="button" (click)="closeModal()" aria-label="Close">×</button>
               </header>
 
-                <form (ngSubmit)="saveContent()">
+                <form class="content-form" (ngSubmit)="saveContent()">
                 <label class="modal-field">
                   Title
                   <input name="contentTitle" [(ngModel)]="contentForm.title" maxlength="255" required />

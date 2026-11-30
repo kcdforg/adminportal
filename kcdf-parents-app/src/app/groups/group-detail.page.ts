@@ -184,6 +184,10 @@ export class GroupDetailPage implements OnInit {
   saveContent(): void {
     if (!this.activeModal) return;
     const resource = this.activeModal;
+    if (!this.contentForm.title.trim()) {
+      this.contentError = 'Enter a title.';
+      return;
+    }
     const payload: Record<string, unknown> = {
       title: this.contentForm.title.trim(),
       content: this.contentForm.content.trim() || null,
