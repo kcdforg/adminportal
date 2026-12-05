@@ -33,6 +33,9 @@ return function (RouteCollector $routeCollector): void {
 
     $routeCollector->addRoute('PATCH', '/api/v1/attendance/{id:[0-9]+}', 'attendance/patch.php');
 
+    $routeCollector->addRoute('GET', '/api/v1/me/courses', 'me/courses.php');
+    $routeCollector->addRoute('GET', '/api/v1/me/batches/{id:[0-9]+}/sessions', 'me/batch-sessions.php');
+
     $routeCollector->addRoute('GET', '/api/v1/enrollments', 'enrollments/index.php');
     $routeCollector->addRoute('POST', '/api/v1/enrollments', 'enrollments/store.php');
     $routeCollector->addRoute('GET', '/api/v1/enrollments/{id:[0-9]+}', 'enrollments/show.php');

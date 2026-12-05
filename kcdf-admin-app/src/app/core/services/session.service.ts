@@ -11,6 +11,10 @@ export class SessionService {
     return this.api.list<Session>(`/batches/${batchId}/sessions`, params);
   }
 
+  getAllByBatch(batchId: number, params?: ListParams): Observable<Session[]> {
+    return this.api.listAll<Session>(`/batches/${batchId}/sessions`, params);
+  }
+
   get(id: number): Observable<ApiResponse<Session>> {
     return this.api.get<Session>(`/sessions/${id}`);
   }

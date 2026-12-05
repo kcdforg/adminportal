@@ -78,6 +78,75 @@
     }
   ],
   "paths": {
+    "/me/courses": {
+      "get": {
+        "tags": ["batches"],
+        "summary": "List courses for active family members",
+        "operationId": "get_family_courses",
+        "description": "Returns active or pending enrollments for students currently in a family shared with the authenticated member. All active family roles have access.",
+        "security": [{"BearerAuth": []}],
+        "responses": {
+          "200": {
+            "description": "Family course enrollments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {"type": "boolean"},
+                    "data": {"type": "array", "items": {"type": "object", "properties": {
+                      "id": {"type": "integer"},
+                      "member_id": {"type": "integer"},
+                      "batch_id": {"type": "integer"},
+                      "status": {"type": "string"},
+                      "member": {"type": "object", "properties": {"first_name": {"type": "string"}, "last_name": {"type": "string"}}},
+                      "batch": {"type": "object", "description": "Batch and program details"}
+                    }}}
+                  }
+                }
+              }
+            }
+          },
+          "401": {"description": "Missing or invalid token"},
+          "403": {"description": "Not a member account"}
+        }
+      }
+    },
+    "/me/batches/{id}/sessions": {
+      "get": {
+        "tags": ["batches"],
+        "summary": "List completed batch classes and student attendance",
+        "operationId": "get_family_batch_sessions",
+        "security": [{"BearerAuth": []}],
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}},
+          {"name": "student_id", "in": "query", "required": true, "schema": {"type": "integer"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "Completed classes, newest first",
+            "content": {"application/json": {"schema": {
+              "type": "object",
+              "properties": {
+                "success": {"type": "boolean"},
+                "data": {"type": "array", "items": {"type": "object", "properties": {
+                  "id": {"type": "integer"},
+                  "session_number": {"type": "integer", "nullable": true},
+                  "session_title": {"type": "string", "nullable": true},
+                  "session_date": {"type": "string", "format": "date"},
+                  "start_time": {"type": "string", "nullable": true},
+                  "end_time": {"type": "string", "nullable": true},
+                  "status": {"type": "string", "enum": ["completed"]},
+                  "attendance_status": {"type": "string", "nullable": true, "enum": ["present", "absent", "late", "excused"]}
+                }}}
+              }
+            }}}
+          },
+          "401": {"description": "Missing or invalid token"},
+          "403": {"description": "Caller and student do not share an active family enrollment"}
+        }
+      }
+    },
     "/auth/login": {
       "post": {
         "tags": [

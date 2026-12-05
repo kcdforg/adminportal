@@ -272,7 +272,7 @@ export interface Batch {
   batch_name: string;
   program_id: number;
   trainer_id: number;
-  capacity: number;
+  capacity: number | null;
   start_date: string;
   end_date: string | null;
   schedule_days: string | null;

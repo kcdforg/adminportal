@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable, forkJoin, map, of, switchMap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
-  ApiResponse, Course, CourseBatch, FamilyMember, GroupContent, GroupMember, GroupMemberCandidate,
+  ApiResponse, BatchClass, Course, CourseBatch, FamilyEnrollment, FamilyMember, GroupContent, GroupMember, GroupMemberCandidate,
   InvitationDetails, LoginResponse, MemberNotification, MemberPost, MemberProfile, ParentGroup, PollResults,
 } from './member-models';
 
@@ -133,6 +133,16 @@ export class MemberApiService {
 
   getCourses(): Observable<Course[]> {
     return this.unwrapList(this.http.get<ApiResponse<Course[] | { data: Course[] }>>(`${environment.apiUrl}/programs`));
+  }
+
+  getFamilyCourses(): Observable<FamilyEnrollment[]> {
+    return this.unwrap(this.http.get<ApiResponse<FamilyEnrollment[]>>(`${environment.apiUrl}/me/courses`));
+  }
+
+  getBatchClasses(batchId: number, studentId: number): Observable<BatchClass[]> {
+    return this.unwrap(this.http.get<ApiResponse<BatchClass[]>>(
+      `${environment.apiUrl}/me/batches/${batchId}/sessions?student_id=${studentId}`,
+    ));
   }
 
   getCourse(courseId: number): Observable<Course> {

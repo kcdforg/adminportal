@@ -7,7 +7,7 @@ import {
   IonIcon,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { Course } from '../core/member-models';
+import { FamilyEnrollment } from '../core/member-models';
 import { MemberApiService } from '../core/member-api.service';
 
 @Component({
@@ -18,18 +18,18 @@ import { MemberApiService } from '../core/member-api.service';
 })
 export class CoursesPage implements OnInit {
   private readonly api = inject(MemberApiService);
-  readonly courses = signal<Course[]>([]);
+  readonly enrollments = signal<FamilyEnrollment[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
 
   ngOnInit(): void {
-    this.api.getCourses().subscribe({
-      next: (courses) => {
-        this.courses.set(courses.filter((course) => course.status === undefined || course.status === 'active'));
+    this.api.getFamilyCourses().subscribe({
+      next: (enrollments) => {
+        this.enrollments.set(enrollments.filter((e) => !!e.batch));
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Programs could not be loaded. Please try again later.');
+        this.error.set('Courses could not be loaded. Please try again later.');
         this.loading.set(false);
       },
     });

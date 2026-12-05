@@ -108,6 +108,26 @@ export interface Course {
   status?: string;
 }
 
+export interface FamilyEnrollment {
+  id: number;
+  member_id: number;
+  batch_id: number;
+  status: string;
+  member?: { first_name?: string; last_name?: string } | null;
+  batch?: (CourseBatch & { schedule_days?: string | null; start_time?: string | null; end_time?: string | null }) | null;
+}
+
+export interface BatchClass {
+  id: number;
+  session_number: number | null;
+  session_title: string | null;
+  session_date: string;
+  start_time: string | null;
+  end_time: string | null;
+  status: string;
+  attendance_status: 'present' | 'absent' | 'late' | 'excused' | null;
+}
+
 export interface CourseBatch {
   id: number;
   batch_name: string;

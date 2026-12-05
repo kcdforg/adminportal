@@ -46,7 +46,7 @@ export class SidebarComponent {
     {
       title: 'Academics',
       items: [
-        { label: 'Programs', icon: 'auto_stories', route: '/programs', roles: ['super_admin', 'program_manager'] },
+        { label: 'Courses', icon: 'auto_stories', route: '/programs', roles: ['super_admin', 'program_manager'] },
         { label: 'Batches', icon: 'groups', route: '/batches', roles: ['super_admin', 'program_manager'] },
         { label: 'Enrollments', icon: 'assignment', route: '/enrollments', roles: ['super_admin', 'program_manager', 'accounts'] },
       ]

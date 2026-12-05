@@ -12,11 +12,13 @@ import { ProgramFormComponent } from '../program-form/program-form.component';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { TailwindPaginatorComponent, TailwindPageEvent } from '../../../shared/components/paginator/tailwind-paginator.component';
 
+import { RouterModule } from '@angular/router';
+
 @Component({
   selector: 'app-program-list',
   standalone: true,
   imports: [
-    CommonModule, ReactiveFormsModule,
+    CommonModule, ReactiveFormsModule, RouterModule,
     TailwindPaginatorComponent,
     StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, CurrencyInrPipe, AppIconComponent,
   ],

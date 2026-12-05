@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { EMPTY, Observable, expand, map, reduce } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, ApiListResponse, ListParams } from '../models';
 
@@ -27,6 +27,16 @@ export class ApiService {
   list<T>(path: string, params?: ListParams): Observable<ApiListResponse<T>> {
     return this.http.get<unknown>(`${this.base}${path}`, { params: this.buildParams(params) }).pipe(
       map(response => this.normalizeListResponse<T>(response, path)),
+    );
+  }
+
+  listAll<T>(path: string, params?: ListParams): Observable<T[]> {
+    const pageParams = { ...params, page: 1, per_page: 100 };
+    return this.list<T>(path, pageParams).pipe(
+      expand(response => response.meta.current_page < response.meta.last_page
+        ? this.list<T>(path, { ...pageParams, page: response.meta.current_page + 1 })
+        : EMPTY),
+      reduce((items, response) => items.concat(response.data), [] as T[]),
     );
   }
 

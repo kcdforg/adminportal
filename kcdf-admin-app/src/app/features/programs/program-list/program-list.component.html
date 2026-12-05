@@ -30,7 +30,7 @@
           </thead>
           <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
             <tr *ngFor="let p of programs()" class="text-gray-700 dark:text-gray-200">
-              <td class="px-4 py-3">{{ p.name }}</td>
+              <td class="px-4 py-3"><a [routerLink]="['/programs', p.id]" class="font-medium text-indigo-700 hover:underline dark:text-indigo-300">{{ p.name }}</a></td>
               <td class="px-4 py-3">{{ p.program_type }}</td>
               <td class="px-4 py-3">{{ p.fee_amount | currencyInr }}</td>
               <td class="px-4 py-3"><app-status-badge [status]="p.status"></app-status-badge></td>

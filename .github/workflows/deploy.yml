@@ -150,7 +150,7 @@ jobs:
           set -euo pipefail
           SSH_OPTS='-i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes'
           rsync -az --delete --itemize-changes \
-            --exclude='.well-known/' --exclude='.htaccess' \
+            --exclude='.well-known/' --filter='P .htaccess' \
             -e "ssh $SSH_OPTS" \
             "$BUILD_DIR/" "$SSH_USER@$SSH_HOST:/home/kcdf/web/admin.kcdfindia.com/public_html/"
 
@@ -194,6 +194,6 @@ jobs:
           set -euo pipefail
           SSH_OPTS='-i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes'
           rsync -az --delete --itemize-changes \
-            --exclude='.well-known/' --exclude='.htaccess' \
+            --exclude='.well-known/' --filter='P .htaccess' \
             -e "ssh $SSH_OPTS" \
             kcdf-parents-app/www/ "$SSH_USER@$SSH_HOST:/home/kcdf/web/parents.kcdfindia.com/public_html/"

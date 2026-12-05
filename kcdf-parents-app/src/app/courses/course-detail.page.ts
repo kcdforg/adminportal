@@ -2,12 +2,8 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import {
-  IonContent,
-  IonIcon,
-  IonSpinner,
-} from '@ionic/angular/standalone';
-import { Course, CourseBatch } from '../core/member-models';
+import { IonContent, IonIcon, IonSpinner } from '@ionic/angular/standalone';
+import { BatchClass, FamilyEnrollment } from '../core/member-models';
 import { MemberApiService } from '../core/member-api.service';
 
 @Component({
@@ -19,32 +15,46 @@ import { MemberApiService } from '../core/member-api.service';
 export class CourseDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(MemberApiService);
-  readonly course = signal<Course | null>(null);
-  readonly batches = signal<CourseBatch[]>([]);
+  readonly classes = signal<BatchClass[]>([]);
+  readonly enrollment = signal<FamilyEnrollment | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
 
   ngOnInit(): void {
-    const courseId = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(courseId) || courseId < 1) {
-      this.error.set('This program could not be identified.');
+    const batchId = Number(this.route.snapshot.paramMap.get('id'));
+    const studentId = Number(this.route.snapshot.queryParamMap.get('student'));
+    if (!Number.isInteger(batchId) || batchId < 1 || !Number.isInteger(studentId) || studentId < 1) {
+      this.error.set('This course could not be identified.');
       this.loading.set(false);
       return;
     }
 
     forkJoin({
-      course: this.api.getCourse(courseId),
-      batches: this.api.getBatches(courseId),
+      classes: this.api.getBatchClasses(batchId, studentId),
+      enrollments: this.api.getFamilyCourses(),
     }).subscribe({
-      next: ({ course, batches }) => {
-        this.course.set(course);
-        this.batches.set(batches);
+      next: ({ classes, enrollments }) => {
+        const enrollment = enrollments.find(item =>
+          Number(item.batch_id) === batchId && Number(item.member_id) === studentId);
+        if (!enrollment) {
+          this.error.set('This course is no longer available for your family.');
+          this.loading.set(false);
+          return;
+        }
+        this.enrollment.set(enrollment);
+        this.classes.set(classes);
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Program details could not be loaded. Please try again later.');
+        this.error.set('Classes could not be loaded. Please try again later.');
         this.loading.set(false);
       },
     });
+  }
+
+  label(c: BatchClass): string {
+    if (c.attendance_status === null) return 'Not marked';
+    if (c.attendance_status === 'excused') return 'Excused';
+    return c.attendance_status === 'present' || c.attendance_status === 'late' ? 'Attended' : 'Absent';
   }
 }

@@ -1,7 +1,7 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastService } from '../../../shared/components/toast/toast.service';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { forkJoin } from 'rxjs';
@@ -27,6 +27,7 @@ export class BatchFormComponent implements OnInit {
   private readonly programService = inject(ProgramService);
   private readonly trainerService = inject(TrainerService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly toast = inject(ToastService);
 
   readonly programs = signal<Program[]>([]);
@@ -46,12 +47,22 @@ export class BatchFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    const preselected = Number(this.route.snapshot.queryParamMap.get('program_id'));
+    if (preselected > 0) {
+      this.form.controls.program_id.setValue(preselected);
+      this.form.controls.program_id.disable();
+    }
     forkJoin({
-      programs: this.programService.list({ per_page: 100 }),
+      programs: preselected > 0
+        ? this.programService.get(preselected)
+        : this.programService.list({ per_page: 100 }),
       trainers: this.trainerService.list({ per_page: 100, status: 'active' }),
-    }).subscribe(({ programs, trainers }) => {
-      this.programs.set(programs.data);
-      this.trainers.set(trainers.data);
+    }).subscribe({
+      next: ({ programs, trainers }) => {
+        this.programs.set(Array.isArray(programs.data) ? programs.data : [programs.data]);
+        this.trainers.set(trainers.data);
+      },
+      error: () => this.toast.show('Could not load the course or trainers.', { variant: 'error' }),
     });
   }
 
@@ -72,7 +83,7 @@ export class BatchFormComponent implements OnInit {
     this.batchService.create(request).subscribe({
       next: (res) => {
         this.toast.show('Batch created', { variant: 'success', durationMs: 3000, actionLabel: 'Close' });
-        this.router.navigate(['/batches', res.data.id]);
+        this.router.navigate(this.form.controls.program_id.disabled ? ['/programs', val.program_id] : ['/batches', res.data.id]);
       },
       error: (err) => {
         this.saving = false;

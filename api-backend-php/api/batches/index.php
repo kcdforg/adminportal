@@ -31,6 +31,10 @@ $jwt = checkAuth();
     $result = paginateAcademics($database, 'student_batches', $_GET, ['status' => 'status', 'program_id' => 'program_id', 'trainer_id' => 'trainer_id'], ['id', 'batch_name', 'start_date', 'created_at'], 'created_at', $where);
     foreach ($result['data'] as &$batch) {
         $batch = getBatch($database, (int) $batch['id']);
+        $batch['enrolled_count'] = (int) $database->count('enrollments', [
+            'batch_id' => (int) $batch['id'],
+            'status' => ['active', 'pending'],
+        ]);
     }
     unset($batch);
 

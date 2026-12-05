@@ -1,23 +1,23 @@
 <ion-content [scrollY]="true">
   <main class="page-wrap">
     @if (loading()) {
-      <div class="state"><ion-spinner name="crescent"></ion-spinner><p>Loading programs…</p></div>
+      <div class="state"><ion-spinner name="crescent"></ion-spinner><p>Loading courses…</p></div>
     } @else if (error()) {
       <p class="message" role="alert">{{ error() }}</p>
-    } @else if (courses().length === 0) {
-      <p class="message">No programs are currently available.</p>
+    } @else if (enrollments().length === 0) {
+      <p class="message">Your family is not enrolled in any course yet.</p>
     }
-    <section class="course-grid" aria-label="Available courses">
-      @for (course of courses(); track course.id) {
-        <a class="card-link" [routerLink]="['/courses', course.id]" [attr.aria-label]="'View ' + course.program_name">
+    <section class="course-grid" aria-label="Subscribed courses">
+      @for (e of enrollments(); track e.id) {
+        <a class="card-link" [routerLink]="['/courses', e.batch_id]" [queryParams]="{ student: e.member_id }" [attr.aria-label]="'View classes for ' + e.batch?.batch_name">
           <ion-card class="course-card">
             <ion-card-content>
               <span class="course-icon" aria-hidden="true">
                 <ion-icon name="school-outline"></ion-icon>
               </span>
               <div class="course-copy">
-                <h1>{{ course.program_name }}</h1>
-                <p>{{ course.program_type }}</p>
+                <h1>{{ e.batch?.program?.program_name ?? 'Course' }}</h1>
+                <p>{{ e.batch?.batch_name }} · {{ e.member?.first_name }} {{ e.member?.last_name }}</p>
               </div>
               <ion-icon class="card-arrow" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
             </ion-card-content>

@@ -11,6 +11,10 @@ export class BatchService {
     return this.api.list<Batch>('/batches', params);
   }
 
+  listAll(params?: ListParams): Observable<Batch[]> {
+    return this.api.listAll<Batch>('/batches', params);
+  }
+
   get(id: number): Observable<ApiResponse<Batch>> {
     return this.api.get<Batch>(`/batches/${id}`);
   }

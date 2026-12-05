@@ -31,6 +31,8 @@ The current Slim source registers all routes under `/api/v1` and groups them by 
 | GET | `/api/v1/batches/{id}/members` | `GET /api/v1/batches/{id}/members` | `api/batches/members.php` |
 | GET | `/api/v1/batches/{id}/sessions` | `GET /api/v1/batches/{id}/sessions` | `api/batches/sessions.php` |
 | POST | `/api/v1/batches/{id}/sessions` | `POST /api/v1/batches/{id}/sessions` | `api/batches/session-store.php` |
+| GET | `/api/v1/me/courses` | `GET /api/v1/me/courses` | `api/me/courses.php` |
+| GET | `/api/v1/me/batches/{id}/sessions` | `GET /api/v1/me/batches/{id}/sessions` | `api/me/batch-sessions.php` |
 | GET | `/api/v1/sessions/{id}` | `GET /api/v1/sessions/{id}` | `api/sessions/show.php` |
 | PUT | `/api/v1/sessions/{id}` | `PUT /api/v1/sessions/{id}` | `api/sessions/update.php` |
 | POST | `/api/v1/sessions/{id}/lock` | `POST /api/v1/sessions/{id}/lock` | `api/sessions/lock.php` |
