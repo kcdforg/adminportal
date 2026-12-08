@@ -32,6 +32,7 @@ const ICON_PATHS: Readonly<Record<string, readonly string[]>> = {
   people: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M20 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
   person: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M4 21a8 8 0 0 1 16 0'],
   person_remove: ['M15 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2', 'M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M16 11h7'],
+  play_arrow: ['M8 5v14l11-7z'],
   receipt_long: ['M5 3h14v18l-3-2-4 2-4-2-3 2z', 'M8 8h8', 'M8 12h8', 'M8 16h5'],
   save: ['M5 3h12l4 4v14H3V3z', 'M7 3v6h10V3', 'M7 21v-8h10v8'],
   school: ['M3 9 12 4l9 5-9 5z', 'M7 12v5c3 2.5 7 2.5 10 0v-5', 'M21 9v6'],

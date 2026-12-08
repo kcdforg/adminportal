@@ -1,45 +1,57 @@
-
     <app-page-header title="Create Batch">
       <button type="button" class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800" routerLink="/batches"><app-icon name="arrow_back" class="h-6 w-6"></app-icon> Back</button>
     </app-page-header>
     <section class="rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
       <div class="p-4 sm:p-6">
-        <form [formGroup]="form" class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+        <form [formGroup]="form" class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
           <label for="batch-name" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Batch Name
-            <input id="batch-name" formControlName="batch_name" required [attr.aria-invalid]="form.controls.batch_name.touched && form.controls.batch_name.invalid ? 'true' : null" [attr.aria-describedby]="form.controls.batch_name.touched && form.controls.batch_name.hasError('required') ? 'batch-name-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-            <span *ngIf="form.controls.batch_name.touched && form.controls.batch_name.hasError('required')" id="batch-name-error" class="mt-1 block text-sm text-red-600" role="alert">Required</span>
+            <input id="batch-name" formControlName="batch_name" required [attr.aria-invalid]="(form.controls.batch_name.touched && form.controls.batch_name.invalid) || fieldError('batch_name') ? 'true' : null" [attr.aria-describedby]="(form.controls.batch_name.touched && form.controls.batch_name.hasError('required')) || fieldError('batch_name') ? 'batch-name-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="(form.controls.batch_name.touched && form.controls.batch_name.hasError('required')) || fieldError('batch_name')" id="batch-name-error" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('batch_name') ?? 'Required' }}</span>
           </label>
-          <label for="batch-program" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Program
-            <select id="batch-program" formControlName="program_id" required [attr.aria-invalid]="form.controls.program_id.touched && form.controls.program_id.invalid ? 'true' : null" [attr.aria-describedby]="form.controls.program_id.touched && form.controls.program_id.hasError('required') ? 'batch-program-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+          <label for="batch-program" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Course
+            <select id="batch-program" formControlName="program_id" required [attr.aria-invalid]="(form.controls.program_id.touched && form.controls.program_id.invalid) || fieldError('program_id') ? 'true' : null" [attr.aria-describedby]="(form.controls.program_id.touched && form.controls.program_id.hasError('required')) || fieldError('program_id') ? 'batch-program-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
               <option [ngValue]="null"></option>
               <option *ngFor="let p of programs()" [ngValue]="p.id">{{ p.name }}</option>
             </select>
-            <span *ngIf="form.controls.program_id.touched && form.controls.program_id.hasError('required')" id="batch-program-error" class="mt-1 block text-sm text-red-600" role="alert">Required</span>
+            <span *ngIf="(form.controls.program_id.touched && form.controls.program_id.hasError('required')) || fieldError('program_id')" id="batch-program-error" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('program_id') ?? 'Required' }}</span>
           </label>
           <label for="batch-trainer" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Trainer
-            <select id="batch-trainer" formControlName="trainer_id" required [attr.aria-invalid]="form.controls.trainer_id.touched && form.controls.trainer_id.invalid ? 'true' : null" [attr.aria-describedby]="form.controls.trainer_id.touched && form.controls.trainer_id.hasError('required') ? 'batch-trainer-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+            <select id="batch-trainer" formControlName="trainer_id" required [attr.aria-invalid]="(form.controls.trainer_id.touched && form.controls.trainer_id.invalid) || fieldError('trainer_id') ? 'true' : null" [attr.aria-describedby]="(form.controls.trainer_id.touched && form.controls.trainer_id.hasError('required')) || fieldError('trainer_id') ? 'batch-trainer-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
               <option [ngValue]="null"></option>
               <option *ngFor="let t of trainers()" [ngValue]="t.id">{{ t.profile.first_name }} {{ t.profile.last_name }}</option>
             </select>
-            <span *ngIf="form.controls.trainer_id.touched && form.controls.trainer_id.hasError('required')" id="batch-trainer-error" class="mt-1 block text-sm text-red-600" role="alert">Required</span>
+            <span *ngIf="(form.controls.trainer_id.touched && form.controls.trainer_id.hasError('required')) || fieldError('trainer_id')" id="batch-trainer-error" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('trainer_id') ?? 'Required' }}</span>
           </label>
-          <label for="batch-capacity" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Capacity
-            <input id="batch-capacity" formControlName="capacity" type="number" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+          <label for="batch-schedule-type" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Class Schedule
+            <select id="batch-schedule-type" formControlName="schedule_type" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+              <option value="flexible">Flexible (add classes as needed)</option>
+              <option value="fixed">Fixed repeating</option>
+            </select>
+            <span *ngIf="fieldError('schedule_type')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('schedule_type') }}</span>
           </label>
-          <label for="batch-start-date" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Start Date
-            <input id="batch-start-date" formControlName="start_date" type="date" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+          <label for="batch-capacity" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Capacity <span class="font-normal text-gray-400">(optional)</span>
+            <input id="batch-capacity" formControlName="capacity" type="number" min="1" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="(form.controls.capacity.touched && form.controls.capacity.invalid) || fieldError('capacity')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('capacity') ?? 'Must be at least 1' }}</span>
           </label>
-          <label for="batch-end-date" class="block text-sm font-medium text-gray-700 dark:text-gray-200">End Date
-            <input id="batch-end-date" formControlName="end_date" type="date" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-          </label>
-          <label for="batch-start-time" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Start Time
-            <input id="batch-start-time" formControlName="start_time" type="time" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-          </label>
-          <label for="batch-end-time" class="block text-sm font-medium text-gray-700 dark:text-gray-200">End Time
-            <input id="batch-end-time" formControlName="end_time" type="time" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-          </label>
-          <label for="batch-schedule-days" class="col-span-full block text-sm font-medium text-gray-700 dark:text-gray-200">Schedule Days (e.g. Mon, Wed, Fri)
+          <label for="batch-schedule-days" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Schedule Days <span class="font-normal text-gray-400">(optional, e.g. Mon, Wed, Fri)</span>
             <input id="batch-schedule-days" formControlName="schedule_days" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="fieldError('schedule_days')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('schedule_days') }}</span>
+          </label>
+          <label for="batch-start-date" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Start Date <span class="font-normal text-gray-400">(optional — set when started)</span>
+            <input id="batch-start-date" formControlName="start_date" type="date" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="fieldError('start_date')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('start_date') }}</span>
+          </label>
+          <label for="batch-end-date" class="block text-sm font-medium text-gray-700 dark:text-gray-200">End Date <span class="font-normal text-gray-400">(optional)</span>
+            <input id="batch-end-date" formControlName="end_date" type="date" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="((form.controls.end_date.touched || form.controls.start_date.touched) && form.hasError('endDateBeforeStart')) || fieldError('end_date')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('end_date') ?? form.getError('endDateBeforeStart') }}</span>
+          </label>
+          <label for="batch-start-time" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Start Time <span class="font-normal text-gray-400">(optional)</span>
+            <input id="batch-start-time" formControlName="start_time" type="time" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="((form.controls.start_time.touched || form.controls.end_time.touched) && form.hasError('incompleteTimeRange')) || fieldError('start_time')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('start_time') ?? form.getError('incompleteTimeRange') }}</span>
+          </label>
+          <label for="batch-end-time" class="block text-sm font-medium text-gray-700 dark:text-gray-200">End Time <span class="font-normal text-gray-400">(optional)</span>
+            <input id="batch-end-time" formControlName="end_time" type="time" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+            <span *ngIf="((form.controls.start_time.touched || form.controls.end_time.touched) && (form.hasError('endTimeBeforeStart') || form.hasError('incompleteTimeRange'))) || fieldError('end_time')" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('end_time') ?? form.getError('endTimeBeforeStart') ?? form.getError('incompleteTimeRange') }}</span>
           </label>
         </form>
       </div>
@@ -50,4 +62,3 @@
         </button>
       </div>
     </section>
-  

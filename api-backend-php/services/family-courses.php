@@ -6,7 +6,8 @@ function getFamilyCourseEnrollments(Medoo\Medoo $database, int $profileId): arra
 {
     $query = $database->pdo->prepare(
         'SELECT e.id, e.member_id, e.batch_id, e.status, mp.first_name, mp.last_name, ' .
-        'b.batch_name, b.start_date, b.status AS batch_status, b.program_id, p.program_name, p.program_type ' .
+        'b.batch_name, b.schedule_type, b.start_date, b.end_date, b.schedule_days, b.start_time, b.end_time, ' .
+        'b.status AS batch_status, b.program_id, p.program_name, p.program_type ' .
         'FROM enrollments e ' .
         'JOIN family_members caller ON caller.family_id = e.family_id AND caller.profile_id = :profile_id AND caller.status = :caller_status ' .
         'JOIN family_members student ON student.family_id = e.family_id AND student.profile_id = e.member_id AND student.status = :student_status ' .
@@ -27,7 +28,12 @@ function getFamilyCourseEnrollments(Medoo\Medoo $database, int $profileId): arra
             'batch' => [
                 'id' => (int) $row['batch_id'],
                 'batch_name' => $row['batch_name'],
+                'schedule_type' => $row['schedule_type'] ?? 'flexible',
                 'start_date' => $row['start_date'],
+                'end_date' => $row['end_date'] ?? null,
+                'schedule_days' => $row['schedule_days'] ?? null,
+                'start_time' => $row['start_time'] ?? null,
+                'end_time' => $row['end_time'] ?? null,
                 'status' => $row['batch_status'],
                 'program_id' => (int) $row['program_id'],
                 'program' => [

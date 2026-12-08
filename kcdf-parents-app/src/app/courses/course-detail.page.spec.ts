@@ -50,4 +50,28 @@ describe('CourseDetailPage', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.error()).toContain('could not be loaded');
   });
+
+  it('formats upcoming flexible schedule and empty message', () => {
+    api.getBatchClasses.and.returnValue(of([]));
+    api.getFamilyCourses.and.returnValue(of([{
+      id: 1,
+      member_id: 2,
+      batch_id: 20,
+      status: 'active',
+      batch: {
+        id: 20,
+        batch_name: 'Flex Batch',
+        schedule_type: 'flexible',
+        start_date: null,
+        status: 'upcoming',
+        program_id: 10,
+        program: { id: 10, program_name: 'Yoga', program_type: 'class' },
+      },
+    }]));
+    const fixture = TestBed.createComponent(CourseDetailPage);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.batchStatus('upcoming')).toBe('Upcoming');
+    expect(fixture.componentInstance.batchSchedule(fixture.componentInstance.enrollment()?.batch)).toBe('Flexible schedule');
+    expect(fixture.nativeElement.textContent).toContain('This batch has not started yet.');
+  });
 });

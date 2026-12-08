@@ -20,6 +20,7 @@
           <div>
             <h1>{{ selected.batch?.program?.program_name }}</h1>
             <p>{{ selected.batch?.batch_name }} · {{ selected.member?.first_name }} {{ selected.member?.last_name }}</p>
+            <p class="schedule-meta">{{ batchStatus(selected.batch?.status) }} · {{ batchSchedule(selected.batch) }}</p>
           </div>
         </section>
       }
@@ -34,7 +35,9 @@
             </div>
           </article>
         } @empty {
-          <p class="empty-state">No classes have been conducted yet.</p>
+          <p class="empty-state">
+            {{ enrollment()?.batch?.status === 'upcoming' ? 'This batch has not started yet.' : 'No classes have been conducted yet.' }}
+          </p>
         }
       </section>
     }

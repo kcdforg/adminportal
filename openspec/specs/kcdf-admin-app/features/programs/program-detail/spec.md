@@ -1,4 +1,16 @@
-## ADDED Requirements
+# Program Detail Specification
+
+## Purpose
+Define the behavior and observable acceptance scenarios for `kcdf-admin-app/features/programs/program-detail/spec.md` so changes remain traceable across the affected applications.
+
+## Requirements
+
+### Requirement: ADM-PRG-007 Menu label change
+The system SHALL display the programs menu item and page heading as "Courses" in the admin portal navigation and program list screen.
+
+#### Scenario: Menu and heading
+- **WHEN** an admin views the navigation or programs list page
+- **THEN** the menu item and heading display "Courses" instead of "Programs"
 
 ### Requirement: ADM-PRG-004 Course detail with batches
 The system SHALL show a course detail page when an admin selects a course in the Courses list, containing the course summary and the list of that course's batches.

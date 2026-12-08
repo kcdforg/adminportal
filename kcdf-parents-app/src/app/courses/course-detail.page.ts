@@ -3,7 +3,12 @@ import { DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { IonContent, IonIcon, IonSpinner } from '@ionic/angular/standalone';
-import { BatchClass, FamilyEnrollment } from '../core/member-models';
+import {
+  BatchClass,
+  FamilyEnrollment,
+  formatBatchSchedule,
+  formatBatchStatus,
+} from '../core/member-models';
 import { MemberApiService } from '../core/member-api.service';
 
 @Component({
@@ -19,6 +24,9 @@ export class CourseDetailPage implements OnInit {
   readonly enrollment = signal<FamilyEnrollment | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
+
+  readonly batchStatus = formatBatchStatus;
+  readonly batchSchedule = formatBatchSchedule;
 
   ngOnInit(): void {
     const batchId = Number(this.route.snapshot.paramMap.get('id'));

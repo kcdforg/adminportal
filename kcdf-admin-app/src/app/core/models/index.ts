@@ -266,14 +266,16 @@ export interface CreateProgramRequest {
 
 // ─── Batch ───────────────────────────────────────────────────────────────────
 export type BatchStatus = 'upcoming' | 'active' | 'completed' | 'cancelled';
+export type BatchScheduleType = 'flexible' | 'fixed';
 
 export interface Batch {
   id: number;
   batch_name: string;
+  schedule_type: BatchScheduleType;
   program_id: number;
   trainer_id: number;
   capacity: number | null;
-  start_date: string;
+  start_date: string | null;
   end_date: string | null;
   schedule_days: string | null;
   start_time: string | null;
@@ -299,12 +301,13 @@ export interface CreateBatchRequest {
   batch_name: string;
   program_id: number;
   trainer_id: number;
-  capacity: number;
-  start_date: string;
-  end_date?: string;
-  schedule_days?: string;
-  start_time?: string;
-  end_time?: string;
+  schedule_type?: BatchScheduleType;
+  capacity?: number | null;
+  start_date?: string | null;
+  end_date?: string | null;
+  schedule_days?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
 }
 
 // ─── Session ─────────────────────────────────────────────────────────────────
@@ -315,8 +318,9 @@ export interface Session {
   id: number;
   batch_id: number;
   session_date: string;
-  start_time: string;
-  end_time: string;
+  start_time: string | null;
+  end_time: string | null;
+  duration_hours: number | null;
   session_title: string | null;
   session_type: SessionType;
   trainer_id: number | null;
@@ -332,8 +336,9 @@ export interface Session {
 export interface CreateSessionRequest {
   batch_id: number;
   session_date: string;
-  start_time: string;
-  end_time: string;
+  start_time?: string | null;
+  end_time?: string | null;
+  duration_hours?: number | null;
   session_title?: string;
   session_type?: SessionType;
   trainer_id?: number;

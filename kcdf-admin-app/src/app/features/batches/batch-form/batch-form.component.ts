@@ -1,6 +1,6 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { ToastService } from '../../../shared/components/toast/toast.service';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
@@ -8,8 +8,26 @@ import { forkJoin } from 'rxjs';
 import { BatchService } from '../../../core/services/batch.service';
 import { ProgramService } from '../../../core/services/program.service';
 import { TrainerService } from '../../../core/services/trainer.service';
-import { CreateBatchRequest, Program, Trainer } from '../../../core/models';
+import { BatchScheduleType, CreateBatchRequest, Program, Trainer } from '../../../core/models';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+
+function batchScheduleValidator(control: AbstractControl): ValidationErrors | null {
+  const startDate = String(control.get('start_date')?.value ?? '').trim();
+  const endDate = String(control.get('end_date')?.value ?? '').trim();
+  const startTime = String(control.get('start_time')?.value ?? '').trim();
+  const endTime = String(control.get('end_time')?.value ?? '').trim();
+  const errors: ValidationErrors = {};
+
+  if (startDate && endDate && endDate < startDate) {
+    errors['endDateBeforeStart'] = 'End date must be on or after start date.';
+  }
+  if ((startTime && !endTime) || (!startTime && endTime)) {
+    errors['incompleteTimeRange'] = 'Both start time and end time are required when setting a time.';
+  } else if (startTime && endTime && endTime <= startTime) {
+    errors['endTimeBeforeStart'] = 'End time must be after start time.';
+  }
+  return Object.keys(errors).length > 0 ? errors : null;
+}
 
 @Component({
   selector: 'app-batch-form',
@@ -32,19 +50,21 @@ export class BatchFormComponent implements OnInit {
 
   readonly programs = signal<Program[]>([]);
   readonly trainers = signal<Trainer[]>([]);
+  readonly serverErrors = signal<Record<string, string[]>>({});
   saving = false;
 
   readonly form = new FormGroup({
     batch_name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     program_id: new FormControl<number | null>(null, [Validators.required]),
     trainer_id: new FormControl<number | null>(null, [Validators.required]),
-    capacity: new FormControl(20, { nonNullable: true }),
-    start_date: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    schedule_type: new FormControl<BatchScheduleType>('flexible', { nonNullable: true }),
+    capacity: new FormControl<number | null>(20, [Validators.min(1)]),
+    start_date: new FormControl(''),
     end_date: new FormControl(''),
     start_time: new FormControl(''),
     end_time: new FormControl(''),
     schedule_days: new FormControl(''),
-  });
+  }, { validators: batchScheduleValidator });
 
   ngOnInit(): void {
     const preselected = Number(this.route.snapshot.queryParamMap.get('program_id'));
@@ -66,17 +86,29 @@ export class BatchFormComponent implements OnInit {
     });
   }
 
+  fieldError(field: string): string | null {
+    const msgs = this.serverErrors()[field];
+    return msgs?.length ? msgs[0] : null;
+  }
+
   save(): void {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+    this.serverErrors.set({});
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
     const val = this.form.getRawValue();
     if (val.program_id === null || val.trainer_id === null) return;
     this.saving = true;
     const request: CreateBatchRequest = {
-      ...val,
+      batch_name: val.batch_name.trim(),
       program_id: val.program_id,
       trainer_id: val.trainer_id,
+      schedule_type: val.schedule_type,
+      capacity: val.capacity ?? undefined,
+      start_date: val.start_date || undefined,
       end_date: val.end_date || undefined,
-      schedule_days: val.schedule_days || undefined,
+      schedule_days: val.schedule_days?.trim() || undefined,
       start_time: val.start_time || undefined,
       end_time: val.end_time || undefined,
     };
@@ -87,7 +119,14 @@ export class BatchFormComponent implements OnInit {
       },
       error: (err) => {
         this.saving = false;
-        this.toast.show(err?.error?.error?.message ?? 'Error creating batch', { variant: 'error', durationMs: 4000, actionLabel: 'Close' });
+        const details = err?.error?.error?.details;
+        if (details && typeof details === 'object') {
+          this.serverErrors.set(details as Record<string, string[]>);
+        }
+        const firstDetail = details && typeof details === 'object'
+          ? Object.values(details).flat().find((msg): msg is string => typeof msg === 'string')
+          : null;
+        this.toast.show(firstDetail ?? err?.error?.error?.message ?? 'Error creating batch', { variant: 'error', durationMs: 5000, actionLabel: 'Close' });
       }
     });
   }

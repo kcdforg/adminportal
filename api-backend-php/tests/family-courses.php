@@ -18,14 +18,14 @@ $database = new Medoo\Medoo(['pdo' => $pdo, 'type' => 'sqlite', 'database' => ':
 $pdo->exec('CREATE TABLE family_members (family_id INTEGER, profile_id INTEGER, status TEXT)');
 $pdo->exec('CREATE TABLE member_profiles (id INTEGER, first_name TEXT, last_name TEXT)');
 $pdo->exec('CREATE TABLE programs (id INTEGER, program_name TEXT, program_type TEXT)');
-$pdo->exec('CREATE TABLE student_batches (id INTEGER, program_id INTEGER, batch_name TEXT, start_date TEXT, status TEXT)');
+$pdo->exec('CREATE TABLE student_batches (id INTEGER, program_id INTEGER, batch_name TEXT, schedule_type TEXT, start_date TEXT, end_date TEXT, schedule_days TEXT, start_time TEXT, end_time TEXT, status TEXT)');
 $pdo->exec('CREATE TABLE enrollments (id INTEGER, family_id INTEGER, member_id INTEGER, batch_id INTEGER, status TEXT, enrolled_at TEXT)');
 $pdo->exec('CREATE TABLE batch_sessions (id INTEGER, batch_id INTEGER, session_number INTEGER, session_title TEXT, session_date TEXT, start_time TEXT, end_time TEXT, status TEXT)');
 $pdo->exec('CREATE TABLE attendance (batch_session_id INTEGER, member_id INTEGER, attendance_status TEXT)');
 $pdo->exec("INSERT INTO family_members VALUES (1, 1, 'active'), (1, 2, 'active'), (1, 3, 'removed'), (2, 4, 'active')");
 $pdo->exec("INSERT INTO member_profiles VALUES (2, 'First', 'Student'), (3, 'Removed', 'Student'), (4, 'Other', 'Family')");
 $pdo->exec("INSERT INTO programs VALUES (10, 'Dance', 'class')");
-$pdo->exec("INSERT INTO student_batches VALUES (20, 10, 'Morning', '2026-01-01', 'active'), (21, 10, 'Evening', '2026-01-01', 'active')");
+$pdo->exec("INSERT INTO student_batches VALUES (20, 10, 'Morning', 'flexible', '2026-01-01', NULL, NULL, NULL, NULL, 'active'), (21, 10, 'Evening', 'fixed', NULL, NULL, 'Mon, Wed', '18:00', '19:00', 'upcoming')");
 $pdo->exec("INSERT INTO enrollments VALUES (100, 1, 2, 20, 'active', '2026-01-01'), (101, 1, 2, 21, 'pending', '2026-01-02'), (102, 1, 3, 20, 'active', '2026-01-03'), (103, 2, 4, 20, 'active', '2026-01-04'), (104, 1, 2, 20, 'cancelled', '2026-01-05')");
 $pdo->exec("INSERT INTO batch_sessions VALUES (1, 20, 1, 'First', '2026-01-01', '10:00', '11:00', 'completed'), (2, 20, 2, 'Second', '2026-01-02', '10:00', '11:00', 'completed'), (3, 20, 3, 'Future', '2026-01-03', '10:00', '11:00', 'scheduled'), (4, 21, 1, 'Other', '2026-01-04', '10:00', '11:00', 'completed')");
 $pdo->exec("INSERT INTO attendance VALUES (1, 2, 'late'), (1, 4, 'absent')");
@@ -87,6 +87,10 @@ foreach (['other-family', 'removed', 'admin'] as $scenario) {
 $courses = getFamilyCourseEnrollments($database, 1);
 if (array_column($courses, 'id') !== [101, 100]
     || $courses[0]['batch']['program']['program_name'] !== 'Dance'
+    || $courses[0]['batch']['schedule_type'] !== 'fixed'
+    || $courses[0]['batch']['status'] !== 'upcoming'
+    || $courses[0]['batch']['schedule_days'] !== 'Mon, Wed'
+    || $courses[1]['batch']['schedule_type'] !== 'flexible'
     || $courses[0]['member']['first_name'] !== 'First') {
     throw new RuntimeException('Family course list must contain only eligible enrollments with their course, batch and student.');
 }

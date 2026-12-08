@@ -114,7 +114,7 @@ export interface FamilyEnrollment {
   batch_id: number;
   status: string;
   member?: { first_name?: string; last_name?: string } | null;
-  batch?: (CourseBatch & { schedule_days?: string | null; start_time?: string | null; end_time?: string | null }) | null;
+  batch?: CourseBatch | null;
 }
 
 export interface BatchClass {
@@ -131,10 +131,36 @@ export interface BatchClass {
 export interface CourseBatch {
   id: number;
   batch_name: string;
-  start_date: string;
+  schedule_type?: 'flexible' | 'fixed';
+  start_date: string | null;
+  end_date?: string | null;
+  schedule_days?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
   status: string;
   program_id: number;
   program?: Course | null;
+}
+
+export function formatBatchStatus(status?: string | null): string {
+  switch (status) {
+    case 'upcoming': return 'Upcoming';
+    case 'active': return 'Active';
+    case 'completed': return 'Completed';
+    case 'cancelled': return 'Cancelled';
+    default: return 'Active';
+  }
+}
+
+export function formatBatchSchedule(batch?: CourseBatch | null): string {
+  if (!batch || batch.schedule_type !== 'fixed') {
+    return 'Flexible schedule';
+  }
+  const timeRange = batch.start_time && batch.end_time
+    ? `${batch.start_time}–${batch.end_time}`
+    : batch.start_time;
+  const parts = [batch.schedule_days, timeRange].filter((part): part is string => !!part);
+  return parts.length > 0 ? parts.join(' · ') : 'Fixed schedule';
 }
 
 export interface MemberPost {

@@ -41,10 +41,10 @@ import { ToastService } from '../../../shared/components/toast/toast.service';
           <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
             <tr *ngFor="let b of batches()" class="text-gray-700 dark:text-gray-200">
               <td class="px-4 py-3"><a [routerLink]="['/batches', b.id]" class="font-medium text-indigo-700 hover:underline dark:text-indigo-300">{{ b.batch_name }}</a></td>
-              <td class="px-4 py-3">{{ b.schedule_days || '—' }} {{ b.start_time }}{{ b.end_time ? ' - ' + b.end_time : '' }}</td>
-              <td class="px-4 py-3">{{ b.start_date | date:'dd MMM yyyy' }}{{ b.end_date ? ' - ' + (b.end_date | date:'dd MMM yyyy') : '' }}</td>
+              <td class="px-4 py-3">{{ b.schedule_days || (b.schedule_type === 'fixed' ? 'Fixed' : 'Flexible') }}{{ b.start_time ? ' ' + b.start_time : '' }}{{ b.end_time ? ' - ' + b.end_time : '' }}</td>
+              <td class="px-4 py-3">{{ b.start_date ? (b.start_date | date:'dd MMM yyyy') : '—' }}{{ b.end_date ? ' - ' + (b.end_date | date:'dd MMM yyyy') : '' }}</td>
               <td class="px-4 py-3">{{ b.trainer?.profile?.first_name ?? '—' }}</td>
-              <td class="px-4 py-3">{{ b.enrolled_count ?? 0 }} / {{ b.capacity }}</td>
+              <td class="px-4 py-3">{{ b.enrolled_count ?? 0 }} / {{ b.capacity ?? '—' }}</td>
               <td class="px-4 py-3"><app-status-badge [status]="b.status"></app-status-badge></td>
             </tr>
             <tr *ngIf="batches().length === 0">

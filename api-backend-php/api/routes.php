@@ -21,6 +21,7 @@ return function (RouteCollector $routeCollector): void {
     $routeCollector->addRoute('POST', '/api/v1/batches', 'batches/store.php');
     $routeCollector->addRoute('GET', '/api/v1/batches/{id:[0-9]+}', 'batches/show.php');
     $routeCollector->addRoute('PUT', '/api/v1/batches/{id:[0-9]+}', 'batches/update.php');
+    $routeCollector->addRoute('POST', '/api/v1/batches/{id:[0-9]+}/start', 'batches/start.php');
     $routeCollector->addRoute('GET', '/api/v1/batches/{id:[0-9]+}/members', 'batches/members.php');
     $routeCollector->addRoute('GET', '/api/v1/batches/{id:[0-9]+}/sessions', 'batches/sessions.php');
     $routeCollector->addRoute('POST', '/api/v1/batches/{id:[0-9]+}/sessions', 'batches/session-store.php');

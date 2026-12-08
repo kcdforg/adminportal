@@ -245,10 +245,11 @@ CREATE TABLE `programs` (
 -- A scheduled run of a program. Assigned to a trainer with optional capacity.
 -- =============================================================================
 CREATE TABLE `student_batches` (
-    `id`         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `program_id` BIGINT UNSIGNED NOT NULL,
-    `batch_name` VARCHAR(255) NOT NULL,
-    `capacity`   SMALLINT UNSIGNED NULL,
+    `id`            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `program_id`    BIGINT UNSIGNED NOT NULL,
+    `batch_name`    VARCHAR(255) NOT NULL,
+    `schedule_type` ENUM('flexible', 'fixed') NOT NULL DEFAULT 'flexible',
+    `capacity`      SMALLINT UNSIGNED NULL,
     `trainer_id` BIGINT UNSIGNED NULL,
     `start_date` DATE NULL,
     `end_date`   DATE NULL,
@@ -299,6 +300,7 @@ CREATE TABLE `batch_sessions` (
     `session_date`      DATE NOT NULL,
     `start_time`        TIME NULL,
     `end_time`          TIME NULL,
+    `duration_hours`    DECIMAL(4,2) NULL,
     `session_type`      ENUM('regular', 'special', 'exam', 'workshop') NOT NULL DEFAULT 'regular',
     `status`            ENUM('scheduled', 'completed', 'cancelled', 'postponed') NOT NULL DEFAULT 'scheduled',
     `trainer_id`        BIGINT UNSIGNED NULL,

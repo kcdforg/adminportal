@@ -1,7 +1,7 @@
 
     <app-loading-overlay [loading]="loading()"></app-loading-overlay>
-    <app-page-header title="Programs" [subtitle]="'Total: ' + total()">
-      <button type="button" (click)="openForm()" class="inline-flex min-h-10 items-center justify-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"><app-icon name="add" class="h-6 w-6"></app-icon> Add Program</button>
+    <app-page-header title="Courses" [subtitle]="'Total: ' + total()">
+      <button type="button" (click)="openForm()" class="inline-flex min-h-10 items-center justify-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"><app-icon name="add" class="h-6 w-6"></app-icon> Add Course</button>
     </app-page-header>
     <section class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
       <div class="border-b border-gray-200 p-4 dark:border-gray-800 sm:p-6">
@@ -39,7 +39,7 @@
               </td>
             </tr>
             <tr *ngIf="programs().length === 0">
-              <td colspan="5" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">No programs found</td>
+              <td colspan="5" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">No courses found</td>
             </tr>
           </tbody>
         </table>

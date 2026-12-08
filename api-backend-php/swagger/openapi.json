@@ -1811,10 +1811,31 @@
                     "type": "integer",
                     "format": "int64"
                   },
+                  "schedule_days": {
+                    "description": "Schedule days (e.g. Mon, Wed, Fri).",
+                    "type": "string"
+                  },
+                  "schedule_type": {
+                    "description": "Batch class schedule type.",
+                    "type": "string",
+                    "enum": [
+                      "flexible",
+                      "fixed"
+                    ],
+                    "default": "flexible"
+                  },
                   "start_date": {
                     "description": "Start date.",
                     "type": "string",
                     "format": "date"
+                  },
+                  "start_time": {
+                    "description": "Start time (HH:MM).",
+                    "type": "string"
+                  },
+                  "end_time": {
+                    "description": "End time (HH:MM).",
+                    "type": "string"
                   },
                   "status": {
                     "description": "Status.",
@@ -1835,7 +1856,8 @@
                 "additionalProperties": true,
                 "required": [
                   "program_id",
-                  "batch_name"
+                  "batch_name",
+                  "trainer_id"
                 ]
               }
             }
@@ -2097,10 +2119,30 @@
                     "type": "string",
                     "format": "date"
                   },
+                  "schedule_days": {
+                    "description": "Schedule days.",
+                    "type": "string"
+                  },
+                  "schedule_type": {
+                    "description": "Batch class schedule type.",
+                    "type": "string",
+                    "enum": [
+                      "flexible",
+                      "fixed"
+                    ]
+                  },
                   "start_date": {
                     "description": "Start date.",
                     "type": "string",
                     "format": "date"
+                  },
+                  "start_time": {
+                    "description": "Start time (HH:MM).",
+                    "type": "string"
+                  },
+                  "end_time": {
+                    "description": "End time (HH:MM).",
+                    "type": "string"
                   },
                   "status": {
                     "description": "Status.",
@@ -2119,6 +2161,101 @@
                   }
                 },
                 "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/batches/{id}/start": {
+      "post": {
+        "tags": [
+          "batches"
+        ],
+        "summary": "Start an upcoming batch",
+        "operationId": "post_batches_id_start",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Batch identifier."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "Optional start date override when batch has no start_date.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "start_date": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch started successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiSuccess"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid, or expired access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not authorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Batch not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation or state transition failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
               }
             }
           }
@@ -2493,8 +2630,15 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "duration_hours": {
+                    "description": "Session duration in hours (positive up to 24).",
+                    "type": "number",
+                    "format": "float",
+                    "minimum": 0.01,
+                    "maximum": 24
+                  },
                   "end_time": {
-                    "description": "End time.",
+                    "description": "End time (optional; computed from start_time + duration_hours when omitted).",
                     "type": "string",
                     "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
                   },
@@ -2794,8 +2938,15 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "duration_hours": {
+                    "description": "Session duration in hours (positive up to 24).",
+                    "type": "number",
+                    "format": "float",
+                    "minimum": 0.01,
+                    "maximum": 24
+                  },
                   "end_time": {
-                    "description": "End time.",
+                    "description": "End time (optional; computed from start_time + duration_hours when omitted).",
                     "type": "string",
                     "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
                   },

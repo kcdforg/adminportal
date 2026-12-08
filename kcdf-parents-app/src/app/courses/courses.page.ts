@@ -7,7 +7,12 @@ import {
   IonIcon,
   IonSpinner,
 } from '@ionic/angular/standalone';
-import { FamilyEnrollment } from '../core/member-models';
+import {
+  CourseBatch,
+  FamilyEnrollment,
+  formatBatchSchedule,
+  formatBatchStatus,
+} from '../core/member-models';
 import { MemberApiService } from '../core/member-api.service';
 
 @Component({
@@ -21,6 +26,13 @@ export class CoursesPage implements OnInit {
   readonly enrollments = signal<FamilyEnrollment[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
+
+  readonly batchStatus = formatBatchStatus;
+  readonly batchSchedule = formatBatchSchedule;
+
+  batchStatusClass(batch?: CourseBatch | null): string {
+    return batch?.status ?? 'active';
+  }
 
   ngOnInit(): void {
     this.api.getFamilyCourses().subscribe({

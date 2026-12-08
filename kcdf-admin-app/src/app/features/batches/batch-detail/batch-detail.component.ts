@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { forkJoin, of, switchMap } from 'rxjs';
@@ -35,13 +35,15 @@ export class BatchDetailComponent implements OnInit {
   private readonly toast = inject(ToastService);
 
   readonly loading = signal(false);
-  readonly activeTab = signal<'info' | 'members' | 'sessions' | 'attendance'>('info');
+  readonly updatingStatus = signal(false);
+  readonly activeTab = signal<'info' | 'students' | 'classes' | 'attendance'>('info');
   readonly batch = signal<Batch | null>(null);
   readonly members = signal<BatchMember[]>([]);
   readonly sessions = signal<Session[]>([]);
   readonly attendance = signal<Record<string, AttendanceStatus | null>>({});
-  readonly saving = signal<Record<string, boolean>>({});
-  readonly statuses: AttendanceStatus[] = ['present', 'absent', 'late', 'excused'];
+  readonly selectedMember = signal<BatchMember | null>(null);
+  readonly selectedSession = signal<Session | null>(null);
+  readonly chronologicalSessions = computed(() => [...this.sessions()].reverse());
   ngOnInit(): void { this.load(); }
 
   onTabKeydown(event: KeyboardEvent): void {
@@ -102,27 +104,38 @@ export class BatchDetailComponent implements OnInit {
     return this.members().filter(member => this.attendanceOf(sessionId, member.member_id) === status).length;
   }
 
-  mark(session: Session, memberId: number, event: Event): void {
-    const select = event.target;
-    if (!(select instanceof HTMLSelectElement)) return;
-    const status = this.statuses.find(item => item === select.value);
-    if (!status || session.attendance_locked) {
-      select.value = this.attendanceOf(session.id, memberId) ?? '';
-      return;
+  statusLabel(status: AttendanceStatus | null): string {
+    return status ? status.charAt(0).toUpperCase() + status.slice(1) : 'Not marked';
+  }
+
+  formatSessionTime(session: Session): string {
+    const start = session.start_time ? session.start_time.slice(0, 5) : '';
+    const end = session.end_time ? session.end_time.slice(0, 5) : '';
+    const hours = session.duration_hours != null ? `${session.duration_hours}h` : '';
+    if (!start && !hours) return '—';
+    const range = start && end ? `${start} – ${end}` : start;
+    if (range && hours) return `${range} (${hours})`;
+    return range || hours;
+  }
+
+  statusClass(status: AttendanceStatus | null): string {
+    switch (status) {
+      case 'present': return 'text-green-700 dark:text-green-400';
+      case 'late': return 'text-amber-700 dark:text-amber-400';
+      case 'excused': return 'text-blue-700 dark:text-blue-400';
+      case 'absent': return 'text-red-700 dark:text-red-400';
+      default: return 'text-gray-400';
     }
-    const key = `${session.id}:${memberId}`;
-    this.saving.update(values => ({ ...values, [key]: true }));
-    this.attendanceService.save(session.id, [{ member_id: memberId, status }]).subscribe({
-      next: () => {
-        this.attendance.update(m => ({ ...m, [key]: status }));
-        this.saving.update(values => ({ ...values, [key]: false }));
-      },
-      error: () => {
-        select.value = this.attendanceOf(session.id, memberId) ?? '';
-        this.saving.update(values => ({ ...values, [key]: false }));
-        this.toast.show('Could not save attendance.', { variant: 'error' });
-      },
-    });
+  }
+
+  attendedMembers(sessionId: number): BatchMember[] {
+    return this.members().filter(m => ['present', 'late'].includes(this.attendanceOf(sessionId, m.member_id) ?? ''));
+  }
+
+  selectTab(tab: 'info' | 'students' | 'classes' | 'attendance'): void {
+    this.activeTab.set(tab);
+    this.selectedMember.set(null);
+    this.selectedSession.set(null);
   }
 
   addSession(): void {
@@ -132,5 +145,39 @@ export class BatchDetailComponent implements OnInit {
       ariaLabel: 'Add session to batch',
     });
     ref.afterClosed().subscribe(saved => { if (saved) this.load(); });
+  }
+
+  startBatch(): void {
+    const current = this.batch();
+    if (!current || current.status !== 'upcoming' || this.updatingStatus()) return;
+    this.updatingStatus.set(true);
+    this.batchService.start(current.id).subscribe({
+      next: (res) => {
+        this.batch.set(res.data);
+        this.updatingStatus.set(false);
+        this.toast.show('Batch started', { variant: 'success', durationMs: 3000, actionLabel: 'Close' });
+      },
+      error: (err) => {
+        this.updatingStatus.set(false);
+        this.toast.show(err?.error?.error?.message ?? 'Could not start batch.', { variant: 'error', durationMs: 4000, actionLabel: 'Close' });
+      },
+    });
+  }
+
+  completeBatch(): void {
+    const current = this.batch();
+    if (!current || current.status !== 'active' || this.updatingStatus()) return;
+    this.updatingStatus.set(true);
+    this.batchService.update(current.id, { status: 'completed' }).subscribe({
+      next: (res) => {
+        this.batch.set(res.data);
+        this.updatingStatus.set(false);
+        this.toast.show('Batch completed', { variant: 'success', durationMs: 3000, actionLabel: 'Close' });
+      },
+      error: (err) => {
+        this.updatingStatus.set(false);
+        this.toast.show(err?.error?.error?.message ?? 'Could not complete batch.', { variant: 'error', durationMs: 4000, actionLabel: 'Close' });
+      },
+    });
   }
 }

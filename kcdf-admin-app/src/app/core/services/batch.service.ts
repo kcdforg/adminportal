@@ -27,6 +27,10 @@ export class BatchService {
     return this.api.put<Batch>(`/batches/${id}`, data);
   }
 
+  start(id: number, startDate?: string): Observable<ApiResponse<Batch>> {
+    return this.api.post<Batch>(`/batches/${id}/start`, startDate ? { start_date: startDate } : {});
+  }
+
   getMembers(batchId: number): Observable<ApiResponse<BatchMember[]>> {
     return this.api.get<BatchMember[]>(`/batches/${batchId}/members`);
   }

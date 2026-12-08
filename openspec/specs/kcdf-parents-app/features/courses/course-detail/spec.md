@@ -33,3 +33,25 @@ The system SHALL satisfy this requirement: The detail screen explains when cours
 - **THEN** Loading feedback is displayed while details are retrieved.
 - **THEN** A missing or unavailable course has a clear message.
 - **THEN** The screen does not show unrelated or stale course information.
+
+### Requirement: MEM-PRG-005 Batch classes with attendance
+Opening a course entry SHALL show classes conducted for that batch, each marked Attended, Absent, Excused or Not marked for the selected student; late is displayed as Attended.
+
+#### Scenario: View classes
+- **WHEN** a parent opens a course entry
+- **THEN** classes are listed newest first with the student's attendance status
+
+#### Scenario: Not family batch
+- **WHEN** the batch has no enrolled family member
+- **THEN** access is denied and no data is returned
+
+### Requirement: MEM-PRG-007 Course detail batch status and schedule summary
+The Course Detail summary SHALL display the batch's lifecycle status (`Upcoming`, `Active`, `Completed`) and schedule summary (`"Flexible schedule"` when flexible/unscheduled, or the configured days/time when fixed), and SHALL clearly show when an `upcoming` batch has no conducted classes yet.
+
+#### Scenario: Open upcoming flexible batch
+- **WHEN** a parent opens an enrolled `upcoming` flexible batch that has no completed classes yet
+- **THEN** the summary shows the `Upcoming` status and `Flexible schedule`, and the classes section displays the empty state
+
+#### Scenario: Batch not enrolled for family
+- **WHEN** a parent requests a batch in which no active family member is enrolled
+- **THEN** access is denied and an error state is displayed

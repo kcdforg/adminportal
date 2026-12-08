@@ -88,6 +88,38 @@ ion-card-content {
   flex: 1;
 }
 
+.course-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 650;
+  background: #e3efe0;
+  color: #35583e;
+}
+
+.status-pill.upcoming {
+  background: #f3ead5;
+  color: #80623d;
+}
+
+.status-pill.completed {
+  background: #e2edf0;
+  color: #4e7180;
+}
+
+.status-pill.cancelled {
+  background: #f5e2e2;
+  color: #8c3737;
+}
+
 h1 {
   overflow: hidden;
   margin: 0;
@@ -102,6 +134,10 @@ h1 {
   margin: 0.25rem 0 0;
   color: #65756a;
   font-size: 0.75rem;
+}
+
+.course-copy .schedule-meta {
+  color: #477251;
 }
 
 .card-arrow {

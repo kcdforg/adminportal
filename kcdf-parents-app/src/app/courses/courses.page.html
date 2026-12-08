@@ -16,8 +16,12 @@
                 <ion-icon name="school-outline"></ion-icon>
               </span>
               <div class="course-copy">
-                <h1>{{ e.batch?.program?.program_name ?? 'Course' }}</h1>
+                <div class="course-header">
+                  <h1>{{ e.batch?.program?.program_name ?? 'Course' }}</h1>
+                  <span class="status-pill" [class]="'status-pill ' + batchStatusClass(e.batch)">{{ batchStatus(e.batch?.status) }}</span>
+                </div>
                 <p>{{ e.batch?.batch_name }} · {{ e.member?.first_name }} {{ e.member?.last_name }}</p>
+                <p class="schedule-meta">{{ batchSchedule(e.batch) }}</p>
               </div>
               <ion-icon class="card-arrow" name="chevron-forward-outline" aria-hidden="true"></ion-icon>
             </ion-card-content>

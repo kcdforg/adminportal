@@ -28,3 +28,77 @@ The system SHALL satisfy this requirement: The back screen communicates loading,
 #### Scenario: Acceptance criteria
 - **WHEN** the requirement is verified
 - **THEN** The screen shows progress while data is loading; provides a clear way to move to related screens.
+
+### Requirement: ADM-BAT-004 Batch students
+The batch detail page SHALL list the students enrolled in the batch in a students tab, displaying name and enrollment status. Clicking a student SHALL display their detailed attendance history.
+
+#### Scenario: View students
+- **WHEN** an admin opens a batch
+- **THEN** the students tab is displayed listing enrolled students with name and enrollment status
+
+#### Scenario: Student detail attendance
+- **WHEN** an admin clicks a student name
+- **THEN** the student's attendance history is displayed with class name, date, and attendance status (Present, Late, Absent, Excused, Not marked)
+
+### Requirement: ADM-BAT-005 Batch classes
+The batch detail page SHALL list classes (sessions) conducted for the batch in a classes tab with date, time, status and attendance summary, and allow adding a class. Clicking a class date SHALL open a class view listing all enrolled students with their attendance status for that class.
+
+#### Scenario: View classes
+- **WHEN** an admin opens a batch and views the classes tab
+- **THEN** classes are listed newest first with present/absent counts
+
+#### Scenario: Class attendance drill-down
+- **WHEN** an admin clicks a class date
+- **THEN** the class view shows how many students attended (present or late) and lists every enrolled student with their attendance status
+
+### Requirement: ADM-BAT-006 Attendance matrix
+The batch detail page SHALL display a consolidated attendance matrix in a separate tab showing students in rows and classes in columns with attendance data in each cell. The matrix SHALL be non-editable and show Present/Late, Absent, Excused, or Not marked status for each student-class combination.
+
+#### Scenario: View attendance matrix
+- **WHEN** an admin opens a batch and views the attendance matrix tab
+- **THEN** a table is displayed with students listed row-wise in the first column and classes listed column-wise in the first row, with attendance status in each cell
+
+#### Scenario: Locked class in matrix
+- **WHEN** a class is locked
+- **THEN** attendance data for that class is displayed but not editable
+
+### Requirement: ADM-BAT-007 Edit attendance
+The batch detail page SHALL let an admin mark or correct attendance for a class, through a "Mark attendance" action in the class view that opens the session attendance page, when the class is not locked. The attendance matrix and student views SHALL NOT allow editing.
+
+#### Scenario: Mark attendance
+- **WHEN** an admin opens an unlocked class and selects Mark attendance
+- **THEN** the session attendance page opens where present or absent can be saved, and the batch summaries reflect it on return
+
+#### Scenario: Locked class
+- **WHEN** a class is locked
+- **THEN** the Mark attendance action is not offered and attendance is read-only
+
+### Requirement: ADM-BAT-009 Start and complete batch
+The batch detail screen SHALL display the batch's `schedule_type` (`Flexible` or `Fixed repeating`), SHALL render missing `start_date` or `end_date` as `—`, SHALL offer a **Start Batch** action when `status` is `upcoming` that invokes `POST /api/v1/batches/{id}/start`, SHALL offer a **Complete Batch** action when `status` is `active`, and SHALL keep manual **Add Class** available for both `upcoming` and `active` batches.
+
+#### Scenario: Start an upcoming batch
+- **WHEN** an elevated administrator views an `upcoming` batch and clicks **Start Batch**
+- **THEN** `POST /api/v1/batches/{id}/start` is called, the batch badge updates to `active`, any blank `start_date` displays the stamped start date, and a confirmation toast is shown
+
+#### Scenario: Complete an active batch
+- **WHEN** an elevated administrator views an `active` batch and clicks **Complete Batch**
+- **THEN** the batch status updates to `completed` and **Start Batch** / **Complete Batch** actions are hidden
+
+#### Scenario: Add class while batch is upcoming
+- **WHEN** an elevated administrator views the Classes tab of an `upcoming` batch
+- **THEN** the **Add Class** button remains available to manually add a class session
+
+#### Scenario: Start request fails
+- **WHEN** `POST /api/v1/batches/{id}/start` returns an error
+- **THEN** an error toast is shown and the displayed batch status remains unchanged
+
+### Requirement: ADM-BAT-011 Display session time and hours in Classes list
+The batch detail Classes tab SHALL display each session's `start_time` alongside its `end_time` or `duration_hours` when present, without rendering trailing placeholder dashes when `end_time` is null.
+
+#### Scenario: Session with start time and hours
+- **WHEN** a session has `start_time` and `duration_hours` (or `end_time`)
+- **THEN** the Classes table Time column displays the start time and end time/hours cleanly
+
+#### Scenario: Session with start time only
+- **WHEN** a session has `start_time` and neither `end_time` nor `duration_hours`
+- **THEN** only `start_time` is shown without `– —`

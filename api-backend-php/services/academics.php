@@ -67,6 +67,10 @@ function canViewBatch(Medoo\Medoo $database, array $jwt, array $batch): bool
 
 function canManageBatchMembers(Medoo\Medoo $database, array $jwt, array $batch): bool
 {
+    if (isAdmin($jwt)) {
+        return true;
+    }
+
     if (!isTrainer($jwt)) {
         return false;
     }
@@ -188,12 +192,34 @@ function getAcademicTrainer(Medoo\Medoo $database, int $id): ?array
 function getSession(Medoo\Medoo $database, int $id, bool $relations = true): ?array
 {
     $row = findOne($database, 'batch_sessions', ['id' => $id]);
-    if ($row !== null && $relations) {
-        $row['batch'] = getBatch($database, (int) $row['batch_id']);
-        $row['trainer'] = getTrainerRecord($database, (int) ($row['trainer_id'] ?? 0));
-        $row['attendance_locked'] = (bool) $row['attendance_locked'];
+    if ($row !== null) {
+        $row['duration_hours'] = isset($row['duration_hours']) && $row['duration_hours'] !== null
+            ? (float) $row['duration_hours']
+            : null;
+        if ($relations) {
+            $row['batch'] = getBatch($database, (int) $row['batch_id']);
+            $row['trainer'] = getTrainerRecord($database, (int) ($row['trainer_id'] ?? 0));
+            $row['attendance_locked'] = (bool) $row['attendance_locked'];
+        }
     }
     return $row;
+}
+
+function computeSessionEndTime(string $startTime, float $hours): ?string
+{
+    if (!preg_match('/^([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/', $startTime, $matches)) {
+        return null;
+    }
+    $startMinutes = ((int) $matches[1]) * 60 + (int) $matches[2];
+    $durationMinutes = (int) round($hours * 60);
+    if ($durationMinutes <= 0) {
+        return null;
+    }
+    $endMinutes = $startMinutes + $durationMinutes;
+    if ($endMinutes >= 1440) {
+        return null;
+    }
+    return sprintf('%02d:%02d', intdiv($endMinutes, 60), $endMinutes % 60);
 }
 
 function validateProgram(array $data, string $mode): array
@@ -226,18 +252,27 @@ function validateBatch(array $data, string $mode): array
 {
     $errors = [];
     $statuses = ['upcoming', 'active', 'completed', 'cancelled'];
+    $scheduleTypes = ['flexible', 'fixed'];
     if ($mode === 'create') {
         validateRequired($errors, 'program_id', $data['program_id'] ?? null, 'The program_id field is required.');
         if (isset($data['program_id']) && $data['program_id'] !== '') {
             validatePositiveInt($errors, 'program_id', $data['program_id'], 'The program_id must be a valid integer.');
         }
         validateRequired($errors, 'batch_name', $data['batch_name'] ?? null, 'The batch_name field is required.');
-        validateRequired($errors, 'start_date', $data['start_date'] ?? null, 'The start_date field is required.');
+        validateRequired($errors, 'trainer_id', $data['trainer_id'] ?? null, 'The trainer_id field is required.');
+    }
+    if (array_key_exists('trainer_id', $data)) {
+        if ($data['trainer_id'] === null || $data['trainer_id'] === '') {
+            $errors['trainer_id'] = ['The trainer_id field is required.'];
+        } else {
+            validatePositiveInt($errors, 'trainer_id', $data['trainer_id'], 'The trainer_id must be a valid integer.');
+        }
     }
     if (array_key_exists('batch_name', $data)) {
         validateTextField($errors, 'batch_name', $data['batch_name'], 255, 'The batch_name field is required.', 'The batch_name field cannot be empty.', 'The batch_name may not be greater than 255 characters.', $mode === 'create');
     }
-    if (isset($data['capacity']) && (!is_numeric($data['capacity']) || (int) $data['capacity'] < 1)) {
+    validateChoice($errors, 'schedule_type', $data['schedule_type'] ?? null, $scheduleTypes, 'The schedule_type must be one of: flexible, fixed.');
+    if (isset($data['capacity']) && $data['capacity'] !== '' && (!is_numeric($data['capacity']) || (int) $data['capacity'] < 1)) {
         $errors['capacity'] = ['The capacity must be an integer of at least 1.'];
     }
     validateChoice($errors, 'status', $data['status'] ?? null, $statuses, 'The status must be one of: upcoming, active, completed, cancelled.');
@@ -261,8 +296,11 @@ function validateBatch(array $data, string $mode): array
     } elseif (!empty($data['end_time']) && !empty($data['start_time']) && $data['end_time'] <= $data['start_time']) {
         $errors['end_time'] = ['The end_time must be after the start_time.'];
     }
-    if (!empty($data['end_date']) && !empty($data['start_date']) && isValidDate((string) $data['start_date']) && $data['end_date'] <= $data['start_date']) {
-        $errors['end_date'] = ['The end_date must be after the start_date.'];
+    if (!empty($data['end_date']) && !empty($data['start_date'])
+        && isValidDate((string) $data['start_date'])
+        && isValidDate((string) $data['end_date'])
+        && $data['end_date'] < $data['start_date']) {
+        $errors['end_date'] = ['The end_date must be on or after the start_date.'];
     }
     return $errors;
 }
@@ -284,6 +322,15 @@ function validateSession(array $data, string $mode): array
     foreach (['start_time', 'end_time'] as $field) {
         if (!empty($data[$field])) {
             validateTime($errors, $field, $data[$field], "The {$field} must be a valid time (HH:MM).") ;
+        }
+    }
+    if (isset($data['duration_hours']) && $data['duration_hours'] !== '') {
+        $rawHours = (string) $data['duration_hours'];
+        if (!is_numeric($data['duration_hours'])
+            || !preg_match('/^\d+(?:\.\d{1,2})?$/', $rawHours)
+            || (float) $data['duration_hours'] <= 0
+            || (float) $data['duration_hours'] > 24) {
+            $errors['duration_hours'] = ['The duration_hours must be a positive number up to 24 (max 2 decimal places).'];
         }
     }
     if (!empty($data['end_time']) && !empty($data['start_time']) && $data['end_time'] <= $data['start_time']) {

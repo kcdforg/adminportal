@@ -1,6 +1,18 @@
 
     <app-loading-overlay [loading]="loading()"></app-loading-overlay>
     <app-page-header [title]="batch()?.batch_name ?? 'Batch'" subtitle="Batch Detail">
+      <button *ngIf="batch()?.status === 'upcoming'" type="button"
+        class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+        (click)="startBatch()" [disabled]="updatingStatus()">
+        <app-icon name="play_arrow" class="h-5 w-5"></app-icon>
+        {{ updatingStatus() ? 'Starting...' : 'Start Batch' }}
+      </button>
+      <button *ngIf="batch()?.status === 'active'" type="button"
+        class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-emerald-600 bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
+        (click)="completeBatch()" [disabled]="updatingStatus()">
+        <app-icon name="check_circle" class="h-5 w-5"></app-icon>
+        {{ updatingStatus() ? 'Saving...' : 'Complete Batch' }}
+      </button>
       <button type="button" class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800" routerLink="/batches"><app-icon name="arrow_back" class="h-6 w-6"></app-icon> Back</button>
     </app-page-header>
 
@@ -11,22 +23,22 @@
           [attr.aria-selected]="activeTab() === 'info'" [attr.tabindex]="activeTab() === 'info' ? 0 : -1"
           [class.border-indigo-600]="activeTab() === 'info'" [class.text-indigo-700]="activeTab() === 'info'"
           class="min-h-12 shrink-0 border-b-2 border-transparent px-5 text-sm font-medium text-gray-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300"
-          (click)="activeTab.set('info')">Info</button>
+          (click)="selectTab('info')">Info</button>
         <button id="batch-members-tab" type="button" role="tab" aria-controls="batch-members-panel"
-          [attr.aria-selected]="activeTab() === 'members'" [attr.tabindex]="activeTab() === 'members' ? 0 : -1"
-          [class.border-indigo-600]="activeTab() === 'members'" [class.text-indigo-700]="activeTab() === 'members'"
+          [attr.aria-selected]="activeTab() === 'students'" [attr.tabindex]="activeTab() === 'students' ? 0 : -1"
+          [class.border-indigo-600]="activeTab() === 'students'" [class.text-indigo-700]="activeTab() === 'students'"
           class="min-h-12 shrink-0 border-b-2 border-transparent px-5 text-sm font-medium text-gray-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300"
-          (click)="activeTab.set('members')">Members ({{ members().length }})</button>
+          (click)="selectTab('students')">Students ({{ members().length }})</button>
         <button id="batch-sessions-tab" type="button" role="tab" aria-controls="batch-sessions-panel"
-          [attr.aria-selected]="activeTab() === 'sessions'" [attr.tabindex]="activeTab() === 'sessions' ? 0 : -1"
-          [class.border-indigo-600]="activeTab() === 'sessions'" [class.text-indigo-700]="activeTab() === 'sessions'"
+          [attr.aria-selected]="activeTab() === 'classes'" [attr.tabindex]="activeTab() === 'classes' ? 0 : -1"
+          [class.border-indigo-600]="activeTab() === 'classes'" [class.text-indigo-700]="activeTab() === 'classes'"
           class="min-h-12 shrink-0 border-b-2 border-transparent px-5 text-sm font-medium text-gray-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300"
-          (click)="activeTab.set('sessions')">Sessions ({{ sessions().length }})</button>
+          (click)="selectTab('classes')">Classes ({{ sessions().length }})</button>
         <button type="button" role="tab" id="batch-attendance-tab" aria-controls="batch-attendance-panel"
           [attr.aria-selected]="activeTab() === 'attendance'" [attr.tabindex]="activeTab() === 'attendance' ? 0 : -1"
-          class="min-h-10 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300"
+          class="min-h-12 shrink-0 border-b-2 border-transparent px-5 text-sm font-medium text-gray-600 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300"
           [class.border-indigo-600]="activeTab() === 'attendance'" [class.text-indigo-700]="activeTab() === 'attendance'"
-          (click)="activeTab.set('attendance')">Attendance</button>
+          (click)="selectTab('attendance')">Attendance</button>
       </div>
       <div id="batch-info-panel" role="tabpanel" aria-labelledby="batch-info-tab" tabindex="0" *ngIf="activeTab() === 'info'">
         <div class="min-h-[120px] p-4 sm:p-6">
@@ -35,43 +47,72 @@
             <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Course</span><a [routerLink]="['/programs', batch()!.program_id]" class="text-sm text-indigo-700 hover:underline dark:text-indigo-300">View course</a></div>
             <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Trainer</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.trainer?.profile?.first_name }} {{ batch()!.trainer?.profile?.last_name }}</span></div>
             <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Capacity</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.capacity ?? '—' }}</span></div>
-            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Start Date</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.start_date | date:'dd MMM yyyy' }}</span></div>
-            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">End Date</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ (batch()!.end_date | date:'dd MMM yyyy') ?? '—' }}</span></div>
-            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Schedule</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.schedule_days ?? '—' }}</span></div>
+            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Class Schedule Type</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.schedule_type === 'fixed' ? 'Fixed repeating' : 'Flexible' }}</span></div>
+            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Start Date</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.start_date ? (batch()!.start_date | date:'dd MMM yyyy') : 'Not started' }}</span></div>
+            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">End Date</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.end_date ? (batch()!.end_date | date:'dd MMM yyyy') : '—' }}</span></div>
+            <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Schedule</span><span class="text-sm text-gray-900 dark:text-gray-100">{{ batch()!.schedule_days || (batch()!.schedule_type === 'fixed' ? 'Fixed' : 'Flexible') }}{{ batch()!.start_time && batch()!.end_time ? ' · ' + batch()!.start_time + ' - ' + batch()!.end_time : '' }}</span></div>
             <div class="flex min-w-0 flex-col gap-1.5"><span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Status</span><app-status-badge [status]="batch()!.status"></app-status-badge></div>
           </div>
         </div>
       </div>
 
-      <div id="batch-members-panel" role="tabpanel" aria-labelledby="batch-members-tab" tabindex="0" *ngIf="activeTab() === 'members'">
-        <div class="p-4 sm:p-6">
+      <div id="batch-members-panel" role="tabpanel" aria-labelledby="batch-members-tab" tabindex="0" *ngIf="activeTab() === 'students'">
+        <div class="p-4 sm:p-6" *ngIf="!selectedMember(); else studentDetail">
           <div class="overflow-x-auto">
           <table class="w-full min-w-[600px]">
             <thead>
               <tr>
                 <th scope="col" class="!bg-gray-50 !px-4 !py-3 !text-left !text-xs !font-semibold !uppercase !tracking-wide !text-gray-500 dark:!bg-gray-800/60 dark:!text-gray-300">Name</th>
                 <th scope="col" class="!bg-gray-50 !px-4 !py-3 !text-left !text-xs !font-semibold !uppercase !tracking-wide !text-gray-500 dark:!bg-gray-800/60 dark:!text-gray-300">Email</th>
+                <th scope="col" class="!bg-gray-50 !px-4 !py-3 !text-left !text-xs !font-semibold !uppercase !tracking-wide !text-gray-500 dark:!bg-gray-800/60 dark:!text-gray-300">Attended</th>
                 <th scope="col" class="!bg-gray-50 !px-4 !py-3 !text-left !text-xs !font-semibold !uppercase !tracking-wide !text-gray-500 dark:!bg-gray-800/60 dark:!text-gray-300">Status</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let m of members()">
-                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ m.member.first_name }} {{ m.member.last_name }}</td>
+                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200"><button type="button" class="font-medium text-indigo-700 hover:underline dark:text-indigo-300" (click)="selectedMember.set(m)">{{ m.member.first_name }} {{ m.member.last_name }}</button></td>
                 <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ m.member.email ?? '—' }}</td>
+                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ presentCount(m.member_id) }} / {{ sessions().length }}</td>
                 <td class="!px-4 !py-3 !text-sm text-gray-700 dark:!text-gray-200"><app-status-badge [status]="m.status"></app-status-badge></td>
               </tr>
-              <tr *ngIf="members().length === 0"><td colspan="3" class="!px-4 !py-12"><div class="text-center text-sm text-gray-500 dark:text-gray-400">No members enrolled</div></td></tr>
+              <tr *ngIf="members().length === 0"><td colspan="4" class="!px-4 !py-12"><div class="text-center text-sm text-gray-500 dark:text-gray-400">No students enrolled</div></td></tr>
             </tbody>
           </table>
           </div>
         </div>
+        <ng-template #studentDetail>
+          <div class="p-4 sm:p-6">
+            <button type="button" class="mb-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200" (click)="selectedMember.set(null)"><app-icon name="arrow_back" class="h-6 w-6"></app-icon> All students</button>
+            <h2 class="mb-1 text-base font-semibold text-gray-900 dark:text-gray-100">{{ selectedMember()!.member.first_name }} {{ selectedMember()!.member.last_name }}</h2>
+            <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">Attended {{ presentCount(selectedMember()!.member_id) }} of {{ sessions().length }} classes</p>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[480px] text-sm">
+                <thead>
+                  <tr class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-300">
+                    <th scope="col" class="px-4 py-3">Date</th>
+                    <th scope="col" class="px-4 py-3">Class</th>
+                    <th scope="col" class="px-4 py-3">Attendance</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                  <tr *ngFor="let s of sessions()" class="text-gray-700 dark:text-gray-200">
+                    <td class="px-4 py-3">{{ s.session_date | date:'dd MMM yyyy' }}</td>
+                    <td class="px-4 py-3">{{ s.session_title || 'Class' }}</td>
+                    <td class="px-4 py-3 font-medium" [ngClass]="statusClass(attendanceOf(s.id, selectedMember()!.member_id))">{{ statusLabel(attendanceOf(s.id, selectedMember()!.member_id)) }}</td>
+                  </tr>
+                  <tr *ngIf="sessions().length === 0"><td colspan="3" class="px-4 py-12 text-center text-gray-500 dark:text-gray-400">No classes yet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </ng-template>
       </div>
 
-      <div id="batch-sessions-panel" role="tabpanel" aria-labelledby="batch-sessions-tab" tabindex="0" *ngIf="activeTab() === 'sessions'">
-        <div class="p-4 sm:p-6">
+      <div id="batch-sessions-panel" role="tabpanel" aria-labelledby="batch-sessions-tab" tabindex="0" *ngIf="activeTab() === 'classes'">
+        <div class="p-4 sm:p-6" *ngIf="!selectedSession(); else classDetail">
           <div class="mb-4">
             <button type="button" class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" (click)="addSession()">
-              <app-icon name="add" class="h-6 w-6"></app-icon> Add Session
+              <app-icon name="add" class="h-6 w-6"></app-icon> Add Class
             </button>
           </div>
           <div class="overflow-x-auto">
@@ -90,8 +131,8 @@
             </thead>
             <tbody>
               <tr *ngFor="let s of sessions()">
-                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ s.session_date | date:'dd MMM yyyy' }}</td>
-                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ s.start_time || '—' }} – {{ s.end_time || '—' }}</td>
+                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200"><button type="button" class="font-medium text-indigo-700 hover:underline dark:text-indigo-300" (click)="selectedSession.set(s)">{{ s.session_date | date:'dd MMM yyyy' }}</button></td>
+                <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ formatSessionTime(s) }}</td>
                 <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ s.session_title ?? '—' }}</td>
                 <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200">{{ s.session_type }}</td>
                 <td class="!px-4 !py-3 !text-sm !text-gray-700 dark:!text-gray-200"><app-status-badge [status]="s.status"></app-status-badge></td>
@@ -103,37 +144,57 @@
                   </button>
                 </td>
               </tr>
-              <tr *ngIf="sessions().length === 0"><td colspan="8" class="!px-4 !py-12"><div class="text-center text-sm text-gray-500 dark:text-gray-400">No sessions yet</div></td></tr>
+              <tr *ngIf="sessions().length === 0"><td colspan="8" class="!px-4 !py-12"><div class="text-center text-sm text-gray-500 dark:text-gray-400">No classes yet</div></td></tr>
             </tbody>
           </table>
           </div>
         </div>
+        <ng-template #classDetail>
+          <div class="p-4 sm:p-6">
+            <div class="mb-4 flex flex-wrap items-center gap-3">
+              <button type="button" class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200" (click)="selectedSession.set(null)"><app-icon name="arrow_back" class="h-6 w-6"></app-icon> All classes</button>
+              <a *ngIf="!selectedSession()!.attendance_locked" [routerLink]="['/sessions', selectedSession()!.id, 'attendance']" class="inline-flex min-h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"><app-icon name="fact_check" class="h-6 w-6"></app-icon> Mark attendance</a>
+            </div>
+            <h2 class="mb-1 text-base font-semibold text-gray-900 dark:text-gray-100">{{ selectedSession()!.session_title || 'Class' }}</h2>
+            <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">{{ selectedSession()!.session_date | date:'dd MMM yyyy' }} · {{ attendedMembers(selectedSession()!.id).length }} of {{ members().length }} students attended</p>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[480px] text-sm">
+                <thead>
+                  <tr class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-300">
+                    <th scope="col" class="px-4 py-3">Student</th>
+                    <th scope="col" class="px-4 py-3">Attendance</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                  <tr *ngFor="let m of members()" class="text-gray-700 dark:text-gray-200">
+                    <td class="px-4 py-3">{{ m.member.first_name }} {{ m.member.last_name }}</td>
+                    <td class="px-4 py-3 font-medium" [ngClass]="statusClass(attendanceOf(selectedSession()!.id, m.member_id))">{{ statusLabel(attendanceOf(selectedSession()!.id, m.member_id)) }}</td>
+                  </tr>
+                  <tr *ngIf="members().length === 0"><td colspan="2" class="px-4 py-12 text-center text-gray-500 dark:text-gray-400">No students enrolled</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </ng-template>
       </div>
 
       <div id="batch-attendance-panel" role="tabpanel" aria-labelledby="batch-attendance-tab" tabindex="0" *ngIf="activeTab() === 'attendance'">
         <div class="overflow-x-auto p-4 sm:p-6">
-          <table class="w-full text-sm">
+          <table class="w-full border-collapse text-sm">
             <thead>
               <tr class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-300">
-                <th scope="col" class="px-3 py-3">Student</th>
-                <th scope="col" class="px-3 py-3" *ngFor="let s of sessions()">{{ s.session_date | date:'dd MMM' }}<span *ngIf="s.attendance_locked"> (locked)</span></th>
-                <th scope="col" class="px-3 py-3">Attended</th>
+                <th scope="col" class="sticky left-0 border border-gray-200 bg-gray-50 px-3 py-3 dark:border-gray-700 dark:bg-gray-800">Student</th>
+                <th scope="col" class="whitespace-nowrap border border-gray-200 px-3 py-3 text-center dark:border-gray-700" *ngFor="let s of chronologicalSessions()">{{ s.session_date | date:'dd MMM yyyy' }}</th>
+                <th scope="col" class="whitespace-nowrap border border-gray-200 px-3 py-3 text-center dark:border-gray-700">Attended</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+            <tbody>
               <tr *ngFor="let m of members()" class="text-gray-700 dark:text-gray-200">
-                <td class="px-3 py-2">{{ m.member.first_name }} {{ m.member.last_name }}</td>
-                <td class="px-3 py-2" *ngFor="let s of sessions()">
-                  <select class="min-h-9 rounded-lg border border-gray-300 bg-white px-2 text-sm dark:border-gray-700 dark:bg-gray-900"
-                    [disabled]="s.attendance_locked || m.status !== 'active' || saving()[s.id + ':' + m.member_id]" [attr.aria-label]="'Attendance for ' + m.member.first_name + ' on ' + s.session_date"
-                    (change)="mark(s, m.member_id, $event)">
-                    <option value="" disabled [selected]="!attendanceOf(s.id, m.member_id)">—</option>
-                    <option *ngFor="let st of statuses" [value]="st" [selected]="attendanceOf(s.id, m.member_id) === st">{{ st }}</option>
-                  </select>
-                </td>
-                <td class="px-3 py-2 font-medium">{{ presentCount(m.member_id) }} / {{ sessions().length }}</td>
+                <th scope="row" class="sticky left-0 whitespace-nowrap border border-gray-200 bg-white px-3 py-2 text-left font-medium dark:border-gray-700 dark:bg-gray-900">{{ m.member.first_name }} {{ m.member.last_name }}</th>
+                <td class="border border-gray-200 px-3 py-2 text-center dark:border-gray-700" *ngFor="let s of chronologicalSessions()" [ngClass]="statusClass(attendanceOf(s.id, m.member_id))">{{ attendanceOf(s.id, m.member_id) ? statusLabel(attendanceOf(s.id, m.member_id)) : '—' }}</td>
+                <td class="border border-gray-200 px-3 py-2 text-center font-medium dark:border-gray-700">{{ presentCount(m.member_id) }} / {{ sessions().length }}</td>
               </tr>
-              <tr *ngIf="members().length === 0 || sessions().length === 0"><td [attr.colspan]="sessions().length + 2" class="px-3 py-12 text-center text-gray-500 dark:text-gray-400">Add students and classes to track attendance</td></tr>
+              <tr *ngIf="members().length === 0 || sessions().length === 0"><td [attr.colspan]="sessions().length + 2" class="px-3 py-12 text-center text-gray-500 dark:text-gray-400">No students or classes yet</td></tr>
             </tbody>
           </table>
         </div>

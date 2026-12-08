@@ -42,3 +42,25 @@ Actor: Signed-in members.
 - **THEN** The detail view identifies the selected item and presents its relevant description and schedule information.
 - **THEN** A missing or unavailable item produces a clear message and a way to return to the list.
 - **THEN** The member can proceed to the enrollment information or action when enrollment is available.
+
+### Requirement: MEM-PRG-004 Family-subscribed courses only
+The Courses tab SHALL list only courses in which at least one family member is enrolled, one entry per student and batch, showing course, batch and student name. Courses with no family enrollment SHALL NOT be shown.
+
+#### Scenario: Subscribed courses
+- **WHEN** a parent opens the Courses tab
+- **THEN** only entries for enrolled family members' batches are listed
+
+#### Scenario: None subscribed
+- **WHEN** no family member is enrolled
+- **THEN** an empty state is shown
+
+### Requirement: MEM-PRG-006 Course batch status and flexible schedule
+Each enrolled batch entry on the Courses screen SHALL display the batch's lifecycle status (`Upcoming`, `Active`, `Completed`) including `upcoming` batches, and SHALL display `"Flexible schedule"` when `schedule_type` is `flexible` or no fixed schedule is set.
+
+#### Scenario: Enrolled in upcoming flexible batch
+- **WHEN** a parent views the Courses tab and a family member is enrolled in an `upcoming` flexible batch
+- **THEN** the card displays the course, batch, student name, `Upcoming` status label, and `Flexible schedule`
+
+#### Scenario: Unauthenticated member
+- **WHEN** an unauthenticated user navigates to `/courses`
+- **THEN** `memberAuthGuard` redirects to `/login`
