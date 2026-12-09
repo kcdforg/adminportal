@@ -29,6 +29,7 @@ return function (RouteCollector $routeCollector): void {
     $routeCollector->addRoute('GET', '/api/v1/sessions/{id:[0-9]+}', 'sessions/show.php');
     $routeCollector->addRoute('PUT', '/api/v1/sessions/{id:[0-9]+}', 'sessions/update.php');
     $routeCollector->addRoute('POST', '/api/v1/sessions/{id:[0-9]+}/lock', 'sessions/lock.php');
+    $routeCollector->addRoute('POST', '/api/v1/sessions/{id:[0-9]+}/unlock', 'sessions/unlock.php');
     $routeCollector->addRoute('GET', '/api/v1/sessions/{id:[0-9]+}/attendance', 'sessions/attendance.php');
     $routeCollector->addRoute('POST', '/api/v1/sessions/{id:[0-9]+}/attendance', 'sessions/attendance-store.php');
 

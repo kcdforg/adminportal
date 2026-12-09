@@ -441,3 +441,28 @@ function canAccessEnrollment(Medoo\Medoo $database, array $jwt, array $enrollmen
     }
     return $scope === 'cancel' && isPrimaryInFamily($database, getUserId($jwt), (int) $enrollment['family_id']);
 }
+
+/**
+ * Lock or unlock attendance for a session and record an audit log entry.
+ */
+function setSessionAttendanceLock(Medoo\Medoo $database, array $jwt, int $id, bool $lock): array
+{
+    return academicsTransaction($database, static function () use ($database, $jwt, $id, $lock): array {
+        $raw = lockSession($database, $id);
+        if ($raw === null) {
+            failAcademics('NOT_FOUND', 'Session not found.', 404);
+        }
+        $isLocked = (bool) $raw['attendance_locked'];
+        if ($lock && $isLocked) {
+            failAcademics('ALREADY_LOCKED', 'Session attendance is already locked.');
+        }
+        if (!$lock && !$isLocked) {
+            failAcademics('NOT_LOCKED', 'Session attendance is not locked.');
+        }
+        $old = getSession($database, $id);
+        $database->update('batch_sessions', ['attendance_locked' => $lock ? 1 : 0], ['id' => $id]);
+        $session = getSession($database, $id);
+        logActivity($database, $jwt, $lock ? 'lock' : 'unlock', 'batch_sessions', $id, $old, $session);
+        return $session;
+    });
+}

@@ -11,9 +11,37 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { SessionFormComponent } from '../../sessions/session-form/session-form.component';
+import { ConfirmDialogComponent, ConfirmDialogData } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { TooltipDirective } from '../../../shared/directives/tooltip.directive';
 import { ToastService } from '../../../shared/components/toast/toast.service';
+
+const ATTENDANCE_STATUS_STYLES: Readonly<Record<AttendanceStatus, { cell: string; badge: string }>> = {
+  present: {
+    cell: 'bg-emerald-50/70 dark:bg-emerald-950/30',
+    badge: 'bg-emerald-100 text-emerald-800 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/20 dark:text-emerald-300 dark:ring-emerald-400/30',
+  },
+  late: {
+    cell: 'bg-amber-50/70 dark:bg-amber-950/30',
+    badge: 'bg-amber-100 text-amber-800 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-400/30',
+  },
+  absent: {
+    cell: 'bg-rose-50/70 dark:bg-rose-950/30',
+    badge: 'bg-rose-100 text-rose-800 ring-1 ring-inset ring-rose-600/20 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-400/30',
+  },
+  excused: {
+    cell: 'bg-purple-50/70 dark:bg-purple-950/30',
+    badge: 'bg-purple-100 text-purple-800 ring-1 ring-inset ring-purple-600/20 dark:bg-purple-500/20 dark:text-purple-300 dark:ring-purple-400/30',
+  },
+};
+
+function todayIsoDate(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
 
 @Component({
   selector: 'app-batch-detail',
@@ -36,14 +64,24 @@ export class BatchDetailComponent implements OnInit {
 
   readonly loading = signal(false);
   readonly updatingStatus = signal(false);
+  readonly lockingSessionId = signal<number | null>(null);
+  readonly showAllMatrixClasses = signal(false);
   readonly activeTab = signal<'info' | 'students' | 'classes' | 'attendance'>('info');
   readonly batch = signal<Batch | null>(null);
   readonly members = signal<BatchMember[]>([]);
   readonly sessions = signal<Session[]>([]);
   readonly attendance = signal<Record<string, AttendanceStatus | null>>({});
+  readonly attendanceNotes = signal<Record<string, string>>({});
   readonly selectedMember = signal<BatchMember | null>(null);
   readonly selectedSession = signal<Session | null>(null);
   readonly chronologicalSessions = computed(() => [...this.sessions()].reverse());
+  readonly conductedSessions = computed(() => {
+    const today = todayIsoDate();
+    return this.chronologicalSessions().filter((s) => this.isConductedSession(s, today));
+  });
+  readonly matrixSessions = computed(() =>
+    this.showAllMatrixClasses() ? this.chronologicalSessions() : this.conductedSessions()
+  );
   ngOnInit(): void { this.load(); }
 
   onTabKeydown(event: KeyboardEvent): void {
@@ -78,11 +116,24 @@ export class BatchDetailComponent implements OnInit {
     })).subscribe({
       next: ({ batch, members, sessions, records }) => {
         this.batch.set(batch.data);
-        this.members.set(members.data);
+        const sortedMembers = [...members.data].sort((a, b) =>
+          `${a.member.first_name} ${a.member.last_name}`.localeCompare(`${b.member.first_name} ${b.member.last_name}`)
+        );
+        this.members.set(sortedMembers);
         this.sessions.set(sessions);
         const map: Record<string, AttendanceStatus | null> = {};
-        records.forEach((res, i) => res.data.forEach((a: Attendance) => { map[`${sessions[i].id}:${a.member_id}`] = a.status; }));
+        const notesMap: Record<string, string> = {};
+        records.forEach((res, i) => res.data.forEach((a: Attendance) => {
+          const key = `${sessions[i].id}:${a.member_id}`;
+          map[key] = a.status;
+          if (a.notes) notesMap[key] = a.notes;
+        }));
         this.attendance.set(map);
+        this.attendanceNotes.set(notesMap);
+        const currentSelected = this.selectedSession();
+        if (currentSelected) {
+          this.selectedSession.set(sessions.find(s => s.id === currentSelected.id) ?? null);
+        }
         this.loading.set(false);
       },
       error: () => {
@@ -96,8 +147,28 @@ export class BatchDetailComponent implements OnInit {
     return this.attendance()[`${sessionId}:${memberId}`] ?? null;
   }
 
+  hasAnyAttendance(sessionId: number): boolean {
+    return this.members().some((m) => this.attendanceOf(sessionId, m.member_id) !== null);
+  }
+
+  private isConductedSession(session: Session, today: string): boolean {
+    if (this.hasAnyAttendance(session.id)) return true;
+    if (session.status === 'cancelled' || session.status === 'postponed') return false;
+    return session.status === 'completed' || session.session_date <= today;
+  }
+
   presentCount(memberId: number): number {
     return this.sessions().filter(s => ['present', 'late', 'excused'].includes(this.attendanceOf(s.id, memberId) ?? '')).length;
+  }
+
+  matrixAttendedCount(memberId: number): number {
+    return this.matrixSessions().filter(s => ['present', 'late', 'excused'].includes(this.attendanceOf(s.id, memberId) ?? '')).length;
+  }
+
+  matrixAttendancePercent(memberId: number): number {
+    const total = this.matrixSessions().length;
+    if (!total) return 0;
+    return Math.round((this.matrixAttendedCount(memberId) / total) * 100);
   }
 
   countByStatus(sessionId: number, status: AttendanceStatus): number {
@@ -106,6 +177,23 @@ export class BatchDetailComponent implements OnInit {
 
   statusLabel(status: AttendanceStatus | null): string {
     return status ? status.charAt(0).toUpperCase() + status.slice(1) : 'Not marked';
+  }
+
+  cellTooltip(session: Session, member: BatchMember): string {
+    const status = this.attendanceOf(session.id, member.member_id);
+    const note = this.attendanceNotes()[`${session.id}:${member.member_id}`];
+    const base = `${member.member.first_name} ${member.member.last_name} · ${session.session_date}: ${this.statusLabel(status)}`;
+    return note ? `${base} (${note})` : base;
+  }
+
+  matrixCellClass(status: AttendanceStatus | null): string {
+    return status ? ATTENDANCE_STATUS_STYLES[status].cell : 'bg-gray-50/60 dark:bg-gray-800/30';
+  }
+
+  matrixBadgeClass(status: AttendanceStatus | null): string {
+    return status
+      ? ATTENDANCE_STATUS_STYLES[status].badge
+      : 'text-gray-400 dark:text-gray-500';
   }
 
   formatSessionTime(session: Session): string {
@@ -120,10 +208,10 @@ export class BatchDetailComponent implements OnInit {
 
   statusClass(status: AttendanceStatus | null): string {
     switch (status) {
-      case 'present': return 'text-green-700 dark:text-green-400';
+      case 'present': return 'text-emerald-700 dark:text-emerald-400';
       case 'late': return 'text-amber-700 dark:text-amber-400';
-      case 'excused': return 'text-blue-700 dark:text-blue-400';
-      case 'absent': return 'text-red-700 dark:text-red-400';
+      case 'excused': return 'text-purple-700 dark:text-purple-400';
+      case 'absent': return 'text-rose-700 dark:text-rose-400';
       default: return 'text-gray-400';
     }
   }
@@ -145,6 +233,52 @@ export class BatchDetailComponent implements OnInit {
       ariaLabel: 'Add session to batch',
     });
     ref.afterClosed().subscribe(saved => { if (saved) this.load(); });
+  }
+
+  toggleSessionLock(session: Session): void {
+    if (this.lockingSessionId() !== null) return;
+    if (session.attendance_locked) {
+      const ref = this.dialog.open<ConfirmDialogComponent, ConfirmDialogData, boolean>(ConfirmDialogComponent, {
+        data: {
+          title: 'Unlock Attendance',
+          message: `Unlock attendance for ${session.session_title || session.session_date}? This will allow attendance records to be edited again.`,
+          confirmLabel: 'Unlock',
+        },
+        ariaLabel: 'Confirm unlocking session attendance',
+      });
+      ref.afterClosed().subscribe((confirmed) => {
+        if (confirmed) this.executeLockToggle(session, false);
+      });
+      return;
+    }
+    this.executeLockToggle(session, true);
+  }
+
+  private executeLockToggle(session: Session, lock: boolean): void {
+    this.lockingSessionId.set(session.id);
+    const req$ = lock ? this.sessionService.lock(session.id) : this.sessionService.unlock(session.id);
+    req$.subscribe({
+      next: (res) => {
+        const updated = res.data;
+        this.sessions.update((list) => list.map((s) => (s.id === updated.id ? updated : s)));
+        if (this.selectedSession()?.id === updated.id) {
+          this.selectedSession.set(updated);
+        }
+        this.lockingSessionId.set(null);
+        this.toast.show(lock ? 'Session attendance locked' : 'Session attendance unlocked', {
+          variant: 'success',
+          durationMs: 3000,
+          actionLabel: 'Close',
+        });
+      },
+      error: (err) => {
+        this.lockingSessionId.set(null);
+        this.toast.show(
+          err?.error?.error?.message ?? (lock ? 'Could not lock session attendance.' : 'Could not unlock session attendance.'),
+          { variant: 'error', durationMs: 4000, actionLabel: 'Close' },
+        );
+      },
+    });
   }
 
   startBatch(): void {

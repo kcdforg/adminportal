@@ -30,4 +30,8 @@ export class SessionService {
   lock(id: number): Observable<ApiResponse<Session>> {
     return this.api.post<Session>(`/sessions/${id}/lock`, {});
   }
+
+  unlock(id: number): Observable<ApiResponse<Session>> {
+    return this.api.post<Session>(`/sessions/${id}/unlock`, {});
+  }
 }
