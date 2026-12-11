@@ -65,14 +65,55 @@ function canViewFamilyCourse(Medoo\Medoo $database, int $profileId, int $student
     return $query->fetchColumn() !== false;
 }
 
-function getFamilyCourseSessions(Medoo\Medoo $database, int $studentId, int $batchId): array
+function parseFamilyCourseSessionStatuses(?string $rawStatus): array
 {
-    $query = $database->pdo->prepare(
+    if ($rawStatus === null) {
+        return [];
+    }
+
+    $trimmed = strtolower(trim($rawStatus));
+    if ($trimmed === '' || $trimmed === 'all') {
+        return [];
+    }
+
+    $allowed = ['scheduled', 'completed', 'cancelled', 'postponed'];
+    $parts = array_values(array_filter(array_map('trim', explode(',', $trimmed)), static fn (string $value): bool => $value !== ''));
+    if ($parts === []) {
+        return [];
+    }
+    if (in_array('all', $parts, true)) {
+        return [];
+    }
+
+    foreach ($parts as $status) {
+        if (!in_array($status, $allowed, true)) {
+            throw new InvalidArgumentException('The status must be one of: all, scheduled, completed, cancelled, postponed.');
+        }
+    }
+
+    return array_values(array_unique($parts));
+}
+
+function getFamilyCourseSessions(Medoo\Medoo $database, int $studentId, int $batchId, array $statuses = []): array
+{
+    $sql =
         'SELECT s.id, s.session_number, s.session_title, s.session_date, s.start_time, s.end_time, s.status, a.attendance_status ' .
         'FROM batch_sessions s LEFT JOIN attendance a ON a.batch_session_id = s.id AND a.member_id = :student_id ' .
-        "WHERE s.batch_id = :batch_id AND s.status = 'completed' " .
-        'ORDER BY s.session_date DESC, s.session_number DESC, s.id DESC'
-    );
-    $query->execute([':student_id' => $studentId, ':batch_id' => $batchId]);
+        'WHERE s.batch_id = :batch_id';
+    $params = [':student_id' => $studentId, ':batch_id' => $batchId];
+
+    if ($statuses !== []) {
+        $placeholders = [];
+        foreach ($statuses as $index => $status) {
+            $key = ':status_' . $index;
+            $placeholders[] = $key;
+            $params[$key] = $status;
+        }
+        $sql .= ' AND s.status IN (' . implode(', ', $placeholders) . ')';
+    }
+
+    $sql .= ' ORDER BY s.session_date DESC, s.session_number DESC, s.id DESC';
+    $query = $database->pdo->prepare($sql);
+    $query->execute($params);
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }

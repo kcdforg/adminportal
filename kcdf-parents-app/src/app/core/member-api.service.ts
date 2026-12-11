@@ -139,9 +139,13 @@ export class MemberApiService {
     return this.unwrap(this.http.get<ApiResponse<FamilyEnrollment[]>>(`${environment.apiUrl}/me/courses`));
   }
 
-  getBatchClasses(batchId: number, studentId: number): Observable<BatchClass[]> {
+  getBatchClasses(batchId: number, studentId: number, status?: string): Observable<BatchClass[]> {
+    const query = new URLSearchParams({ student_id: String(studentId) });
+    if (status) {
+      query.set('status', status);
+    }
     return this.unwrap(this.http.get<ApiResponse<BatchClass[]>>(
-      `${environment.apiUrl}/me/batches/${batchId}/sessions?student_id=${studentId}`,
+      `${environment.apiUrl}/me/batches/${batchId}/sessions?${query.toString()}`,
     ));
   }
 

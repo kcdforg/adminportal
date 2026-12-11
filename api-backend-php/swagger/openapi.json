@@ -115,16 +115,23 @@
     "/me/batches/{id}/sessions": {
       "get": {
         "tags": ["batches"],
-        "summary": "List completed batch classes and student attendance",
+        "summary": "List batch classes and student attendance",
         "operationId": "get_family_batch_sessions",
         "security": [{"BearerAuth": []}],
         "parameters": [
           {"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}},
-          {"name": "student_id", "in": "query", "required": true, "schema": {"type": "integer"}}
+          {"name": "student_id", "in": "query", "required": true, "schema": {"type": "integer"}},
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Filter by session status (`all`, `scheduled`, `completed`, `cancelled`, `postponed`, or a comma-separated list). Defaults to `all`.",
+            "schema": {"type": "string", "default": "all"}
+          }
         ],
         "responses": {
           "200": {
-            "description": "Completed classes, newest first",
+            "description": "Matching classes, newest first",
             "content": {"application/json": {"schema": {
               "type": "object",
               "properties": {
@@ -136,14 +143,15 @@
                   "session_date": {"type": "string", "format": "date"},
                   "start_time": {"type": "string", "nullable": true},
                   "end_time": {"type": "string", "nullable": true},
-                  "status": {"type": "string", "enum": ["completed"]},
+                  "status": {"type": "string", "enum": ["scheduled", "completed", "cancelled", "postponed"]},
                   "attendance_status": {"type": "string", "nullable": true, "enum": ["present", "absent", "late", "excused"]}
                 }}}
               }
             }}}
           },
           "401": {"description": "Missing or invalid token"},
-          "403": {"description": "Caller and student do not share an active family enrollment"}
+          "403": {"description": "Caller and student do not share an active family enrollment"},
+          "422": {"description": "Invalid status filter"}
         }
       }
     },

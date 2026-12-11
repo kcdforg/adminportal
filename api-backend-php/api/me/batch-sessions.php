@@ -12,4 +12,9 @@ requirePermission(($jwt['user_type'] ?? null) === 'member');
 if ($studentId <= 0 || !canViewFamilyCourse($database, getUserId($jwt), $studentId, $batchId)) {
     errorResponse('FORBIDDEN', 'This student is not enrolled in the batch for your family.', 403);
 }
-successResponse(getFamilyCourseSessions($database, $studentId, $batchId));
+try {
+    $statuses = parseFamilyCourseSessionStatuses(isset($_GET['status']) ? (string) $_GET['status'] : null);
+} catch (InvalidArgumentException $exception) {
+    errorResponse('VALIDATION_FAILED', 'Validation failed', 422, ['status' => [$exception->getMessage()]]);
+}
+successResponse(getFamilyCourseSessions($database, $studentId, $batchId, $statuses));
