@@ -18,37 +18,52 @@ import { ToastService } from '../../../shared/components/toast/toast.service';
   template: `
     <app-loading-overlay [loading]="loading()"></app-loading-overlay>
     <app-page-header [title]="program()?.name ?? 'Course'" subtitle="Course Detail">
-      <a routerLink="/programs" class="inline-flex min-h-10 items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">Back</a>
-      <a *ngIf="program()" routerLink="/batches/new" [queryParams]="{ program_id: program()!.id }" class="inline-flex min-h-10 items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
-        <app-icon name="add" class="h-6 w-6"></app-icon> Create Batch
+      <a routerLink="/programs" class="admin-btn-secondary">
+        <app-icon name="arrow_back" aria-hidden="true" class="h-4 w-4"></app-icon>
+        <span>Back</span>
+      </a>
+      <a *ngIf="program()" routerLink="/batches/new" [queryParams]="{ program_id: program()!.id }" class="admin-btn-primary">
+        <app-icon name="add" aria-hidden="true" class="h-4 w-4"></app-icon>
+        <span>Create Batch</span>
       </a>
     </app-page-header>
-    <section *ngIf="program()" class="rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:p-6">
-      <p class="mb-4 text-sm text-gray-600 dark:text-gray-300">{{ program()?.description || 'No description' }}</p>
-      <h2 class="mb-3 text-base font-semibold text-gray-900 dark:text-gray-100">Batches ({{ batches().length }})</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[720px] text-sm">
-          <thead>
-            <tr class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-300">
-              <th scope="col" class="px-4 py-3">Batch</th>
-              <th scope="col" class="px-4 py-3">Schedule</th>
-              <th scope="col" class="px-4 py-3">Dates</th>
-              <th scope="col" class="px-4 py-3">Trainer</th>
-              <th scope="col" class="px-4 py-3">Enrolled</th>
-              <th scope="col" class="px-4 py-3">Status</th>
+    <section *ngIf="program()" class="admin-card p-5 sm:p-6">
+      <p class="mb-5 text-base leading-relaxed text-slate-600 dark:text-slate-300">{{ program()?.description || 'No description' }}</p>
+      <h2 class="mb-3 text-base font-semibold text-slate-900 dark:text-slate-100">Batches ({{ batches().length }})</h2>
+      <div class="overflow-x-auto rounded-lg border border-slate-200/80 dark:border-slate-800">
+        <table class="admin-table min-w-[720px]">
+          <thead class="admin-thead">
+            <tr>
+              <th scope="col" class="admin-th">Batch</th>
+              <th scope="col" class="admin-th">Schedule</th>
+              <th scope="col" class="admin-th">Dates</th>
+              <th scope="col" class="admin-th">Trainer</th>
+              <th scope="col" class="admin-th text-right">Enrolled</th>
+              <th scope="col" class="admin-th">Status</th>
+              <th scope="col" class="admin-th text-right">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-            <tr *ngFor="let b of batches()" class="text-gray-700 dark:text-gray-200">
-              <td class="px-4 py-3"><a [routerLink]="['/batches', b.id]" class="font-medium text-indigo-700 hover:underline dark:text-indigo-300">{{ b.batch_name }}</a></td>
-              <td class="px-4 py-3">{{ b.schedule_days || (b.schedule_type === 'fixed' ? 'Fixed' : 'Flexible') }}{{ b.start_time ? ' ' + b.start_time : '' }}{{ b.end_time ? ' - ' + b.end_time : '' }}</td>
-              <td class="px-4 py-3">{{ b.start_date ? (b.start_date | date:'dd MMM yyyy') : '—' }}{{ b.end_date ? ' - ' + (b.end_date | date:'dd MMM yyyy') : '' }}</td>
-              <td class="px-4 py-3">{{ b.trainer?.profile?.first_name ?? '—' }}</td>
-              <td class="px-4 py-3">{{ b.enrolled_count ?? 0 }} / {{ b.capacity ?? '—' }}</td>
-              <td class="px-4 py-3"><app-status-badge [status]="b.status"></app-status-badge></td>
+          <tbody class="admin-tbody">
+            <tr *ngFor="let b of batches()" class="admin-tr-clickable" [routerLink]="['/batches', b.id]">
+              <td class="admin-td font-medium text-indigo-700 dark:text-indigo-300">{{ b.batch_name }}</td>
+              <td class="admin-td">{{ b.schedule_days || (b.schedule_type === 'fixed' ? 'Fixed' : 'Flexible') }}{{ b.start_time ? ' ' + b.start_time : '' }}{{ b.end_time ? ' - ' + b.end_time : '' }}</td>
+              <td class="admin-td whitespace-nowrap tabular-nums">{{ b.start_date ? (b.start_date | date:'dd MMM yyyy') : '—' }}{{ b.end_date ? ' - ' + (b.end_date | date:'dd MMM yyyy') : '' }}</td>
+              <td class="admin-td">{{ b.trainer?.profile?.first_name ?? '—' }}</td>
+              <td class="admin-td text-right tabular-nums">{{ b.enrolled_count ?? 0 }} / {{ b.capacity ?? '—' }}</td>
+              <td class="admin-td"><app-status-badge [status]="b.status"></app-status-badge></td>
+              <td class="admin-td text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1">
+                  <button type="button" [routerLink]="['/batches', b.id]" (click)="$event.stopPropagation()" aria-label="View batch" class="admin-btn-icon">
+                    <app-icon name="visibility" aria-hidden="true" class="h-4.5 w-4.5"></app-icon>
+                  </button>
+                  <button type="button" [routerLink]="['/batches', b.id, 'edit']" (click)="$event.stopPropagation()" aria-label="Edit batch" class="admin-btn-icon">
+                    <app-icon name="edit" aria-hidden="true" class="h-4.5 w-4.5"></app-icon>
+                  </button>
+                </div>
+              </td>
             </tr>
             <tr *ngIf="batches().length === 0">
-              <td colspan="6" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">No batches yet. Use Create Batch to add one.</td>
+              <td colspan="7" class="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">No batches yet. Use Create Batch to add one.</td>
             </tr>
           </tbody>
         </table>

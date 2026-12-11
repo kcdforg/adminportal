@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AppIconComponent } from '../icon/app-icon.component';
 
 export interface TailwindPageEvent {
   pageIndex: number;
@@ -10,7 +11,7 @@ export interface TailwindPageEvent {
 @Component({
   selector: 'app-tailwind-paginator',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, AppIconComponent],
   templateUrl: './tailwind-paginator.component.html',
   styleUrl: './tailwind-paginator.component.scss',
 })

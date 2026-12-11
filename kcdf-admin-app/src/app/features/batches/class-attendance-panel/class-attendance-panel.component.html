@@ -1,0 +1,216 @@
+<div class="p-4 sm:p-6">
+  <!-- Top Bar -->
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="button" class="admin-btn-secondary" (click)="back.emit()">
+        <app-icon name="arrow_back" class="h-4 w-4"></app-icon>
+        <span>All classes</span>
+      </button>
+      <button type="button" (click)="toggleLock.emit(session())" [disabled]="locking() || bulkSaving()"
+        class="inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60"
+        [ngClass]="session().attendance_locked
+          ? 'bg-amber-500 text-white hover:bg-amber-600'
+          : 'border border-amber-500 bg-white text-amber-700 hover:bg-amber-50 dark:border-amber-500/60 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-amber-950/30'">
+        <app-icon [name]="session().attendance_locked ? 'lock_open' : 'lock'" class="h-4 w-4"></app-icon>
+        <span>{{ session().attendance_locked ? (locking() ? 'Unlocking...' : 'Unlock attendance') : (locking() ? 'Locking...' : 'Lock attendance') }}</span>
+      </button>
+    </div>
+
+    <span *ngIf="!session().attendance_locked" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+      Changes save automatically on click
+    </span>
+  </div>
+
+  <!-- Class Metadata & Live Summary -->
+  <div class="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div class="border-b border-slate-200 p-4 sm:p-5 dark:border-slate-800">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">{{ session().session_title || 'Class' }}</h2>
+            <app-status-badge [status]="session().status"></app-status-badge>
+            <span *ngIf="session().attendance_locked"
+              class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-500/20 dark:text-amber-300">
+              <app-icon name="lock" class="h-3.5 w-3.5"></app-icon>
+              Locked
+            </span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            <span class="tabular-nums">{{ session().session_date | date:'dd MMM yyyy' }}</span>
+            <span *ngIf="formatSessionTime(session()) !== '—'" class="tabular-nums"> · {{ formatSessionTime(session()) }}</span>
+            <span> · {{ summary().attended }} of {{ summary().total }} attended</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+          <button type="button" (click)="statusFilter.set('all')"
+            class="rounded-full px-2.5 py-1 transition"
+            [ngClass]="statusFilter() === 'all'
+              ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'">
+            All ({{ summary().total }})
+          </button>
+          <button type="button" (click)="statusFilter.set('attended')"
+            class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition"
+            [ngClass]="statusFilter() === 'attended'
+              ? 'bg-emerald-600 text-white'
+              : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200/80 dark:bg-emerald-500/20 dark:text-emerald-300 dark:hover:bg-emerald-500/30'">
+            <app-icon name="check" aria-hidden="true" class="h-3.5 w-3.5"></app-icon>
+            Attended ({{ summary().attended }})
+          </button>
+          <button type="button" (click)="statusFilter.set('absent')"
+            class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition"
+            [ngClass]="statusFilter() === 'absent'
+              ? 'bg-rose-600 text-white'
+              : 'bg-rose-100 text-rose-800 hover:bg-rose-200/80 dark:bg-rose-500/20 dark:text-rose-300 dark:hover:bg-rose-500/30'">
+            <app-icon name="x" aria-hidden="true" class="h-3.5 w-3.5"></app-icon>
+            Absent ({{ summary().absent }})
+          </button>
+          <button *ngIf="summary().unmarked > 0" type="button" (click)="statusFilter.set('unmarked')"
+            class="rounded-full px-2.5 py-1 transition"
+            [ngClass]="statusFilter() === 'unmarked'
+              ? 'bg-indigo-600 text-white'
+              : 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-slate-700'">
+            Unmarked ({{ summary().unmarked }})
+          </button>
+        </div>
+      </div>
+
+      <!-- Locked Banner -->
+      <div *ngIf="session().attendance_locked"
+        class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-200">
+        <div class="flex items-center gap-2">
+          <app-icon name="lock" class="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"></app-icon>
+          <span>Attendance for this class is locked and read-only. Unlock it to make edits.</span>
+        </div>
+        <button type="button" (click)="toggleLock.emit(session())" [disabled]="locking()"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700 disabled:opacity-60">
+          <app-icon name="lock_open" class="h-4 w-4"></app-icon>
+          {{ locking() ? 'Unlocking...' : 'Unlock' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Instant Bulk Actions -->
+    <div *ngIf="rows().length > 0"
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-3 sm:px-5 dark:border-slate-800 dark:bg-slate-800/40">
+      <div class="relative w-full sm:w-72">
+        <app-icon name="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></app-icon>
+        <input type="search" [value]="searchQuery()" (input)="searchQuery.set($any($event.target).value)"
+          placeholder="Filter students..." aria-label="Filter students by name"
+          class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white" />
+      </div>
+
+      <div *ngIf="!session().attendance_locked && editableVisibleCount() > 0" class="flex flex-wrap items-center gap-2">
+        <button type="button" (click)="markAll('present')" [disabled]="bulkSaving() || savingMemberIds().size > 0"
+          class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50">
+          <app-icon name="check" aria-hidden="true" class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"></app-icon>
+          {{ bulkSaving() ? 'Saving...' : 'Mark All Present' }}
+        </button>
+        <button *ngIf="unmarkedVisibleCount() > 0 && summary().marked > 0" type="button" (click)="markUnmarkedAs('present')"
+          [disabled]="bulkSaving() || savingMemberIds().size > 0"
+          class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+          <app-icon name="check" aria-hidden="true" class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"></app-icon>
+          Mark Unmarked Present
+        </button>
+        <button type="button" (click)="markAll('absent')" [disabled]="bulkSaving() || savingMemberIds().size > 0"
+          class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-300 dark:hover:bg-rose-950/40">
+          <app-icon name="x" aria-hidden="true" class="h-3.5 w-3.5 text-rose-600 dark:text-rose-400"></app-icon>
+          Mark All Absent
+        </button>
+      </div>
+    </div>
+
+    <!-- Student Rows -->
+    <div *ngIf="filteredRows().length > 0" class="divide-y divide-slate-200 dark:divide-slate-800">
+      <div *ngFor="let r of filteredRows()"
+        class="flex flex-col gap-3 px-4 py-3.5 transition-colors sm:px-5 lg:flex-row lg:items-center lg:justify-between"
+        [ngClass]="isRecentlySaved(r.member_id) ? 'bg-emerald-50/40 dark:bg-emerald-950/10' : ''">
+        <div class="flex min-w-0 flex-1 items-center gap-3">
+          <img *ngIf="memberPhotoUrl(r.member) as photoUrl; else initialsAvatar"
+            [src]="photoUrl"
+            [alt]="r.name"
+            (error)="markPhotoFailed(r.member_id)"
+            class="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700" />
+          <ng-template #initialsAvatar>
+            <span aria-hidden="true"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-600/15 dark:bg-indigo-950 dark:text-indigo-300 dark:ring-indigo-400/20">
+              {{ memberInitials(r.member) }}
+            </span>
+          </ng-template>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="truncate text-base font-medium text-slate-900 dark:text-slate-100">{{ r.name }}</span>
+              <span *ngIf="r.enrollmentStatus !== 'active'"
+                class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                {{ r.enrollmentStatus }}
+              </span>
+              <span *ngIf="r.status === 'late'"
+                class="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                Late
+              </span>
+              <span *ngIf="r.status === 'excused'"
+                class="rounded bg-purple-100 px-1.5 py-0.5 text-xs font-medium text-purple-800 dark:bg-purple-500/20 dark:text-purple-300">
+                Excused
+              </span>
+              <span *ngIf="r.status === null"
+                class="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                Unmarked
+              </span>
+              <span *ngIf="isSavingRow(r.member_id)"
+                class="text-xs font-medium text-indigo-600 dark:text-indigo-300">
+                Saving...
+              </span>
+              <span *ngIf="!isSavingRow(r.member_id) && isRecentlySaved(r.member_id)"
+                class="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                <app-icon name="check" aria-hidden="true" class="h-3.5 w-3.5"></app-icon>
+                Saved
+              </span>
+            </div>
+            <p *ngIf="r.email" class="truncate text-sm text-slate-500 dark:text-slate-400">{{ r.email }}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div class="grid grid-cols-2 gap-1.5 sm:flex sm:items-center" role="group" [attr.aria-label]="'Attendance status for ' + r.name">
+            <button *ngFor="let opt of statusOptions" type="button"
+              (click)="selectStatus(r, opt.value)"
+              [disabled]="session().attendance_locked || !r.canEdit || bulkSaving() || isSavingRow(r.member_id)"
+              [attr.aria-pressed]="r.status === opt.value || (opt.value === 'present' && r.status === 'late')"
+              [attr.aria-label]="'Mark ' + r.name + ' as ' + opt.label"
+              class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+              [ngClass]="r.status === opt.value ? opt.activeClass : opt.inactiveClass">
+              <app-icon
+                [name]="opt.icon"
+                aria-hidden="true"
+                class="h-3.5 w-3.5"
+                [ngClass]="r.status === opt.value ? 'text-white' : opt.inactiveIconClass">
+              </app-icon>
+              <span>{{ opt.label }}</span>
+            </button>
+          </div>
+
+          <div class="sm:w-52">
+            <label class="sr-only" [for]="'class-attendance-notes-' + r.member_id">Remarks for {{ r.name }}</label>
+            <input type="text" [id]="'class-attendance-notes-' + r.member_id"
+              [value]="noteValue(r)"
+              (input)="onNoteInput(r.member_id, $any($event.target).value)"
+              (blur)="saveNoteIfChanged(r)"
+              (keydown.enter)="$any($event.target).blur()"
+              [disabled]="session().attendance_locked || !r.canEdit || bulkSaving() || isSavingRow(r.member_id)"
+              [placeholder]="r.status === null ? 'Remark (select status to save)' : 'Remark (optional)'"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:disabled:bg-slate-800/40" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="rows().length === 0" class="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+      No students enrolled in this batch.
+    </div>
+    <div *ngIf="rows().length > 0 && filteredRows().length === 0" class="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+      No students match the current filter.
+    </div>
+  </div>
+</div>

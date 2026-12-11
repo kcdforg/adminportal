@@ -7,6 +7,7 @@ import { PageHeaderComponent } from '../../../shared/components/page-header/page
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { CurrencyInrPipe } from '../../../shared/pipes/currency-inr.pipe';
+import { HumanizePipe } from '../../../shared/pipes/humanize.pipe';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { ToastService } from '../../../shared/components/toast/toast.service';
 
@@ -19,7 +20,7 @@ interface PaymentSummary {
 @Component({
   selector: 'app-payment-report',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, AppIconComponent, PageHeaderComponent, LoadingOverlayComponent, StatusBadgeComponent, CurrencyInrPipe],
+  imports: [CommonModule, ReactiveFormsModule, AppIconComponent, PageHeaderComponent, LoadingOverlayComponent, StatusBadgeComponent, CurrencyInrPipe, HumanizePipe],
   templateUrl: './payment-report.component.html',
   styleUrl: './payment-report.component.scss',
 })

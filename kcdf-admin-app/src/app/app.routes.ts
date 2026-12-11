@@ -78,16 +78,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/batches/batch-form/batch-form.component').then(m => m.BatchFormComponent)
       },
       {
+        path: 'batches/:id/edit',
+        canActivate: [roleGuard],
+        data: { roles: ['super_admin', 'program_manager'] },
+        loadComponent: () => import('./features/batches/batch-form/batch-form.component').then(m => m.BatchFormComponent)
+      },
+      {
         path: 'batches/:id',
         canActivate: [roleGuard],
         data: { roles: ['super_admin', 'program_manager'] },
         loadComponent: () => import('./features/batches/batch-detail/batch-detail.component').then(m => m.BatchDetailComponent)
-      },
-      {
-        path: 'sessions/:id/attendance',
-        canActivate: [roleGuard],
-        data: { roles: ['super_admin', 'program_manager'] },
-        loadComponent: () => import('./features/sessions/session-attendance/session-attendance.component').then(m => m.SessionAttendanceComponent)
       },
       {
         path: 'enrollments',

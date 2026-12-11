@@ -8,6 +8,7 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { CurrencyInrPipe } from '../../../shared/pipes/currency-inr.pipe';
+import { HumanizePipe } from '../../../shared/pipes/humanize.pipe';
 import { ProgramFormComponent } from '../program-form/program-form.component';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { TailwindPaginatorComponent, TailwindPageEvent } from '../../../shared/components/paginator/tailwind-paginator.component';
@@ -20,7 +21,7 @@ import { RouterModule } from '@angular/router';
   imports: [
     CommonModule, ReactiveFormsModule, RouterModule,
     TailwindPaginatorComponent,
-    StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, CurrencyInrPipe, AppIconComponent,
+    StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, CurrencyInrPipe, HumanizePipe, AppIconComponent,
   ],
   templateUrl: './program-list.component.html',
   styleUrl: './program-list.component.scss'

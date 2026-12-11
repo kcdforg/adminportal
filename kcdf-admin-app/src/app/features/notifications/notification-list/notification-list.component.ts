@@ -7,12 +7,13 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
+import { HumanizePipe } from '../../../shared/pipes/humanize.pipe';
 import { TailwindPaginatorComponent, TailwindPageEvent } from '../../../shared/components/paginator/tailwind-paginator.component';
 
 @Component({
   selector: 'app-notification-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, AppIconComponent, TailwindPaginatorComponent, StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent],
+  imports: [CommonModule, RouterModule, AppIconComponent, TailwindPaginatorComponent, StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, HumanizePipe],
   templateUrl: './notification-list.component.html',
   styleUrl: './notification-list.component.scss',
 })

@@ -11,6 +11,7 @@ import { AppIconComponent } from '../../../shared/components/icon/app-icon.compo
 import { ToastService } from '../../../shared/components/toast/toast.service';
 import { TAILWIND_DIALOG_DATA, TAILWIND_DIALOG_REF, TailwindDialogRef, TailwindDialogService } from '../../../shared/components/modal/tailwind-dialog.service';
 import { TailwindPaginatorComponent, TailwindPageEvent } from '../../../shared/components/paginator/tailwind-paginator.component';
+import { HumanizePipe } from '../../../shared/pipes/humanize.pipe';
 
 @Component({
   selector: 'app-group-form-dialog',
@@ -74,7 +75,7 @@ export class GroupFormDialogComponent {
 @Component({
   selector: 'app-group-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, ReactiveFormsModule, AppIconComponent, TailwindPaginatorComponent, StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule, AppIconComponent, TailwindPaginatorComponent, StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, HumanizePipe],
   templateUrl: './group-list.component.html',
   styleUrl: './group-list.component.scss',
 })

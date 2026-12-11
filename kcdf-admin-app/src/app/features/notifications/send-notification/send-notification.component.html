@@ -1,55 +1,74 @@
+<app-page-header title="Send Notification" subtitle="Send targeted or broadcast updates to members">
+  <button type="button" routerLink="/notifications" class="admin-btn-secondary">
+    <app-icon name="arrow_back" aria-hidden="true" class="h-4 w-4"></app-icon>
+    <span>Back</span>
+  </button>
+</app-page-header>
 
-    <app-page-header title="Send Notification">
-      <button type="button" routerLink="/notifications" class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"><app-icon name="arrow_back" aria-hidden="true" class="h-6 w-6"></app-icon> Back</button>
-    </app-page-header>
-    <section class="max-w-2xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-        <form [formGroup]="form" class="flex flex-col gap-6">
-          <fieldset>
-            <legend class="mb-3 text-sm font-semibold text-gray-900 dark:text-white">Send To</legend>
-            <div class="flex flex-wrap gap-x-5 gap-y-3">
-              <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"><input type="radio" formControlName="target_type" value="specific_members" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-500" /> Specific Members</label>
-              <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"><input type="radio" formControlName="target_type" value="batch" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-500" /> Batch</label>
-              <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"><input type="radio" formControlName="target_type" value="group" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-500" /> Group</label>
-              <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"><input type="radio" formControlName="target_type" value="all_families" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-500" /> All Families</label>
-            </div>
-          </fieldset>
-          <label *ngIf="form.controls.target_type.value === 'batch'" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Select Batch
-            <select formControlName="target_id" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-              <option [ngValue]="null">Select a batch</option><option *ngFor="let b of batches()" [ngValue]="b.id">{{ b.batch_name }}</option>
-            </select>
-          </label>
-          <label *ngIf="form.controls.target_type.value === 'group'" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Select Group
-            <select formControlName="target_id" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-              <option [ngValue]="null">Select a group</option><option *ngFor="let g of groups()" [ngValue]="g.id">{{ g.group_name }}</option>
-            </select>
-          </label>
-          <fieldset *ngIf="form.controls.target_type.value === 'specific_members'" class="max-h-56 overflow-y-auto rounded-lg border border-gray-200 p-3 dark:border-gray-700">
-            <legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-200">Select members</legend>
-            <label *ngFor="let member of members()" class="flex items-center gap-2 py-2 text-sm text-gray-700 dark:text-gray-200">
-              <input type="checkbox" [checked]="selectedMemberIds().includes(member.id)" (change)="toggleMember(member.id, $event)" />
-              {{ member.first_name }} {{ member.last_name }}
-            </label>
-            <p *ngIf="!members().length" class="text-sm text-gray-500">No members are available.</p>
-          </fieldset>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-200">Title
-            <input formControlName="title" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-            <span *ngIf="form.controls.title.touched && form.controls.title.invalid" class="mt-1 block text-sm text-red-600">Required</span>
-          </label>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-200">Message
-            <textarea formControlName="body" rows="4" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white"></textarea>
-            <span *ngIf="form.controls.body.touched && form.controls.body.invalid" class="mt-1 block text-sm text-red-600">Required</span>
-          </label>
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-200">Channel
-            <select formControlName="channel" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-              <option value="in_app">In-App</option><option value="push">Push</option><option value="email">Email</option>
-            </select>
-          </label>
-          <div class="flex justify-end gap-2">
-            <button type="button" routerLink="/notifications" class="rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800">Cancel</button>
-            <button type="button" (click)="send()" [disabled]="sending" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
-              <app-icon name="send" aria-hidden="true" class="h-6 w-6"></app-icon> {{ sending ? 'Sending...' : 'Send' }}
-            </button>
-          </div>
-        </form>
-    </section>
-  
+<section class="admin-card max-w-2xl p-5 sm:p-6">
+  <form [formGroup]="form" class="flex flex-col gap-5">
+    <fieldset>
+      <legend class="mb-2.5 text-sm font-semibold text-slate-900 dark:text-white">Send To</legend>
+      <div class="flex flex-wrap gap-x-5 gap-y-2.5">
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="radio" formControlName="target_type" value="specific_members" class="h-4 w-4 border-slate-300 text-indigo-600 focus:ring-indigo-500" /> Specific Members</label>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="radio" formControlName="target_type" value="batch" class="h-4 w-4 border-slate-300 text-indigo-600 focus:ring-indigo-500" /> Batch</label>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="radio" formControlName="target_type" value="group" class="h-4 w-4 border-slate-300 text-indigo-600 focus:ring-indigo-500" /> Group</label>
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="radio" formControlName="target_type" value="all_families" class="h-4 w-4 border-slate-300 text-indigo-600 focus:ring-indigo-500" /> All Families</label>
+      </div>
+    </fieldset>
+
+    <div *ngIf="form.controls.target_type.value === 'batch'">
+      <label for="notif-batch" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Select Batch</label>
+      <select id="notif-batch" formControlName="target_id" class="admin-select">
+        <option [ngValue]="null">Select a batch</option>
+        <option *ngFor="let b of batches()" [ngValue]="b.id">{{ b.batch_name }}</option>
+      </select>
+    </div>
+
+    <div *ngIf="form.controls.target_type.value === 'group'">
+      <label for="notif-group" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Select Group</label>
+      <select id="notif-group" formControlName="target_id" class="admin-select">
+        <option [ngValue]="null">Select a group</option>
+        <option *ngFor="let g of groups()" [ngValue]="g.id">{{ g.group_name }}</option>
+      </select>
+    </div>
+
+    <fieldset *ngIf="form.controls.target_type.value === 'specific_members'" class="max-h-56 overflow-y-auto rounded-lg border border-slate-200 p-3 dark:border-slate-700">
+      <legend class="px-1 text-sm font-medium text-slate-700 dark:text-slate-200">Select members</legend>
+      <label *ngFor="let member of members()" class="flex items-center gap-2 py-1.5 text-sm text-slate-700 dark:text-slate-200">
+        <input type="checkbox" [checked]="selectedMemberIds().includes(member.id)" (change)="toggleMember(member.id, $event)" />
+        {{ member.first_name }} {{ member.last_name }}
+      </label>
+      <p *ngIf="!members().length" class="text-sm text-slate-500">No members are available.</p>
+    </fieldset>
+
+    <div>
+      <label for="notif-title" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Title</label>
+      <input id="notif-title" formControlName="title" class="admin-input" />
+      <span *ngIf="form.controls.title.touched && form.controls.title.invalid" class="mt-1 block text-xs text-rose-600 dark:text-rose-400">Required</span>
+    </div>
+
+    <div>
+      <label for="notif-body" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Message</label>
+      <textarea id="notif-body" formControlName="body" rows="4" class="admin-textarea"></textarea>
+      <span *ngIf="form.controls.body.touched && form.controls.body.invalid" class="mt-1 block text-xs text-rose-600 dark:text-rose-400">Required</span>
+    </div>
+
+    <div>
+      <label for="notif-channel" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Channel</label>
+      <select id="notif-channel" formControlName="channel" class="admin-select">
+        <option value="in_app">In-App</option>
+        <option value="push">Push</option>
+        <option value="email">Email</option>
+      </select>
+    </div>
+
+    <div class="flex justify-end gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+      <button type="button" routerLink="/notifications" class="admin-btn-secondary">Cancel</button>
+      <button type="button" (click)="send()" [disabled]="sending" class="admin-btn-primary">
+        <app-icon name="send" aria-hidden="true" class="h-4 w-4"></app-icon>
+        <span>{{ sending ? 'Sending...' : 'Send' }}</span>
+      </button>
+    </div>
+  </form>
+</section>

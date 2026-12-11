@@ -1,16 +1,18 @@
-import { Component, computed, inject, signal, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin, of, switchMap } from 'rxjs';
 import { BatchService } from '../../../core/services/batch.service';
 import { SessionService } from '../../../core/services/session.service';
-import { AttendanceService } from '../../../core/services/attendance.service';
-import { Attendance, AttendanceStatus, Batch, Session, BatchMember } from '../../../core/models';
+import { AttendanceRecord, AttendanceService } from '../../../core/services/attendance.service';
+import { Attendance, AttendanceStatus, Batch, Session, BatchMember, MemberProfile } from '../../../core/models';
 import { TailwindDialogService } from '../../../shared/components/modal/tailwind-dialog.service';
 import { StatusBadgeComponent } from '../../../shared/components/status-badge/status-badge.component';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { SessionFormComponent } from '../../sessions/session-form/session-form.component';
+import { ClassAttendancePanelComponent } from '../class-attendance-panel/class-attendance-panel.component';
 import { ConfirmDialogComponent, ConfirmDialogData } from '../../../shared/components/confirm-dialog/confirm-dialog.component';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { TooltipDirective } from '../../../shared/directives/tooltip.directive';
@@ -50,6 +52,7 @@ function todayIsoDate(): string {
     CommonModule, RouterModule,
     AppIconComponent, TooltipDirective,
     StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent,
+    ClassAttendancePanelComponent,
   ],
   templateUrl: './batch-detail.component.html',
   styleUrl: './batch-detail.component.scss'
@@ -59,8 +62,12 @@ export class BatchDetailComponent implements OnInit {
   private readonly sessionService = inject(SessionService);
   private readonly attendanceService = inject(AttendanceService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly dialog = inject(TailwindDialogService);
   private readonly toast = inject(ToastService);
+
+  private pendingClassId: number | null = null;
 
   readonly loading = signal(false);
   readonly updatingStatus = signal(false);
@@ -74,6 +81,7 @@ export class BatchDetailComponent implements OnInit {
   readonly attendanceNotes = signal<Record<string, string>>({});
   readonly selectedMember = signal<BatchMember | null>(null);
   readonly selectedSession = signal<Session | null>(null);
+  readonly failedPhotoIds = signal<ReadonlySet<number>>(new Set());
   readonly chronologicalSessions = computed(() => [...this.sessions()].reverse());
   readonly conductedSessions = computed(() => {
     const today = todayIsoDate();
@@ -82,7 +90,32 @@ export class BatchDetailComponent implements OnInit {
   readonly matrixSessions = computed(() =>
     this.showAllMatrixClasses() ? this.chronologicalSessions() : this.conductedSessions()
   );
-  ngOnInit(): void { this.load(); }
+  ngOnInit(): void {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const tab = params.get('tab');
+      if (tab === 'info' || tab === 'students' || tab === 'classes' || tab === 'attendance') {
+        this.activeTab.set(tab);
+      }
+
+      const rawClassId = params.get('classId');
+      const parsedClassId = rawClassId ? Number(rawClassId) : NaN;
+      if (Number.isInteger(parsedClassId) && parsedClassId > 0) {
+        this.pendingClassId = parsedClassId;
+        if (!params.get('tab')) {
+          this.activeTab.set('classes');
+        }
+        const matched = this.sessions().find((s) => s.id === parsedClassId) ?? null;
+        if (matched) {
+          this.selectedSession.set(matched);
+        }
+      } else {
+        this.pendingClassId = null;
+        this.selectedSession.set(null);
+      }
+    });
+
+    this.load();
+  }
 
   onTabKeydown(event: KeyboardEvent): void {
     if (!(event.currentTarget instanceof HTMLElement)) return;
@@ -130,9 +163,9 @@ export class BatchDetailComponent implements OnInit {
         }));
         this.attendance.set(map);
         this.attendanceNotes.set(notesMap);
-        const currentSelected = this.selectedSession();
-        if (currentSelected) {
-          this.selectedSession.set(sessions.find(s => s.id === currentSelected.id) ?? null);
+        const targetSessionId = this.pendingClassId ?? this.selectedSession()?.id ?? null;
+        if (targetSessionId !== null) {
+          this.selectedSession.set(sessions.find(s => s.id === targetSessionId) ?? null);
         }
         this.loading.set(false);
       },
@@ -173,6 +206,26 @@ export class BatchDetailComponent implements OnInit {
 
   countByStatus(sessionId: number, status: AttendanceStatus): number {
     return this.members().filter(member => this.attendanceOf(sessionId, member.member_id) === status).length;
+  }
+
+  memberPhotoUrl(member: MemberProfile): string | null {
+    if (this.failedPhotoIds().has(member.id)) return null;
+    const url = (member.photo_url || member.profile_photo_url || '').trim();
+    return url || null;
+  }
+
+  markPhotoFailed(memberId: number): void {
+    this.failedPhotoIds.update((current) => {
+      if (current.has(memberId)) return current;
+      const next = new Set(current);
+      next.add(memberId);
+      return next;
+    });
+  }
+
+  memberInitials(member: MemberProfile): string {
+    const initials = `${member.first_name?.[0] ?? ''}${member.last_name?.[0] ?? ''}`.trim().toUpperCase();
+    return initials || '?';
   }
 
   statusLabel(status: AttendanceStatus | null): string {
@@ -224,6 +277,53 @@ export class BatchDetailComponent implements OnInit {
     this.activeTab.set(tab);
     this.selectedMember.set(null);
     this.selectedSession.set(null);
+    this.pendingClassId = null;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab, classId: null },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  openClass(session: Session): void {
+    this.activeTab.set('classes');
+    this.selectedMember.set(null);
+    this.selectedSession.set(session);
+    this.pendingClassId = session.id;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab: 'classes', classId: session.id },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  closeClass(): void {
+    this.selectedSession.set(null);
+    this.pendingClassId = null;
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab: 'classes', classId: null },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  onAttendanceSaved(event: { sessionId: number; records: AttendanceRecord[] }): void {
+    this.attendance.update((current) => {
+      const next = { ...current };
+      for (const rec of event.records) {
+        next[`${event.sessionId}:${rec.member_id}`] = rec.status;
+      }
+      return next;
+    });
+    this.attendanceNotes.update((current) => {
+      const next = { ...current };
+      for (const rec of event.records) {
+        const key = `${event.sessionId}:${rec.member_id}`;
+        if (rec.notes) next[key] = rec.notes;
+        else delete next[key];
+      }
+      return next;
+    });
   }
 
   addSession(): void {

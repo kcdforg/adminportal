@@ -1,53 +1,64 @@
-    <h2 class="!mb-1 !text-xl !font-semibold !tracking-tight !text-gray-900 dark:!text-white">{{ data.session ? 'Edit Session' : 'Add Session' }}</h2>
-    <div class="!max-h-[75vh] overflow-y-auto !text-gray-700 dark:!text-gray-200">
-      <form [formGroup]="form" class="flex flex-col gap-2 w-[min(480px,calc(100vw-64px))]">
-        <div class="grid grid-cols-1 gap-x-4 min-[520px]:grid-cols-2">
-          <label for="session-date" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Date
-            <input id="session-date" formControlName="session_date" type="date" required [attr.aria-invalid]="(form.controls.session_date.touched && form.controls.session_date.invalid) || fieldError('session_date') ? 'true' : null" [attr.aria-describedby]="(form.controls.session_date.touched && form.controls.session_date.hasError('required')) || fieldError('session_date') ? 'session-date-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-            <span *ngIf="(form.controls.session_date.touched && form.controls.session_date.hasError('required')) || fieldError('session_date')" id="session-date-error" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('session_date') ?? 'Required' }}</span>
-          </label>
-          <label for="session-type" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Session Type
-            <select id="session-type" formControlName="session_type" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-              <option value="regular">Regular</option>
-              <option value="special">Special</option>
-              <option value="exam">Exam</option>
-              <option value="workshop">Workshop</option>
-            </select>
-          </label>
-        </div>
-        <div class="grid grid-cols-1 gap-x-4 min-[520px]:grid-cols-2">
-          <label for="session-start-time" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Start Time
-            <input id="session-start-time" formControlName="start_time" type="time" required [attr.aria-invalid]="(form.controls.start_time.touched && form.controls.start_time.invalid) || fieldError('start_time') ? 'true' : null" [attr.aria-describedby]="(form.controls.start_time.touched && form.controls.start_time.hasError('required')) || fieldError('start_time') ? 'session-start-time-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-            <span *ngIf="(form.controls.start_time.touched && form.controls.start_time.hasError('required')) || fieldError('start_time')" id="session-start-time-error" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('start_time') ?? 'Required' }}</span>
-          </label>
-          <label for="session-duration-hours" class="block text-sm font-medium text-gray-700 dark:text-gray-200">Duration (hours) <span class="font-normal text-gray-400">(optional)</span>
-            <input id="session-duration-hours" formControlName="duration_hours" type="number" step="0.25" min="0.01" max="24" placeholder="e.g. 1.5" [attr.aria-invalid]="(form.controls.duration_hours.touched && form.controls.duration_hours.invalid) || fieldError('duration_hours') ? 'true' : null" [attr.aria-describedby]="(form.controls.duration_hours.touched && form.controls.duration_hours.invalid) || fieldError('duration_hours') ? 'session-duration-error' : null" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-            <span *ngIf="(form.controls.duration_hours.touched && form.controls.duration_hours.invalid) || fieldError('duration_hours')" id="session-duration-error" class="mt-1 block text-sm text-red-600" role="alert">{{ fieldError('duration_hours') ?? 'Enter hours between 0.01 and 24 (max 2 decimals)' }}</span>
-          </label>
-        </div>
-        <label for="session-title" class="block w-full text-sm font-medium text-gray-700 dark:text-gray-200">Title
-          <input id="session-title" formControlName="title" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
-        </label>
-        <label for="session-topics" class="block w-full text-sm font-medium text-gray-700 dark:text-gray-200">Topics Covered
-          <textarea id="session-topics" formControlName="topics_covered" rows="2" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white"></textarea>
-        </label>
-        <label for="session-homework" class="block w-full text-sm font-medium text-gray-700 dark:text-gray-200">Homework
-          <textarea id="session-homework" formControlName="homework" rows="2" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white"></textarea>
-        </label>
-        <label for="session-notes" class="block w-full text-sm font-medium text-gray-700 dark:text-gray-200">Notes
-          <textarea id="session-notes" formControlName="notes" rows="2" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white"></textarea>
-        </label>
-        <label for="session-status" class="block w-full text-sm font-medium text-gray-700 dark:text-gray-200" *ngIf="data.session">Status
-          <select id="session-status" formControlName="status" class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-            <option value="scheduled">Scheduled</option>
-            <option value="completed">Completed</option>
-            <option value="cancelled">Cancelled</option>
-            <option value="postponed">Postponed</option>
-          </select>
-        </label>
-      </form>
+<h2 class="border-b border-slate-200 px-6 py-4 pr-12 text-lg font-semibold tracking-tight text-slate-900 dark:border-slate-800 dark:text-white">
+  {{ data.session ? 'Edit Class' : 'Add Class' }}
+</h2>
+<div class="max-h-[75vh] overflow-y-auto px-6 py-5">
+  <form [formGroup]="form" class="flex flex-col gap-4">
+    <div class="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2">
+      <div>
+        <label for="session-date" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Date</label>
+        <input id="session-date" formControlName="session_date" type="date" required [attr.aria-invalid]="(form.controls.session_date.touched && form.controls.session_date.invalid) || fieldError('session_date') ? 'true' : null" [attr.aria-describedby]="(form.controls.session_date.touched && form.controls.session_date.hasError('required')) || fieldError('session_date') ? 'session-date-error' : null" class="admin-input" />
+        <span *ngIf="(form.controls.session_date.touched && form.controls.session_date.hasError('required')) || fieldError('session_date')" id="session-date-error" class="mt-1 block text-xs text-rose-600 dark:text-rose-400" role="alert">{{ fieldError('session_date') ?? 'Required' }}</span>
+      </div>
+      <div>
+        <label for="session-type" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Session Type</label>
+        <select id="session-type" formControlName="session_type" class="admin-select">
+          <option value="regular">Regular</option>
+          <option value="special">Special</option>
+          <option value="exam">Exam</option>
+          <option value="workshop">Workshop</option>
+        </select>
+      </div>
     </div>
-    <div class="mt-6 flex justify-end gap-2">
-      <button type="button" class="inline-flex min-h-10 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-gray-200 dark:hover:bg-gray-800" (click)="dialogRef.close()">Cancel</button>
-      <button type="button" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60" (click)="save()" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+    <div class="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2">
+      <div>
+        <label for="session-start-time" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Start Time</label>
+        <input id="session-start-time" formControlName="start_time" type="time" required [attr.aria-invalid]="(form.controls.start_time.touched && form.controls.start_time.invalid) || fieldError('start_time') ? 'true' : null" [attr.aria-describedby]="(form.controls.start_time.touched && form.controls.start_time.hasError('required')) || fieldError('start_time') ? 'session-start-time-error' : null" class="admin-input" />
+        <span *ngIf="(form.controls.start_time.touched && form.controls.start_time.hasError('required')) || fieldError('start_time')" id="session-start-time-error" class="mt-1 block text-xs text-rose-600 dark:text-rose-400" role="alert">{{ fieldError('start_time') ?? 'Required' }}</span>
+      </div>
+      <div>
+        <label for="session-duration-hours" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Duration (hours) <span class="font-normal text-slate-400">(optional)</span></label>
+        <input id="session-duration-hours" formControlName="duration_hours" type="number" step="0.25" min="0.01" max="24" placeholder="e.g. 1.5" [attr.aria-invalid]="(form.controls.duration_hours.touched && form.controls.duration_hours.invalid) || fieldError('duration_hours') ? 'true' : null" [attr.aria-describedby]="(form.controls.duration_hours.touched && form.controls.duration_hours.invalid) || fieldError('duration_hours') ? 'session-duration-error' : null" class="admin-input" />
+        <span *ngIf="(form.controls.duration_hours.touched && form.controls.duration_hours.invalid) || fieldError('duration_hours')" id="session-duration-error" class="mt-1 block text-xs text-rose-600 dark:text-rose-400" role="alert">{{ fieldError('duration_hours') ?? 'Enter hours between 0.01 and 24 (max 2 decimals)' }}</span>
+      </div>
     </div>
+    <div>
+      <label for="session-title" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Title</label>
+      <input id="session-title" formControlName="title" class="admin-input" />
+    </div>
+    <div>
+      <label for="session-topics" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Topics Covered</label>
+      <textarea id="session-topics" formControlName="topics_covered" rows="2" class="admin-textarea"></textarea>
+    </div>
+    <div>
+      <label for="session-homework" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Homework</label>
+      <textarea id="session-homework" formControlName="homework" rows="2" class="admin-textarea"></textarea>
+    </div>
+    <div>
+      <label for="session-notes" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Notes</label>
+      <textarea id="session-notes" formControlName="notes" rows="2" class="admin-textarea"></textarea>
+    </div>
+    <div *ngIf="data.session">
+      <label for="session-status" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Status</label>
+      <select id="session-status" formControlName="status" class="admin-select">
+        <option value="scheduled">Scheduled</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="postponed">Postponed</option>
+      </select>
+    </div>
+  </form>
+</div>
+<div class="flex justify-end gap-2.5 border-t border-slate-200 bg-slate-50/50 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/60">
+  <button type="button" class="admin-btn-secondary" (click)="dialogRef.close()">Cancel</button>
+  <button type="button" class="admin-btn-primary" (click)="save()" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+</div>

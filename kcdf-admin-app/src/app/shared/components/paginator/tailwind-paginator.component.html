@@ -1,31 +1,53 @@
+<div class="flex flex-col gap-3 border-t border-slate-200/80 bg-slate-50/50 px-4 py-3 text-sm font-medium text-slate-600 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
+  <div class="flex items-center gap-2">
+    <label [for]="selectId" class="whitespace-nowrap text-slate-500 dark:text-slate-400">Rows per page</label>
+    <select
+      [id]="selectId"
+      [value]="pageSize"
+      (change)="changePageSize($event)"
+      class="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 shadow-xs outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
+      <option *ngFor="let option of pageSizeOptions" [value]="option">{{ option }}</option>
+    </select>
+  </div>
 
-    <div class="flex flex-col gap-3 border-t border-gray-200 px-4 py-3 text-sm text-gray-600 dark:border-gray-800 dark:text-gray-300 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-center gap-2">
-        <label [for]="selectId" class="whitespace-nowrap">Rows per page</label>
-        <select
-          [id]="selectId"
-          [value]="pageSize"
-          (change)="changePageSize($event)"
-          class="min-h-9 rounded-lg border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-          <option *ngFor="let option of pageSizeOptions" [value]="option">{{ option }}</option>
-        </select>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
-        <span aria-live="polite">
-          {{ length === 0 ? 0 : pageIndex * pageSize + 1 }}–{{ rangeEnd }} of {{ length }}
-        </span>
-        <div class="flex items-center gap-1">
-          <button type="button" aria-label="First page" [disabled]="pageIndex === 0" (click)="emitPage(0)"
-            class="rounded-lg px-2 py-1.5 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-gray-800">«</button>
-          <button type="button" aria-label="Previous page" [disabled]="pageIndex === 0" (click)="emitPage(pageIndex - 1)"
-            class="rounded-lg px-2 py-1.5 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-gray-800">‹</button>
-          <span class="min-w-16 text-center">{{ pageIndex + 1 }} / {{ pageCount }}</span>
-          <button type="button" aria-label="Next page" [disabled]="pageIndex + 1 >= pageCount" (click)="emitPage(pageIndex + 1)"
-            class="rounded-lg px-2 py-1.5 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-gray-800">›</button>
-          <button type="button" aria-label="Last page" [disabled]="pageIndex + 1 >= pageCount" (click)="emitPage(pageCount - 1)"
-            class="rounded-lg px-2 py-1.5 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-gray-800">»</button>
-        </div>
-      </div>
+  <div class="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
+    <span aria-live="polite" class="tabular-nums text-slate-500 dark:text-slate-400">
+      {{ length === 0 ? 0 : pageIndex * pageSize + 1 }}–{{ rangeEnd }} of {{ length }}
+    </span>
+    <div class="flex items-center gap-1">
+      <button
+        type="button"
+        aria-label="First page"
+        [disabled]="pageIndex === 0"
+        (click)="emitPage(0)"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+        <app-icon name="chevrons_left" aria-hidden="true" class="h-4 w-4"></app-icon>
+      </button>
+      <button
+        type="button"
+        aria-label="Previous page"
+        [disabled]="pageIndex === 0"
+        (click)="emitPage(pageIndex - 1)"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+        <app-icon name="chevron_left" aria-hidden="true" class="h-4 w-4"></app-icon>
+      </button>
+      <span class="min-w-16 text-center tabular-nums text-slate-700 dark:text-slate-200">{{ pageIndex + 1 }} / {{ pageCount }}</span>
+      <button
+        type="button"
+        aria-label="Next page"
+        [disabled]="pageIndex + 1 >= pageCount"
+        (click)="emitPage(pageIndex + 1)"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+        <app-icon name="chevron_right" aria-hidden="true" class="h-4 w-4"></app-icon>
+      </button>
+      <button
+        type="button"
+        aria-label="Last page"
+        [disabled]="pageIndex + 1 >= pageCount"
+        (click)="emitPage(pageCount - 1)"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white">
+        <app-icon name="chevrons_right" aria-hidden="true" class="h-4 w-4"></app-icon>
+      </button>
     </div>
-  
+  </div>
+</div>

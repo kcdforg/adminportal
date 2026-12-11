@@ -1,68 +1,119 @@
+<app-loading-overlay [loading]="loading()"></app-loading-overlay>
+<app-page-header title="Groups" [subtitle]="'Total: ' + total()">
+  <button type="button" (click)="categoriesOpen.set(!categoriesOpen())" class="admin-btn-secondary">
+    <app-icon name="category" aria-hidden="true" class="h-4 w-4"></app-icon>
+    <span>{{ categoriesOpen() ? 'Hide Categories' : 'Manage Categories' }}</span>
+  </button>
+  <button type="button" (click)="openForm()" class="admin-btn-primary">
+    <app-icon name="add" aria-hidden="true" class="h-4 w-4"></app-icon>
+    <span>Create Group</span>
+  </button>
+</app-page-header>
 
-    <app-loading-overlay [loading]="loading()"></app-loading-overlay>
-    <app-page-header title="Groups" [subtitle]="'Total: ' + total()">
-      <button type="button" (click)="categoriesOpen.set(!categoriesOpen())" class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800">
-        <app-icon name="category" aria-hidden="true" class="h-6 w-6"></app-icon> Manage Categories
+<p *ngIf="loadError()" class="mb-4 text-sm text-rose-600 dark:text-rose-400" role="alert">{{ loadError() }}</p>
+
+<section *ngIf="categoriesOpen()" class="admin-card mb-6 space-y-5 p-5">
+  <div>
+    <h2 class="text-base font-semibold text-slate-900 dark:text-white">Group categories</h2>
+    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Add categories for organizing groups, or update/deactivate existing categories.</p>
+  </div>
+  <form class="grid grid-cols-1 gap-3 sm:grid-cols-3" (ngSubmit)="saveCategory()">
+    <div>
+      <label for="new-category-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Category name</label>
+      <input id="new-category-name" [value]="categoryName()" (input)="categoryName.set($any($event.target).value)" required maxlength="150" class="admin-input" placeholder="e.g. Parent Circle" />
+    </div>
+    <div>
+      <label for="new-category-desc" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Description</label>
+      <input id="new-category-desc" [value]="categoryDescription()" (input)="categoryDescription.set($any($event.target).value)" class="admin-input" placeholder="Optional description" />
+    </div>
+    <div class="flex items-end">
+      <button type="submit" [disabled]="categorySaving()" class="admin-btn-primary w-full sm:w-auto">
+        {{ categorySaving() ? 'Saving…' : 'Add Category' }}
       </button>
-      <button type="button" (click)="openForm()" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"><app-icon name="add" aria-hidden="true" class="h-6 w-6"></app-icon> Create Group</button>
-    </app-page-header>
-    <p *ngIf="loadError()" class="mb-4 text-sm text-red-600" role="alert">{{ loadError() }}</p>
-    <section *ngIf="categoriesOpen()" class="mb-6 space-y-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-      <div>
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Group categories</h2>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Add categories for organizing groups, or update/deactivate existing categories.</p>
-      </div>
-      <form class="grid grid-cols-1 gap-3 sm:grid-cols-3" (ngSubmit)="saveCategory()">
-        <label class="flex flex-col gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-          Category name
-          <input [value]="categoryName()" (input)="categoryName.set($any($event.target).value)" required maxlength="150" class="rounded-lg border border-gray-300 bg-white px-3 py-2 dark:border-gray-700 dark:bg-gray-900" />
-        </label>
-        <label class="flex flex-col gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-          Description
-          <input [value]="categoryDescription()" (input)="categoryDescription.set($any($event.target).value)" class="rounded-lg border border-gray-300 bg-white px-3 py-2 dark:border-gray-700 dark:bg-gray-900" />
-        </label>
-        <div class="flex items-end">
-          <button type="submit" [disabled]="categorySaving()" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{{ categorySaving() ? 'Saving…' : 'Add Category' }}</button>
+    </div>
+  </form>
+  <p *ngIf="categoryError()" class="text-sm text-rose-600 dark:text-rose-400" role="alert">{{ categoryError() }}</p>
+  <div class="divide-y divide-slate-200/80 dark:divide-slate-800">
+    <article *ngFor="let category of categories()" class="flex flex-wrap items-center gap-3 py-3">
+      <ng-container *ngIf="editingCategoryId() === category.id; else categoryReadOnly">
+        <input [value]="editingCategoryName()" (input)="editingCategoryName.set($any($event.target).value)" aria-label="Edit category name" maxlength="150" class="admin-input min-w-48 flex-1" />
+        <input [value]="editingCategoryDescription()" (input)="editingCategoryDescription.set($any($event.target).value)" aria-label="Edit category description" class="admin-input min-w-48 flex-1" />
+        <button type="button" (click)="saveCategory(category)" [disabled]="categorySaving()" class="admin-btn-primary">Save</button>
+        <button type="button" (click)="editingCategoryId.set(null)" class="admin-btn-secondary">Cancel</button>
+      </ng-container>
+      <ng-template #categoryReadOnly>
+        <div class="min-w-48 flex-1">
+          <p class="font-medium text-slate-900 dark:text-white">{{ category.category_name }}</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">{{ category.description || 'No description' }}</p>
         </div>
-      </form>
-      <p *ngIf="categoryError()" class="text-sm text-red-600" role="alert">{{ categoryError() }}</p>
-      <div class="divide-y divide-gray-200 dark:divide-gray-800">
-        <article *ngFor="let category of categories()" class="flex flex-wrap items-center gap-3 py-3">
-          <ng-container *ngIf="editingCategoryId() === category.id; else categoryReadOnly">
-            <input [value]="editingCategoryName()" (input)="editingCategoryName.set($any($event.target).value)" aria-label="Edit category name" maxlength="150" class="min-w-48 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900" />
-            <input [value]="editingCategoryDescription()" (input)="editingCategoryDescription.set($any($event.target).value)" aria-label="Edit category description" class="min-w-48 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900" />
-            <button type="button" (click)="saveCategory(category)" [disabled]="categorySaving()" class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">Save</button>
-            <button type="button" (click)="editingCategoryId.set(null)" class="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-700">Cancel</button>
-          </ng-container>
-          <ng-template #categoryReadOnly>
-            <div class="min-w-48 flex-1">
-              <p class="font-medium text-gray-900 dark:text-white">{{ category.category_name }}</p>
-              <p class="text-sm text-gray-500 dark:text-gray-400">{{ category.description || 'No description' }}</p>
+        <app-status-badge [status]="category.status"></app-status-badge>
+        <button type="button" (click)="editCategory(category)" class="admin-btn-secondary !min-h-8 !px-3 !py-1.5 !text-xs">Edit</button>
+        <button type="button" (click)="toggleCategoryStatus(category)" class="admin-btn-secondary !min-h-8 !px-3 !py-1.5 !text-xs">{{ category.status === 'active' ? 'Deactivate' : 'Activate' }}</button>
+      </ng-template>
+    </article>
+    <p *ngIf="!categories().length" class="py-4 text-sm text-slate-500 dark:text-slate-400">No categories found.</p>
+  </div>
+</section>
+
+<section class="admin-card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="admin-table min-w-[640px]">
+      <thead class="admin-thead">
+        <tr>
+          <th scope="col" class="admin-th">Name</th>
+          <th scope="col" class="admin-th">Visibility</th>
+          <th scope="col" class="admin-th text-right">Members</th>
+          <th scope="col" class="admin-th">Status</th>
+          <th scope="col" class="admin-th text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="admin-tbody">
+        <tr *ngFor="let g of groups()" class="admin-tr-clickable" [routerLink]="['/groups', g.id]">
+          <td class="admin-td whitespace-nowrap font-medium text-slate-900 dark:text-white">
+            {{ g.display_name || g.group_name }}
+            <span *ngIf="g.display_name && g.display_name !== g.group_name" class="block text-xs font-normal text-slate-500 dark:text-slate-400">{{ g.group_name }}</span>
+          </td>
+          <td class="admin-td whitespace-nowrap">{{ g.visibility | humanize }}</td>
+          <td class="admin-td whitespace-nowrap text-right tabular-nums">{{ g.member_count ?? '—' }}</td>
+          <td class="admin-td whitespace-nowrap"><app-status-badge [status]="g.status"></app-status-badge></td>
+          <td class="admin-td whitespace-nowrap text-right">
+            <div class="inline-flex items-center justify-end gap-1">
+              <button
+                type="button"
+                [routerLink]="['/groups', g.id]"
+                (click)="$event.stopPropagation()"
+                [attr.aria-label]="'View ' + g.group_name"
+                class="admin-btn-icon">
+                <app-icon name="visibility" aria-hidden="true" class="h-4.5 w-4.5"></app-icon>
+              </button>
+              <button
+                type="button"
+                (click)="openForm(g); $event.stopPropagation()"
+                [attr.aria-label]="'Edit ' + g.group_name"
+                class="admin-btn-icon">
+                <app-icon name="edit" aria-hidden="true" class="h-4.5 w-4.5"></app-icon>
+              </button>
             </div>
-            <span class="rounded-full px-2.5 py-1 text-xs font-semibold" [ngClass]="category.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600'">{{ category.status }}</span>
-            <button type="button" (click)="editCategory(category)" class="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-700">Edit</button>
-            <button type="button" (click)="toggleCategoryStatus(category)" class="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-700">{{ category.status === 'active' ? 'Deactivate' : 'Activate' }}</button>
-          </ng-template>
-        </article>
-        <p *ngIf="!categories().length" class="py-4 text-sm text-gray-500 dark:text-gray-400">No categories found.</p>
-      </div>
-    </section>
-    <section class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-      <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-gray-800">
-          <thead class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-300"><tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Visibility</th><th class="px-4 py-3">Members</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Actions</th></tr></thead>
-          <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
-            <tr *ngFor="let g of groups()" class="cursor-pointer text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800/50" [routerLink]="['/groups', g.id]">
-              <td class="whitespace-nowrap px-4 py-3 font-medium">{{ g.display_name || g.group_name }}<span *ngIf="g.display_name && g.display_name !== g.group_name" class="block text-xs font-normal text-gray-500">{{ g.group_name }}</span></td><td class="whitespace-nowrap px-4 py-3">{{ g.visibility }}</td><td class="whitespace-nowrap px-4 py-3">{{ g.member_count ?? '—' }}</td><td class="whitespace-nowrap px-4 py-3"><app-status-badge [status]="g.status"></app-status-badge></td>
-              <td class="whitespace-nowrap px-4 py-3">
-                <button type="button" [routerLink]="['/groups', g.id]" (click)="$event.stopPropagation()" [attr.aria-label]="'View ' + g.group_name" class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-indigo-600 dark:hover:bg-gray-800"><app-icon name="visibility" aria-hidden="true" class="h-6 w-6"></app-icon></button>
-                <button type="button" (click)="openForm(g); $event.stopPropagation()" [attr.aria-label]="'Edit ' + g.group_name" class="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-indigo-600 dark:hover:bg-gray-800"><app-icon name="edit" aria-hidden="true" class="h-6 w-6"></app-icon></button>
-              </td>
-            </tr>
-            <tr *ngIf="!groups().length"><td colspan="5" class="px-4 py-12 text-center text-sm text-gray-500 dark:text-gray-400">No groups found</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <app-tailwind-paginator [length]="total()" [pageIndex]="page - 1" [pageSize]="pageSize()" [pageSizeOptions]="[10,20,50]" selectId="group-page-size" (page)="onPage($event)"></app-tailwind-paginator>
-    </section>
-  
+          </td>
+        </tr>
+        <tr *ngIf="!groups().length">
+          <td colspan="5" class="px-4 py-12 text-center">
+            <div class="flex flex-col items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+              <app-icon name="inbox" aria-hidden="true" class="h-9 w-9 opacity-40"></app-icon>
+              <span>No groups found</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <app-tailwind-paginator
+    [length]="total()"
+    [pageIndex]="page - 1"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[10, 20, 50]"
+    selectId="group-page-size"
+    (page)="onPage($event)">
+  </app-tailwind-paginator>
+</section>

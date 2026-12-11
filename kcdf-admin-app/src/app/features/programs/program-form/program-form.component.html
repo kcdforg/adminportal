@@ -1,47 +1,47 @@
-
-    <h2 class="!mb-1 !text-xl !font-semibold !tracking-tight !text-gray-900 dark:!text-white">{{ program ? 'Edit Program' : 'Add Program' }}</h2>
-    <div class="!max-h-[75vh] overflow-y-auto !text-gray-700 dark:!text-gray-200">
-      <form [formGroup]="form" class="flex flex-col gap-2 w-[min(480px,calc(100vw-64px))]">
-        <div class="w-full">
-          <label for="program-name" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Program Name</label>
-          <input id="program-name" type="text" formControlName="name" required
-            [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
-            [attr.aria-describedby]="form.controls.name.touched && form.controls.name.hasError('required') ? 'program-name-error' : null"
-            class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
-            [class.border-rose-500]="form.controls.name.touched && form.controls.name.invalid" />
-          <p *ngIf="form.controls.name.touched && form.controls.name.hasError('required')" id="program-name-error" class="mt-1 text-sm text-rose-600 dark:text-rose-400">Required</p>
-        </div>
-        <div class="w-full">
-          <label for="program-description" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Description</label>
-          <textarea id="program-description" formControlName="description" rows="2" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"></textarea>
-        </div>
-        <div class="grid grid-cols-1 gap-x-4 min-[520px]:grid-cols-2">
-          <div>
-            <label for="program-type" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Type</label>
-            <select id="program-type" formControlName="program_type" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white">
-              <option value="class">Class</option>
-              <option value="workshop">Workshop</option>
-              <option value="camp">Camp</option>
-              <option value="event">Event</option>
-            </select>
-          </div>
-          <div>
-            <label for="program-fee-amount" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Fee Amount (₹)</label>
-            <input id="program-fee-amount" type="number" formControlName="fee_amount" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white" />
-          </div>
-        </div>
-        <div class="w-full" *ngIf="program">
-          <label for="program-status" class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-200">Status</label>
-          <select id="program-status" formControlName="status" class="block min-h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white">
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-            <option value="archived">Archived</option>
-          </select>
-        </div>
-      </form>
+<h2 class="border-b border-slate-200 px-6 py-4 pr-12 text-lg font-semibold tracking-tight text-slate-900 dark:border-slate-800 dark:text-white">
+  {{ program ? 'Edit Course' : 'Add Course' }}
+</h2>
+<div class="max-h-[75vh] overflow-y-auto px-6 py-5">
+  <form [formGroup]="form" class="flex flex-col gap-4">
+    <div>
+      <label for="program-name" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Course Name</label>
+      <input id="program-name" type="text" formControlName="name" required
+        [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+        [attr.aria-describedby]="form.controls.name.touched && form.controls.name.hasError('required') ? 'program-name-error' : null"
+        class="admin-input"
+        [class.!border-rose-500]="form.controls.name.touched && form.controls.name.invalid" />
+      <p *ngIf="form.controls.name.touched && form.controls.name.hasError('required')" id="program-name-error" class="mt-1 text-xs text-rose-600 dark:text-rose-400">Required</p>
     </div>
-    <div class="mt-6 flex justify-end gap-2">
-      <button type="button" (click)="dialogRef.close()" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800">Cancel</button>
-      <button type="button" (click)="save()" [disabled]="saving" class="inline-flex min-h-10 items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:opacity-60">{{ saving ? 'Saving...' : 'Save' }}</button>
+    <div>
+      <label for="program-description" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Description</label>
+      <textarea id="program-description" formControlName="description" rows="2" class="admin-textarea"></textarea>
     </div>
-  
+    <div class="grid grid-cols-1 gap-4 min-[520px]:grid-cols-2">
+      <div>
+        <label for="program-type" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Type</label>
+        <select id="program-type" formControlName="program_type" class="admin-select">
+          <option value="class">Class</option>
+          <option value="workshop">Workshop</option>
+          <option value="camp">Camp</option>
+          <option value="event">Event</option>
+        </select>
+      </div>
+      <div>
+        <label for="program-fee-amount" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Fee Amount (₹)</label>
+        <input id="program-fee-amount" type="number" formControlName="fee_amount" class="admin-input" />
+      </div>
+    </div>
+    <div *ngIf="program">
+      <label for="program-status" class="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">Status</label>
+      <select id="program-status" formControlName="status" class="admin-select">
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="archived">Archived</option>
+      </select>
+    </div>
+  </form>
+</div>
+<div class="flex justify-end gap-2.5 border-t border-slate-200 bg-slate-50/50 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/60">
+  <button type="button" (click)="dialogRef.close()" class="admin-btn-secondary">Cancel</button>
+  <button type="button" (click)="save()" [disabled]="saving" class="admin-btn-primary">{{ saving ? 'Saving...' : 'Save' }}</button>
+</div>

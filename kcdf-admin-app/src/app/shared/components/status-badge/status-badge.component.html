@@ -1,7 +1,5 @@
-
-    <span
-      class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium capitalize"
-      [ngClass]="toneClasses">
-      {{ status | titlecase }}
-    </span>
-  
+<span
+  class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[13px] font-medium capitalize"
+  [ngClass]="toneClasses">
+  {{ status.replaceAll('_', ' ') | titlecase }}
+</span>

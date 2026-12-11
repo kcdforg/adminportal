@@ -7,6 +7,7 @@ import { StatusBadgeComponent } from '../../../shared/components/status-badge/st
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { LoadingOverlayComponent } from '../../../shared/components/loading-overlay/loading-overlay.component';
 import { CurrencyInrPipe } from '../../../shared/pipes/currency-inr.pipe';
+import { HumanizePipe } from '../../../shared/pipes/humanize.pipe';
 import { PaymentFormComponent } from '../payment-form/payment-form.component';
 import { AppIconComponent } from '../../../shared/components/icon/app-icon.component';
 import { TailwindDialogService } from '../../../shared/components/modal/tailwind-dialog.service';
@@ -18,7 +19,7 @@ import { TailwindPaginatorComponent, TailwindPageEvent } from '../../../shared/c
   imports: [
     CommonModule, ReactiveFormsModule,
     AppIconComponent, TailwindPaginatorComponent,
-    StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, CurrencyInrPipe,
+    StatusBadgeComponent, PageHeaderComponent, LoadingOverlayComponent, CurrencyInrPipe, HumanizePipe,
   ],
   templateUrl: './payment-list.component.html',
   styleUrl: './payment-list.component.scss',
